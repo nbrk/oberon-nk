@@ -1,0 +1,723 @@
+MODULE Nuklear;
+
+  CONST
+    (* Window flags *)
+    WindowBorder* = {0};
+    WindowMovable* = {1};
+    WindowScalable* = {2};
+    WindowClosable* = {3};
+    WindowMinimizable* = {4};
+    WindowNoScrollbar* = {5};
+    WindowTitle* = {6};
+    WindowScrollAutoHide* = {7};
+    WindowBackground* = {8};
+    WindowScaleLeft* = {9};
+    WindowNoInput* = {10};
+
+    (* Text alignment *)
+    TextLeft* = {0, 4};
+    TextCentered* = {1, 4};
+    TextRight* = {2, 4};
+    TextTop* = {3};
+    TextBottom* = {5};
+
+    (* Layout formats *)
+    LayoutDynamic* = 0;
+    LayoutStatic* = 1;
+
+    (* Popup types *)
+    PopupStatic* = 0;
+    PopupDynamic* = 1;
+
+    (* Edit flags *)
+    EditReadOnly* = {0};
+    EditAutoSelect* = {1};
+    EditSigEnter* = {2};
+    EditAllowTab* = {3};
+    EditNoCursor* = {4};
+    EditSelectable* = {5};
+    EditClipboard* = {6};
+    EditCtrlEnterNewline* = {7};
+    EditNoHorizontalScroll* = {8};
+    EditAlwaysInsertMode* = {9};
+    EditMultiline* = {10};
+    EditGotoEndOnActivate* = {11};
+    EditSimple* = EditAlwaysInsertMode;
+    EditField* = EditSimple + EditSelectable + EditClipboard;
+    EditBox* = EditAlwaysInsertMode + EditSelectable + EditMultiline +
+               EditAllowTab + EditClipboard;
+    EditEditor* = EditSelectable + EditMultiline + EditAllowTab + EditClipboard;
+
+    (* Edit events *)
+    EditActive* = {0};
+    EditInactive* = {1};
+    EditActivated* = {2};
+    EditDeactivated* = {3};
+    EditCommitted* = {4};
+
+    (* Buttons *)
+    ButtonLeft* = 0;
+    ButtonMiddle* = 1;
+    ButtonRight* = 2;
+    ButtonDouble* = 3;
+    ButtonX1* = 4;
+    ButtonX2* = 5;
+
+    (* Keys *)
+    KeyNone* = 0;
+    KeyShift* = 1;
+    KeyCtrl* = 2;
+    KeyDel* = 3;
+    KeyEnter* = 4;
+    KeyTab* = 5;
+    KeyBackspace* = 6;
+    KeyCopy* = 7;
+    KeyCut* = 8;
+    KeyPaste* = 9;
+    KeyUp* = 10;
+    KeyDown* = 11;
+    KeyLeft* = 12;
+    KeyRight* = 13;
+    KeyTextInsertMode* = 14;
+    KeyTextReplaceMode* = 15;
+    KeyTextResetMode* = 16;
+    KeyTextLineStart* = 17;
+    KeyTextLineEnd* = 18;
+    KeyTextStart* = 19;
+    KeyTextEnd* = 20;
+    KeyTextUndo* = 21;
+    KeyTextRedo* = 22;
+    KeyTextSelectAll* = 23;
+    KeyTextWordLeft* = 24;
+    KeyTextWordRight* = 25;
+    KeyScrollStart* = 26;
+    KeyScrollEnd* = 27;
+    KeyScrollDown* = 28;
+    KeyScrollUp* = 29;
+    KeyAlt* = 30;
+    KeyF1* = 31;
+    KeyF2* = 32;
+    KeyF3* = 33;
+    KeyF4* = 34;
+    KeyF5* = 35;
+    KeyF6* = 36;
+    KeyF7* = 37;
+    KeyF8* = 38;
+    KeyF9* = 39;
+    KeyF10* = 40;
+    KeyF11* = 41;
+    KeyF12* = 42;
+
+    (* Symbols *)
+    SymbolNone* = 0;
+    SymbolX* = 1;
+    SymbolUnderscore* = 2;
+    SymbolCircleSolid* = 3;
+    SymbolCircleOutline* = 4;
+    SymbolRectSolid* = 5;
+    SymbolRectOutline* = 6;
+    SymbolTriangleUp* = 7;
+    SymbolTriangleDown* = 8;
+    SymbolTriangleLeft* = 9;
+    SymbolTriangleRight* = 10;
+    SymbolPlus* = 11;
+    SymbolMinus* = 12;
+    SymbolTriangleUpOutline* = 13;
+    SymbolTriangleDownOutline* = 14;
+    SymbolTriangleLeftOutline* = 15;
+    SymbolTriangleRightOutline* = 16;
+    SymbolChevronUp* = 17;
+    SymbolChevronRight* = 18;
+    SymbolChevronDown* = 19;
+    SymbolChevronLeft* = 20;
+    SymbolHamburger* = 21;
+
+    (* Style colors *)
+    ColorText* = 0;
+    ColorWindow* = 1;
+    ColorHeader* = 2;
+    ColorBorder* = 3;
+    ColorButton* = 4;
+    ColorButtonHover* = 5;
+    ColorButtonActive* = 6;
+    ColorToggle* = 7;
+    ColorToggleHover* = 8;
+    ColorToggleCursor* = 9;
+    ColorSelect* = 10;
+    ColorSelectActive* = 11;
+    ColorSlider* = 12;
+    ColorSliderCursor* = 13;
+    ColorSliderCursorHover* = 14;
+    ColorSliderCursorActive* = 15;
+    ColorProperty* = 16;
+    ColorEdit* = 17;
+    ColorEditCursor* = 18;
+    ColorCombo* = 19;
+    ColorChart* = 20;
+    ColorChartColor* = 21;
+    ColorChartHighlight* = 22;
+    ColorScrollbar* = 23;
+    ColorScrollbarCursor* = 24;
+    ColorScrollbarCursorHover* = 25;
+    ColorScrollbarCursorActive* = 26;
+    ColorTabHeader* = 27;
+    ColorKnob* = 28;
+    ColorKnobCursor* = 29;
+    ColorKnobCursorHover* = 30;
+    ColorKnobCursorActive* = 31;
+    ColorCount* = 32;
+
+    (* Anti-aliasing *)
+    AntiAliasingOff* = 0;
+    AntiAliasingOn* = 1;
+
+    (* Glyph ranges *)
+    GlyphDefault* = 0;
+    GlyphCyrillic* = 1;
+    GlyphChinese* = 2;
+    GlyphKorean* = 3;
+
+    (* Color formats *)
+    ColorFormatRGB* = 0;
+    ColorFormatRGBA* = 1;
+
+    (* Chart types *)
+    ChartLines* = 0;
+    ChartColumns* = 1;
+
+    (* Themes *)
+    ThemeDefault* = 0;
+    ThemeDark* = 1;
+    ThemeLight* = 2;
+
+  TYPE
+    Context* = POINTER TO ContextDesc;
+    ContextDesc = RECORD END;
+
+    Font* = POINTER TO FontDesc;
+    FontDesc = RECORD END;
+
+    Atlas* = POINTER TO AtlasDesc;
+    AtlasDesc = RECORD END;
+
+    Rect* = RECORD
+      x*, y*, w*, h*: REAL
+    END;
+
+    Vec2* = RECORD
+      x*, y*: REAL
+    END;
+
+    Color* = RECORD
+      r*, g*, b*, a*: INTEGER
+    END;
+
+  PROCEDURE InputBegin*(ctx: Context);
+  BEGIN
+  END InputBegin;
+
+  PROCEDURE InputMotion*(ctx: Context; x, y: INTEGER);
+  BEGIN
+  END InputMotion;
+
+  PROCEDURE InputKey*(ctx: Context; key: INTEGER; down: BOOLEAN);
+  BEGIN
+  END InputKey;
+
+  PROCEDURE InputButton*(ctx: Context; button, x, y: INTEGER; down: BOOLEAN);
+  BEGIN
+  END InputButton;
+
+  PROCEDURE InputScroll*(ctx: Context; x, y: REAL);
+  BEGIN
+  END InputScroll;
+
+  PROCEDURE InputUnicode*(ctx: Context; rune: INTEGER);
+  BEGIN
+  END InputUnicode;
+
+  PROCEDURE InputEnd*(ctx: Context);
+  BEGIN
+  END InputEnd;
+
+  PROCEDURE SetDisplaySize*(ctx: Context; w, h: REAL);
+  BEGIN
+  END SetDisplaySize;
+
+  PROCEDURE SetDisplayBounds*(ctx: Context; bounds: Rect);
+  BEGIN
+  END SetDisplayBounds;
+
+  PROCEDURE Begin*(ctx: Context; title: ARRAY OF CHAR; bounds: Rect;
+                   flags: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END Begin;
+
+  PROCEDURE BeginTitled*(ctx: Context; name, title: ARRAY OF CHAR;
+                         bounds: Rect; flags: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END BeginTitled;
+
+  PROCEDURE End*(ctx: Context);
+  BEGIN
+  END End;
+
+  PROCEDURE WindowSetBounds*(ctx: Context; name: ARRAY OF CHAR; bounds: Rect);
+  BEGIN
+  END WindowSetBounds;
+
+  PROCEDURE WindowSetPosition*(ctx: Context; name: ARRAY OF CHAR; pos: Vec2);
+  BEGIN
+  END WindowSetPosition;
+
+  PROCEDURE WindowSetSize*(ctx: Context; name: ARRAY OF CHAR; size: Vec2);
+  BEGIN
+  END WindowSetSize;
+
+  PROCEDURE WindowSetFocus*(ctx: Context; name: ARRAY OF CHAR);
+  BEGIN
+  END WindowSetFocus;
+
+  PROCEDURE WindowClose*(ctx: Context; name: ARRAY OF CHAR);
+  BEGIN
+  END WindowClose;
+
+  PROCEDURE WindowCollapse*(ctx: Context; name: ARRAY OF CHAR;
+                            collapsed: BOOLEAN);
+  BEGIN
+  END WindowCollapse;
+
+  PROCEDURE WindowShow*(ctx: Context; name: ARRAY OF CHAR; shown: BOOLEAN);
+  BEGIN
+  END WindowShow;
+
+  PROCEDURE WindowGetBounds*(ctx: Context; VAR bounds: Rect);
+  BEGIN
+    bounds.x := 0.0; bounds.y := 0.0; bounds.w := 0.0; bounds.h := 0.0
+  END WindowGetBounds;
+
+  PROCEDURE WindowGetPosition*(ctx: Context; VAR pos: Vec2);
+  BEGIN
+    pos.x := 0.0; pos.y := 0.0
+  END WindowGetPosition;
+
+  PROCEDURE WindowGetSize*(ctx: Context; VAR size: Vec2);
+  BEGIN
+    size.x := 0.0; size.y := 0.0
+  END WindowGetSize;
+
+  PROCEDURE WindowGetContentRegion*(ctx: Context; VAR bounds: Rect);
+  BEGIN
+    bounds.x := 0.0; bounds.y := 0.0; bounds.w := 0.0; bounds.h := 0.0
+  END WindowGetContentRegion;
+
+  PROCEDURE WindowHasFocus*(ctx: Context): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WindowHasFocus;
+
+  PROCEDURE WindowIsHovered*(ctx: Context): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WindowIsHovered;
+
+  PROCEDURE WindowIsAnyHovered*(ctx: Context): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WindowIsAnyHovered;
+
+  PROCEDURE WindowIsCollapsed*(ctx: Context; name: ARRAY OF CHAR): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WindowIsCollapsed;
+
+  PROCEDURE WindowIsClosed*(ctx: Context; name: ARRAY OF CHAR): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WindowIsClosed;
+
+  PROCEDURE WindowIsHidden*(ctx: Context; name: ARRAY OF CHAR): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WindowIsHidden;
+
+  PROCEDURE WindowIsActive*(ctx: Context; name: ARRAY OF CHAR): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WindowIsActive;
+
+  PROCEDURE WindowSetScroll*(ctx: Context; x, y: INTEGER);
+  BEGIN
+  END WindowSetScroll;
+
+  PROCEDURE WindowGetScroll*(ctx: Context; VAR x, y: INTEGER);
+  BEGIN
+    x := 0; y := 0
+  END WindowGetScroll;
+
+  PROCEDURE LayoutRowDynamic*(ctx: Context; height: REAL; cols: INTEGER);
+  BEGIN
+  END LayoutRowDynamic;
+
+  PROCEDURE LayoutRowStatic*(ctx: Context; height: REAL; itemWidth, cols: INTEGER);
+  BEGIN
+  END LayoutRowStatic;
+
+  PROCEDURE LayoutRowBegin*(ctx: Context; format: INTEGER; rowHeight: REAL;
+                            cols: INTEGER);
+  BEGIN
+  END LayoutRowBegin;
+
+  PROCEDURE LayoutRowPush*(ctx: Context; value: REAL);
+  BEGIN
+  END LayoutRowPush;
+
+  PROCEDURE LayoutRowEnd*(ctx: Context);
+  BEGIN
+  END LayoutRowEnd;
+
+  PROCEDURE LayoutSpaceBegin*(ctx: Context; format: INTEGER; height: REAL;
+                              widgetCount: INTEGER);
+  BEGIN
+  END LayoutSpaceBegin;
+
+  PROCEDURE LayoutSpacePush*(ctx: Context; bounds: Rect);
+  BEGIN
+  END LayoutSpacePush;
+
+  PROCEDURE LayoutSpaceEnd*(ctx: Context);
+  BEGIN
+  END LayoutSpaceEnd;
+
+  PROCEDURE LayoutSpaceBounds*(ctx: Context; VAR bounds: Rect);
+  BEGIN
+    bounds.x := 0.0; bounds.y := 0.0; bounds.w := 0.0; bounds.h := 0.0
+  END LayoutSpaceBounds;
+
+  PROCEDURE GroupBegin*(ctx: Context; title: ARRAY OF CHAR; flags: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END GroupBegin;
+
+  PROCEDURE GroupEnd*(ctx: Context);
+  BEGIN
+  END GroupEnd;
+
+  PROCEDURE Label*(ctx: Context; text: ARRAY OF CHAR; align: SET);
+  BEGIN
+  END Label;
+
+  PROCEDURE LabelColored*(ctx: Context; text: ARRAY OF CHAR; align: SET;
+                          color: Color);
+  BEGIN
+  END LabelColored;
+
+  PROCEDURE LabelWrap*(ctx: Context; text: ARRAY OF CHAR);
+  BEGIN
+  END LabelWrap;
+
+  PROCEDURE LabelColoredWrap*(ctx: Context; text: ARRAY OF CHAR; color: Color);
+  BEGIN
+  END LabelColoredWrap;
+
+  PROCEDURE Text*(ctx: Context; text: ARRAY OF CHAR; align: SET);
+  BEGIN
+  END Text;
+
+  PROCEDURE TextColored*(ctx: Context; text: ARRAY OF CHAR; align: SET;
+                         color: Color);
+  BEGIN
+  END TextColored;
+
+  PROCEDURE ButtonLabel*(ctx: Context; label: ARRAY OF CHAR): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ButtonLabel;
+
+  PROCEDURE ButtonText*(ctx: Context; text: ARRAY OF CHAR): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ButtonText;
+
+  PROCEDURE ButtonColor*(ctx: Context; color: Color): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ButtonColor;
+
+  PROCEDURE ButtonSymbolLabel*(ctx: Context; symbol: INTEGER;
+                               label: ARRAY OF CHAR; align: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ButtonSymbolLabel;
+
+  PROCEDURE CheckboxLabel*(ctx: Context; label: ARRAY OF CHAR;
+                           VAR active: BOOLEAN): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END CheckboxLabel;
+
+  PROCEDURE OptionLabel*(ctx: Context; label: ARRAY OF CHAR;
+                         active: BOOLEAN): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END OptionLabel;
+
+  PROCEDURE SelectableLabel*(ctx: Context; label: ARRAY OF CHAR; align: SET;
+                             VAR value: BOOLEAN): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END SelectableLabel;
+
+  PROCEDURE SliderInt*(ctx: Context; min: INTEGER; VAR value: INTEGER;
+                       max, step: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END SliderInt;
+
+  PROCEDURE SliderFloat*(ctx: Context; min: REAL; VAR value: REAL;
+                         max, step: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END SliderFloat;
+
+  PROCEDURE Progress*(ctx: Context; VAR current: INTEGER; max: INTEGER;
+                      modifyable: BOOLEAN): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END Progress;
+
+  PROCEDURE PropertyInt*(ctx: Context; name: ARRAY OF CHAR; min: INTEGER;
+                         VAR value: INTEGER; max, step: INTEGER;
+                         incPerPixel: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END PropertyInt;
+
+  PROCEDURE PropertyFloat*(ctx: Context; name: ARRAY OF CHAR; min: REAL;
+                           VAR value: REAL; max, step, incPerPixel: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END PropertyFloat;
+
+  PROCEDURE EditString*(ctx: Context; flags: SET;
+                        VAR buffer: ARRAY OF CHAR): SET;
+  BEGIN
+    RETURN {}
+  END EditString;
+
+  PROCEDURE EditFocus*(ctx: Context; flags: SET);
+  BEGIN
+  END EditFocus;
+
+  PROCEDURE EditUnfocus*(ctx: Context);
+  BEGIN
+  END EditUnfocus;
+
+  PROCEDURE ComboSeparator*(ctx: Context; items: ARRAY OF CHAR;
+                            separator: CHAR; selected, count, itemHeight: INTEGER;
+                            width, height: REAL): INTEGER;
+  BEGIN
+    RETURN selected
+  END ComboSeparator;
+
+  PROCEDURE ComboBeginLabel*(ctx: Context; selected: ARRAY OF CHAR;
+                             width, height: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ComboBeginLabel;
+
+  PROCEDURE ComboItemLabel*(ctx: Context; label: ARRAY OF CHAR;
+                            align: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ComboItemLabel;
+
+  PROCEDURE ComboEnd*(ctx: Context);
+  BEGIN
+  END ComboEnd;
+
+  PROCEDURE PopupBegin*(ctx: Context; popupType: INTEGER; name: ARRAY OF CHAR;
+                        flags: SET; bounds: Rect): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END PopupBegin;
+
+  PROCEDURE PopupClose*(ctx: Context);
+  BEGIN
+  END PopupClose;
+
+  PROCEDURE PopupEnd*(ctx: Context);
+  BEGIN
+  END PopupEnd;
+
+  PROCEDURE MenubarBegin*(ctx: Context);
+  BEGIN
+  END MenubarBegin;
+
+  PROCEDURE MenubarEnd*(ctx: Context);
+  BEGIN
+  END MenubarEnd;
+
+  PROCEDURE MenuBeginLabel*(ctx: Context; title: ARRAY OF CHAR; align: SET;
+                            width, height: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END MenuBeginLabel;
+
+  PROCEDURE MenuItemLabel*(ctx: Context; label: ARRAY OF CHAR;
+                           align: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END MenuItemLabel;
+
+  PROCEDURE MenuEnd*(ctx: Context);
+  BEGIN
+  END MenuEnd;
+
+  PROCEDURE Tooltip*(ctx: Context; text: ARRAY OF CHAR);
+  BEGIN
+  END Tooltip;
+
+  PROCEDURE WidgetBounds*(ctx: Context; VAR bounds: Rect);
+  BEGIN
+    bounds.x := 0.0; bounds.y := 0.0; bounds.w := 0.0; bounds.h := 0.0
+  END WidgetBounds;
+
+  PROCEDURE WidgetWidth*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END WidgetWidth;
+
+  PROCEDURE WidgetHeight*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END WidgetHeight;
+
+  PROCEDURE WidgetIsHovered*(ctx: Context): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WidgetIsHovered;
+
+  PROCEDURE WidgetIsMouseClicked*(ctx: Context; button: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END WidgetIsMouseClicked;
+
+  PROCEDURE WidgetDisableBegin*(ctx: Context);
+  BEGIN
+  END WidgetDisableBegin;
+
+  PROCEDURE WidgetDisableEnd*(ctx: Context);
+  BEGIN
+  END WidgetDisableEnd;
+
+  PROCEDURE CanvasFillRect*(ctx: Context; bounds: Rect; rounding: REAL;
+                            color: Color);
+  BEGIN
+  END CanvasFillRect;
+
+  PROCEDURE CanvasStrokeRect*(ctx: Context; bounds: Rect; rounding,
+                              lineThickness: REAL; color: Color);
+  BEGIN
+  END CanvasStrokeRect;
+
+  PROCEDURE CanvasStrokeLine*(ctx: Context; x0, y0, x1, y1,
+                              lineThickness: REAL; color: Color);
+  BEGIN
+  END CanvasStrokeLine;
+
+  PROCEDURE CanvasFillCircle*(ctx: Context; bounds: Rect; color: Color);
+  BEGIN
+  END CanvasFillCircle;
+
+  PROCEDURE CanvasStrokeCircle*(ctx: Context; bounds: Rect;
+                                lineThickness: REAL; color: Color);
+  BEGIN
+  END CanvasStrokeCircle;
+
+  PROCEDURE CanvasFillTriangle*(ctx: Context; x0, y0, x1, y1, x2, y2: REAL;
+                                color: Color);
+  BEGIN
+  END CanvasFillTriangle;
+
+  PROCEDURE CanvasDrawText*(ctx: Context; bounds: Rect; text: ARRAY OF CHAR;
+                            font: Font; color, background: Color);
+  BEGIN
+  END CanvasDrawText;
+
+  PROCEDURE StyleDefault*(ctx: Context);
+  BEGIN
+  END StyleDefault;
+
+  PROCEDURE StyleSetTheme*(ctx: Context; theme: INTEGER);
+  BEGIN
+  END StyleSetTheme;
+
+  PROCEDURE StyleSetColor*(ctx: Context; color: INTEGER; value: Color);
+  BEGIN
+  END StyleSetColor;
+
+  PROCEDURE StyleSetFont*(ctx: Context; font: Font);
+  BEGIN
+  END StyleSetFont;
+
+  PROCEDURE StylePushFont*(ctx: Context; font: Font): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END StylePushFont;
+
+  PROCEDURE StylePopFont*(ctx: Context): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END StylePopFont;
+
+  PROCEDURE StylePushColor*(ctx: Context; color: INTEGER; value: Color): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END StylePushColor;
+
+  PROCEDURE StylePopColor*(ctx: Context): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END StylePopColor;
+
+  PROCEDURE StyleShowCursor*(ctx: Context);
+  BEGIN
+  END StyleShowCursor;
+
+  PROCEDURE StyleHideCursor*(ctx: Context);
+  BEGIN
+  END StyleHideCursor;
+
+  PROCEDURE MeasureText*(ctx: Context; text: ARRAY OF CHAR): REAL;
+  BEGIN
+    RETURN 0.0
+  END MeasureText;
+
+  PROCEDURE AtlasAddDefault*(atlas: Atlas; height: REAL;
+                             glyphRanges: INTEGER): Font;
+  BEGIN
+    RETURN NIL
+  END AtlasAddDefault;
+
+  PROCEDURE AtlasAddFromFile*(atlas: Atlas; path: ARRAY OF CHAR; height: REAL;
+                              glyphRanges: INTEGER): Font;
+  BEGIN
+    RETURN NIL
+  END AtlasAddFromFile;
+
+  PROCEDURE AtlasAddFromMemory*(atlas: Atlas; VAR data: ARRAY OF CHAR;
+                                length: INTEGER; height: REAL;
+                                glyphRanges: INTEGER): Font;
+  BEGIN
+    RETURN NIL
+  END AtlasAddFromMemory;
+
+  PROCEDURE FontHeight*(font: Font): REAL;
+  BEGIN
+    RETURN 0.0
+  END FontHeight;
+
+END Nuklear.

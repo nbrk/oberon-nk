@@ -1,0 +1,7 @@
+# OBNC build artifacts
+.obnc/
+/libnuklear.a
+
+# Test and example executables
+/tests/bin/
+/examples/NuklearDemo

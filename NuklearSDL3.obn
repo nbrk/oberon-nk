@@ -1,0 +1,42 @@
+MODULE NuklearSDL3;
+
+  IMPORT SDL3, Nuklear;
+
+  PROCEDURE New*(window, renderer: SDL3.Object): Nuklear.Context;
+  BEGIN
+    RETURN NIL
+  END New;
+
+  PROCEDURE Shutdown*(VAR ctx: Nuklear.Context);
+  BEGIN
+    ctx := NIL
+  END Shutdown;
+
+  PROCEDURE HandleEvent*(ctx: Nuklear.Context; event: SDL3.Event): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END HandleEvent;
+
+  PROCEDURE Render*(ctx: Nuklear.Context; antiAliasing: INTEGER);
+  BEGIN
+  END Render;
+
+  PROCEDURE UpdateTextInput*(ctx: Nuklear.Context);
+  BEGIN
+  END UpdateTextInput;
+
+  PROCEDURE FontStashBegin*(ctx: Nuklear.Context): Nuklear.Atlas;
+  BEGIN
+    RETURN NIL
+  END FontStashBegin;
+
+  PROCEDURE FontStashEnd*(ctx: Nuklear.Context);
+  BEGIN
+  END FontStashEnd;
+
+  PROCEDURE MemoryMetrics*(ctx: Nuklear.Context; VAR allocated, needed, calls: INTEGER);
+  BEGIN
+    allocated := 0; needed := 0; calls := 0
+  END MemoryMetrics;
+
+END NuklearSDL3.

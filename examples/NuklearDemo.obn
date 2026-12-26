@@ -1,0 +1,136 @@
+MODULE NuklearDemo;
+
+  IMPORT SDL, Nuklear, NuklearSDL3, Out;
+
+  VAR window, renderer: SDL.Object;
+      ctx: Nuklear.Context;
+      atlas: Nuklear.Atlas;
+      font: Nuklear.Font;
+      event: SDL.Event;
+      bounds: Nuklear.Rect;
+      color: Nuklear.Color;
+      running, active, selected, handled: BOOLEAN;
+      theme, value, progress: INTEGER;
+      text: ARRAY 128 OF CHAR;
+
+  PROCEDURE FillBounds*(VAR rect: Nuklear.Rect; px, py, pw, ph: REAL);
+  BEGIN
+    rect.x := px; rect.y := py; rect.w := pw; rect.h := ph
+  END FillBounds;
+
+  PROCEDURE SetColor*(VAR c: Nuklear.Color; red, green, blue, alpha: INTEGER);
+  BEGIN
+    c.r := red; c.g := green; c.b := blue; c.a := alpha
+  END SetColor;
+
+  BEGIN
+    SDL.Init(SDL.InitVideo + SDL.InitEvents);
+    SDL.NewWindowAndRenderer("Oberon-07 + Nuklear", 900, 620,
+      SDL.WindowResizable, window, renderer);
+    SDL.SetRenderVSync(renderer, 1);
+
+    ctx := NuklearSDL3.New(window, renderer);
+    ASSERT(ctx # NIL);
+    Nuklear.SetDisplaySize(ctx, 900.0, 620.0);
+    Nuklear.StyleSetTheme(ctx, Nuklear.ThemeDark);
+
+    atlas := NuklearSDL3.FontStashBegin(ctx);
+    font := Nuklear.AtlasAddFromFile(atlas,
+      "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16.0,
+      Nuklear.GlyphCyrillic);
+    ASSERT(font # NIL);
+    NuklearSDL3.FontStashEnd(ctx);
+    Nuklear.StyleSetFont(ctx, font);
+
+    running := TRUE;
+    active := TRUE;
+    selected := TRUE;
+    theme := 1;
+    value := 40;
+    progress := 25;
+    text := "Привет, мир Nuklear!";
+
+    WHILE running DO
+      Nuklear.InputBegin(ctx);
+      event := NIL;
+      SDL.PollEvent(event);
+      WHILE event # NIL DO
+        IF event.type = SDL.EventQuit THEN
+          running := FALSE
+        ELSIF event.type = SDL.EventKeyDown THEN
+          IF event.key = SDL.KeyEscape THEN
+            running := FALSE
+          END
+        ELSIF event.type = SDL.EventWindowCloseRequested THEN
+          running := FALSE
+        END;
+        handled := NuklearSDL3.HandleEvent(ctx, event);
+        event := NIL;
+        SDL.PollEvent(event)
+      END;
+      Nuklear.InputEnd(ctx);
+
+      FillBounds(bounds, 40.0, 40.0, 380.0, 520.0);
+      IF Nuklear.Begin(ctx, "Демо Nuklear", bounds,
+        Nuklear.WindowBorder + Nuklear.WindowMovable +
+        Nuklear.WindowScalable + Nuklear.WindowTitle) THEN
+        Nuklear.LayoutRowDynamic(ctx, 26.0, 1);
+        Nuklear.Label(ctx, "Русский текст через TTF-атлас",
+          Nuklear.TextLeft);
+
+        Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
+        IF Nuklear.ButtonLabel(ctx, "Кнопка") THEN
+          progress := (progress + 10) MOD 100
+        END;
+
+        Nuklear.LayoutRowDynamic(ctx, 26.0, 1);
+        handled := Nuklear.CheckboxLabel(ctx, "Флажок", active);
+
+        Nuklear.LayoutRowDynamic(ctx, 24.0, 1);
+        IF Nuklear.OptionLabel(ctx, "Опция 1", selected) THEN
+          selected := TRUE
+        END;
+        IF Nuklear.OptionLabel(ctx, "Опция 2", ~selected) THEN
+          selected := FALSE
+        END;
+
+        Nuklear.LayoutRowDynamic(ctx, 26.0, 1);
+        handled := Nuklear.SliderInt(ctx, 0, value, 100, 1);
+        handled := Nuklear.Progress(ctx, progress, 100, FALSE);
+
+        Nuklear.LayoutRowDynamic(ctx, 28.0, 1);
+        handled := Nuklear.PropertyInt(ctx, "Значение", 0, value, 100, 1, 0.5);
+
+        Nuklear.LayoutRowDynamic(ctx, 32.0, 1);
+        handled := Nuklear.EditString(ctx, Nuklear.EditField, text) # {};
+
+        Nuklear.LayoutRowDynamic(ctx, 28.0, 2);
+        IF Nuklear.ButtonLabel(ctx, "Тёмная") THEN
+          theme := Nuklear.ThemeDark
+        END;
+        IF Nuklear.ButtonLabel(ctx, "Светлая") THEN
+          theme := Nuklear.ThemeLight
+        END;
+        Nuklear.StyleSetTheme(ctx, theme);
+
+        SetColor(color, 255, 190, 70, 255);
+        FillBounds(bounds, 20.0, 420.0, 120.0, 40.0);
+        Nuklear.CanvasFillRect(ctx, bounds, 6.0, color);
+        Nuklear.CanvasStrokeRect(ctx, bounds, 6.0, 2.0, color)
+      END;
+      Nuklear.End(ctx);
+
+      SDL.SetRenderDrawColor(renderer, 18, 24, 38, 255);
+      SDL.RenderClear(renderer);
+      NuklearSDL3.Render(ctx, Nuklear.AntiAliasingOn);
+      NuklearSDL3.UpdateTextInput(ctx);
+      SDL.RenderPresent(renderer);
+      SDL.Delay(16)
+    END;
+
+    NuklearSDL3.Shutdown(ctx);
+    SDL.Destroy(renderer);
+    SDL.Destroy(window);
+    SDL.Quit;
+    Out.String("demo finished"); Out.Ln
+  END NuklearDemo.
