@@ -22,13 +22,13 @@ OBNC_OBJECTS :=
 C_OBJECTS := .obnc/Nuklear-impl.o .obnc/NuklearSDL3-impl.o
 SDL3_ARCHIVE := $(SDL3_DIR)/libsdl3.a
 
-TEST_MODULES := NuklearTest
+TEST_MODULES := NuklearTest DemoSmoke
 TEST_TARGETS := $(addprefix tests/bin/,$(TEST_MODULES))
 EXAMPLE_MODULES := NuklearDemo
 EXAMPLE_TARGETS := examples/NuklearDemo
 
 OBNC_RUNTIME := $(OBNC_LIBDIR)/OBNC.o
-OBNC_STDLIB := $(OBNC_LIBDIR)/Out.o
+OBNC_STDLIB := $(OBNC_LIBDIR)/Out.o $(OBNC_LIBDIR)/Math.o
 
 .PHONY: all test examples clean .obnc-dir
 
@@ -58,7 +58,7 @@ $(ARCHIVE): $(C_OBJECTS) $(OBNC_OBJECTS)
 .obnc/%.c: tests/%.obn | .obnc-dir
 	$(IMPORT_ENV) $(OBNC_COMPILE) -e $<
 
-.obnc/NuklearDemo.c: examples/NuklearDemo.obn | .obnc-dir
+.obnc/NuklearDemo.c: examples/NuklearDemo.obn .obnc/Nuklear.h .obnc/NuklearSDL3.h | .obnc-dir
 	$(IMPORT_ENV) $(OBNC_COMPILE) -e $<
 
 .obnc/%.o: .obnc/%.c | .obnc-dir

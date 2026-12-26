@@ -100,6 +100,6 @@ valid only until shutdown.
 software renderer, loads DejaVu Sans with Cyrillic glyph ranges, exercises the
 widget API, event handling, frame rendering and shutdown.
 
-`make examples` builds `examples/NuklearDemo`, an interactive window with
-buttons, checkbox, options, slider, progress, property, text editing, combo and
-theme switching.
+`make examples` builds `examples/NuklearDemo`, a port of the official Nuklear
+SDL3 renderer demo (`INCLUDE_ALL` plus `node_editor`): overview, style themes,
+calculator, canvas primitives, style configurator and node editor.

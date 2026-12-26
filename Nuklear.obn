@@ -190,6 +190,89 @@ MODULE Nuklear;
     ThemeDark* = 1;
     ThemeLight* = 2;
 
+    (* Additional themes used by the official style demo *)
+    ThemeBlack* = 0;
+    ThemeWhite* = 10;
+    ThemeRed* = 11;
+    ThemeBlue* = 12;
+    ThemeDracula* = 13;
+    ThemeCatppuccinLatte* = 14;
+    ThemeCatppuccinFrappe* = 15;
+    ThemeCatppuccinMacchiato* = 16;
+    ThemeCatppuccinMocha* = 17;
+
+    (* Tree types *)
+    TreeNode* = 0;
+    TreeTab* = 1;
+
+    (* Collapse states *)
+    Collapsed* = FALSE;
+    Expanded* = TRUE;
+
+    (* Chart events *)
+    ChartHovering* = {0};
+    ChartClicked* = {1};
+
+    (* Button behavior *)
+    ButtonDefault* = 0;
+    ButtonRepeater* = 1;
+
+    (* Widget alignment *)
+    WidgetLeft* = {0, 4};
+    WidgetCentered* = {1, 4};
+    WidgetRight* = {2, 4};
+    WidgetAlignLeft* = {0};
+    WidgetAlignCentered* = {1};
+    WidgetAlignRight* = {2};
+    WidgetAlignTop* = {3};
+    WidgetAlignMiddle* = {4};
+    WidgetAlignBottom* = {5};
+
+    (* Link underline modes *)
+    LinkUnderlineNone* = 0;
+    LinkUnderlineHover* = 1;
+    LinkUnderlineAlways* = 2;
+
+    (* Heading / knob direction *)
+    HeadingUp* = 0;
+    HeadingRight* = 1;
+    HeadingDown* = 2;
+    HeadingLeft* = 3;
+
+    (* Tooltip positions *)
+    TooltipTopLeft* = 0;
+    TooltipTopCenter* = 1;
+    TooltipTopRight* = 2;
+    TooltipMiddleLeft* = 3;
+    TooltipMiddleCenter* = 4;
+    TooltipMiddleRight* = 5;
+    TooltipBottomLeft* = 6;
+    TooltipBottomCenter* = 7;
+    TooltipBottomRight* = 8;
+
+    (* Window header alignment *)
+    HeaderLeft* = 0;
+    HeaderRight* = 1;
+
+    (* Widget layout states *)
+    WidgetInvalid* = 0;
+    WidgetValid* = 1;
+    WidgetRom* = 2;
+    WidgetDisabled* = 3;
+
+    (* Edit filters *)
+    FilterDefault* = 0;
+    FilterAscii* = 1;
+    FilterFloat* = 2;
+    FilterDecimal* = 3;
+    FilterHex* = 4;
+    FilterOct* = 5;
+    FilterBinary* = 6;
+
+    (* Tree state *)
+    TreeMinimized* = FALSE;
+    TreeMaximized* = TRUE;
+
   TYPE
     Context* = POINTER TO ContextDesc;
     ContextDesc = RECORD END;
@@ -210,6 +293,10 @@ MODULE Nuklear;
 
     Color* = RECORD
       r*, g*, b*, a*: INTEGER
+    END;
+
+    ColorF* = RECORD
+      r*, g*, b*, a*: REAL
     END;
 
   PROCEDURE InputBegin*(ctx: Context);
@@ -451,6 +538,11 @@ MODULE Nuklear;
   BEGIN
     RETURN FALSE
   END ButtonSymbolLabel;
+
+  PROCEDURE ButtonSymbol*(ctx: Context; symbol: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ButtonSymbol;
 
   PROCEDURE CheckboxLabel*(ctx: Context; label: ARRAY OF CHAR;
                            VAR active: BOOLEAN): BOOLEAN;
@@ -719,5 +811,521 @@ MODULE Nuklear;
   BEGIN
     RETURN 0.0
   END FontHeight;
+
+
+  (* Extended input and widget API used by the official Nuklear demos *)
+  PROCEDURE InputButtonBehavior*(ctx: Context; behavior: INTEGER);
+  BEGIN
+  END InputButtonBehavior;
+
+  PROCEDURE CheckboxFlagsLabel*(ctx: Context; label: ARRAY OF CHAR;
+                                VAR flags: SET; mask: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END CheckboxFlagsLabel;
+
+  PROCEDURE CheckboxLabelAlign*(ctx: Context; label: ARRAY OF CHAR;
+                                VAR active: BOOLEAN; widgetAlign, textAlign: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END CheckboxLabelAlign;
+
+  PROCEDURE OptionLabelAlign*(ctx: Context; label: ARRAY OF CHAR;
+                              active: BOOLEAN; widgetAlign, textAlign: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END OptionLabelAlign;
+
+  PROCEDURE SelectableSymbolLabel*(ctx: Context; symbol: INTEGER;
+                                   label: ARRAY OF CHAR; align: SET;
+                                   VAR value: BOOLEAN): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END SelectableSymbolLabel;
+
+  PROCEDURE LinkLabel*(ctx: Context; label: ARRAY OF CHAR; align: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END LinkLabel;
+
+  PROCEDURE LinkLabelHoverUnderline*(ctx: Context; label: ARRAY OF CHAR;
+                                     align: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END LinkLabelHoverUnderline;
+
+  PROCEDURE LinkLabelNoUnderline*(ctx: Context; label: ARRAY OF CHAR;
+                                  align: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END LinkLabelNoUnderline;
+
+  PROCEDURE LinkLabelColored*(ctx: Context; label: ARRAY OF CHAR;
+                              align: SET; color: Color): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END LinkLabelColored;
+
+  PROCEDURE SlideInt*(ctx: Context; min, value, max, step: INTEGER): INTEGER;
+  BEGIN
+    RETURN value
+  END SlideInt;
+
+  PROCEDURE KnobInt*(ctx: Context; min: INTEGER; VAR value: INTEGER;
+                     max, step, zeroDirection: INTEGER;
+                     deadZone: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END KnobInt;
+
+  PROCEDURE KnobFloat*(ctx: Context; min: REAL; VAR value: REAL;
+                       max, step: REAL; zeroDirection: INTEGER;
+                       deadZone: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END KnobFloat;
+
+  PROCEDURE Spacing*(ctx: Context; columns: INTEGER);
+  BEGIN
+  END Spacing;
+
+  PROCEDURE RuleHorizontal*(ctx: Context; color: Color; rounding: BOOLEAN);
+  BEGIN
+  END RuleHorizontal;
+
+  PROCEDURE Widget*(ctx: Context; VAR bounds: Rect): INTEGER;
+  BEGIN
+    RETURN 0
+  END Widget;
+
+  PROCEDURE TreePush*(ctx: Context; treeType: INTEGER; title: ARRAY OF CHAR;
+                      state: BOOLEAN; id: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END TreePush;
+
+  PROCEDURE TreeStatePush*(ctx: Context; treeType: INTEGER;
+                           title: ARRAY OF CHAR; VAR state: BOOLEAN): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END TreeStatePush;
+
+  PROCEDURE TreeElementPush*(ctx: Context; treeType: INTEGER;
+                             title: ARRAY OF CHAR; state: BOOLEAN;
+                             VAR selected: BOOLEAN; id: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END TreeElementPush;
+
+  PROCEDURE TreePop*(ctx: Context);
+  BEGIN
+  END TreePop;
+
+  PROCEDURE TreeElementPop*(ctx: Context);
+  BEGIN
+  END TreeElementPop;
+
+  PROCEDURE ChartBegin*(ctx: Context; chartType, num: INTEGER;
+                        min, max: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ChartBegin;
+
+  PROCEDURE ChartBeginColored*(ctx: Context; chartType: INTEGER;
+                               color, active: Color; num: INTEGER;
+                               min, max: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ChartBeginColored;
+
+  PROCEDURE ChartAddSlot*(ctx: Context; chartType, count: INTEGER;
+                          min, max: REAL);
+  BEGIN
+  END ChartAddSlot;
+
+  PROCEDURE ChartAddSlotColored*(ctx: Context; chartType: INTEGER;
+                                 color, active: Color; count: INTEGER;
+                                 min, max: REAL);
+  BEGIN
+  END ChartAddSlotColored;
+
+  PROCEDURE ChartPush*(ctx: Context; value: REAL): SET;
+  BEGIN
+    RETURN {}
+  END ChartPush;
+
+  PROCEDURE ChartPushSlot*(ctx: Context; value: REAL; slot: INTEGER): SET;
+  BEGIN
+    RETURN {}
+  END ChartPushSlot;
+
+  PROCEDURE ChartEnd*(ctx: Context);
+  BEGIN
+  END ChartEnd;
+
+  PROCEDURE ComboBeginColor*(ctx: Context; color: Color;
+                             width, height: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ComboBeginColor;
+
+  PROCEDURE ComboClose*(ctx: Context);
+  BEGIN
+  END ComboClose;
+
+  PROCEDURE ContextualBegin*(ctx: Context; flags: SET; width, height: REAL;
+                             trigger: Rect): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ContextualBegin;
+
+  PROCEDURE ContextualItemLabel*(ctx: Context; label: ARRAY OF CHAR;
+                                 align: SET): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END ContextualItemLabel;
+
+  PROCEDURE ContextualEnd*(ctx: Context);
+  BEGIN
+  END ContextualEnd;
+
+  PROCEDURE TooltipOffset*(ctx: Context; text: ARRAY OF CHAR;
+                           position: INTEGER; offset: Vec2);
+  BEGIN
+  END TooltipOffset;
+
+  PROCEDURE InputIsMouseHoveringRect*(ctx: Context; bounds: Rect): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END InputIsMouseHoveringRect;
+
+  PROCEDURE InputIsMousePrevHoveringRect*(ctx: Context; bounds: Rect): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END InputIsMousePrevHoveringRect;
+
+  PROCEDURE InputIsMouseDown*(ctx: Context; button: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END InputIsMouseDown;
+
+  PROCEDURE InputIsMousePressed*(ctx: Context; button: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END InputIsMousePressed;
+
+  PROCEDURE InputIsMouseReleased*(ctx: Context; button: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END InputIsMouseReleased;
+
+  PROCEDURE InputHasMouseClickDownInRect*(ctx: Context; button: INTEGER;
+                                          bounds: Rect; down: BOOLEAN): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END InputHasMouseClickDownInRect;
+
+  PROCEDURE InputMouseClicked*(ctx: Context; button: INTEGER;
+                               bounds: Rect): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END InputMouseClicked;
+
+  PROCEDURE InputIsMouseHoveringStillDelayRect*(ctx: Context; bounds: Rect;
+                                                VAR timer: REAL;
+                                                delay: REAL): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END InputIsMouseHoveringStillDelayRect;
+
+  PROCEDURE TooltipDelay*(ctx: Context; text: ARRAY OF CHAR;
+                          bounds: Rect; VAR timer: REAL);
+  BEGIN
+  END TooltipDelay;
+
+  PROCEDURE TooltipDelayClicked*(ctx: Context; text: ARRAY OF CHAR;
+                                 bounds: Rect; VAR timer: REAL;
+                                 VAR clicked: BOOLEAN);
+  BEGIN
+  END TooltipDelayClicked;
+
+  PROCEDURE LayoutRow*(ctx: Context; format: INTEGER; height: REAL;
+                       cols: INTEGER; VAR ratio: ARRAY OF REAL);
+  BEGIN
+  END LayoutRow;
+
+  PROCEDURE LayoutRowTemplateBegin*(ctx: Context; height: REAL);
+  BEGIN
+  END LayoutRowTemplateBegin;
+
+  PROCEDURE LayoutRowTemplatePushDynamic*(ctx: Context);
+  BEGIN
+  END LayoutRowTemplatePushDynamic;
+
+  PROCEDURE LayoutRowTemplatePushVariable*(ctx: Context; minWidth: REAL);
+  BEGIN
+  END LayoutRowTemplatePushVariable;
+
+  PROCEDURE LayoutRowTemplatePushStatic*(ctx: Context; width: REAL);
+  BEGIN
+  END LayoutRowTemplatePushStatic;
+
+  PROCEDURE LayoutRowTemplateEnd*(ctx: Context);
+  BEGIN
+  END LayoutRowTemplateEnd;
+
+  PROCEDURE LayoutSpaceToScreen*(ctx: Context; in: Vec2; VAR out: Vec2);
+  BEGIN
+    out.x := 0.0; out.y := 0.0
+  END LayoutSpaceToScreen;
+
+  PROCEDURE LayoutSpaceRectToScreen*(ctx: Context; in: Rect;
+                                     VAR out: Rect);
+  BEGIN
+    out.x := 0.0; out.y := 0.0; out.w := 0.0; out.h := 0.0
+  END LayoutSpaceRectToScreen;
+
+  PROCEDURE LayoutSpaceRectToLocal*(ctx: Context; in: Rect;
+                                    VAR out: Rect);
+  BEGIN
+    out.x := 0.0; out.y := 0.0; out.w := 0.0; out.h := 0.0
+  END LayoutSpaceRectToLocal;
+
+  PROCEDURE CanvasFillArc*(ctx: Context; cx, cy, radius, aMin, aMax: REAL;
+                           color: Color);
+  BEGIN
+  END CanvasFillArc;
+
+  PROCEDURE CanvasStrokeArc*(ctx: Context; cx, cy, radius, aMin, aMax,
+                             lineThickness: REAL; color: Color);
+  BEGIN
+  END CanvasStrokeArc;
+
+  PROCEDURE CanvasStrokeCurve*(ctx: Context; x0, y0, x1, y1, x2, y2, x3, y3,
+                               lineThickness: REAL; color: Color);
+  BEGIN
+  END CanvasStrokeCurve;
+
+  PROCEDURE CanvasFillPolygon*(ctx: Context; VAR points: ARRAY OF REAL;
+                               pointCount: INTEGER; color: Color);
+  BEGIN
+  END CanvasFillPolygon;
+
+  PROCEDURE CanvasStrokePolygon*(ctx: Context; VAR points: ARRAY OF REAL;
+                                 pointCount: INTEGER; lineThickness: REAL;
+                                 color: Color);
+  BEGIN
+  END CanvasStrokePolygon;
+
+  PROCEDURE CanvasStrokePolyline*(ctx: Context; VAR points: ARRAY OF REAL;
+                                  pointCount: INTEGER; lineThickness: REAL;
+                                  color: Color);
+  BEGIN
+  END CanvasStrokePolyline;
+
+  PROCEDURE CanvasStrokeTriangle*(ctx: Context; x0, y0, x1, y1, x2, y2,
+                                  lineThickness: REAL; color: Color);
+  BEGIN
+  END CanvasStrokeTriangle;
+
+  PROCEDURE CanvasClipX*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END CanvasClipX;
+
+  PROCEDURE CanvasClipY*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END CanvasClipY;
+
+  PROCEDURE StylePushFloat*(ctx: Context; which: INTEGER; value: REAL);
+  BEGIN
+  END StylePushFloat;
+
+  PROCEDURE StylePushVec2*(ctx: Context; which: INTEGER; x, y: REAL);
+  BEGIN
+  END StylePushVec2;
+
+  PROCEDURE StylePopFloat*(ctx: Context);
+  BEGIN
+  END StylePopFloat;
+
+  PROCEDURE StylePopVec2*(ctx: Context);
+  BEGIN
+  END StylePopVec2;
+
+  PROCEDURE StyleSetChartMarkers*(ctx: Context; show: BOOLEAN);
+  BEGIN
+  END StyleSetChartMarkers;
+
+  PROCEDURE StyleSetHeaderAlign*(ctx: Context; align: INTEGER);
+  BEGIN
+  END StyleSetHeaderAlign;
+
+  PROCEDURE StyleSetWindowFixedBackground*(ctx: Context; color: Color);
+  BEGIN
+  END StyleSetWindowFixedBackground;
+
+  PROCEDURE StyleGetWindowFixedBackground*(ctx: Context; VAR color: Color);
+  BEGIN
+    color.r := 0; color.g := 0; color.b := 0; color.a := 255
+  END StyleGetWindowFixedBackground;
+
+  PROCEDURE StyleSetWindowSpacing*(ctx: Context; x, y: REAL);
+  BEGIN
+  END StyleSetWindowSpacing;
+
+  PROCEDURE StyleSetWindowPadding*(ctx: Context; x, y: REAL);
+  BEGIN
+  END StyleSetWindowPadding;
+
+  PROCEDURE InputMouseDeltaX*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END InputMouseDeltaX;
+
+  PROCEDURE InputMouseDeltaY*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END InputMouseDeltaY;
+
+  PROCEDURE InputMousePosX*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END InputMousePosX;
+
+  PROCEDURE InputMousePosY*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END InputMousePosY;
+
+  PROCEDURE InputScrollDeltaX*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END InputScrollDeltaX;
+
+  PROCEDURE InputScrollDeltaY*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END InputScrollDeltaY;
+
+  PROCEDURE DeltaTime*(ctx: Context): REAL;
+  BEGIN
+    RETURN 0.0
+  END DeltaTime;
+
+  PROCEDURE WindowGetPanelBounds*(ctx: Context; VAR bounds: Rect);
+  BEGIN
+    bounds.x := 0.0; bounds.y := 0.0; bounds.w := 0.0; bounds.h := 0.0
+  END WindowGetPanelBounds;
+
+  PROCEDURE ColorToColorF*(color: Color; VAR result: ColorF);
+  BEGIN
+    result.r := 0.0; result.g := 0.0; result.b := 0.0; result.a := 0.0
+  END ColorToColorF;
+
+  PROCEDURE ColorFFromColor*(color: ColorF; VAR result: Color);
+  BEGIN
+    result.r := 0; result.g := 0; result.b := 0; result.a := 0
+  END ColorFFromColor;
+
+  PROCEDURE ColorPicker*(ctx: Context; color: ColorF;
+                         format: INTEGER; VAR result: ColorF);
+  BEGIN
+    result := color
+  END ColorPicker;
+
+  PROCEDURE ColorFToHSVA*(color: ColorF; VAR h, s, v, a: REAL);
+  BEGIN
+    h := 0.0; s := 0.0; v := 0.0; a := 0.0
+  END ColorFToHSVA;
+
+  PROCEDURE HSVAFromColorF*(h, s, v, a: REAL; VAR result: ColorF);
+  BEGIN
+    result.r := 0.0; result.g := 0.0; result.b := 0.0; result.a := 0.0
+  END HSVAFromColorF;
+
+
+  (* Style configurator accessors *)
+  PROCEDURE StyleConfigDefault*(ctx: Context);
+  BEGIN
+  END StyleConfigDefault;
+
+  PROCEDURE StyleConfigFromTable*(ctx: Context; VAR table: ARRAY OF Color);
+  BEGIN
+  END StyleConfigFromTable;
+
+  PROCEDURE StyleConfigGetColor*(ctx: Context; index: INTEGER;
+                                 VAR color: Color);
+  BEGIN
+    color.r := 0; color.g := 0; color.b := 0; color.a := 255
+  END StyleConfigGetColor;
+
+  PROCEDURE StyleConfigSetColor*(ctx: Context; index: INTEGER; color: Color);
+  BEGIN
+  END StyleConfigSetColor;
+
+  PROCEDURE StyleConfigApply*(ctx: Context; section, field: INTEGER;
+                              floatValue: REAL; colorValue: Color;
+                              vecX, vecY: REAL; intValue: INTEGER);
+  BEGIN
+  END StyleConfigApply;
+
+  PROCEDURE StyleConfigGetFloat*(ctx: Context; section, field: INTEGER;
+                                 VAR value: REAL);
+  BEGIN
+    value := 0.0
+  END StyleConfigGetFloat;
+
+  PROCEDURE StyleConfigGetVec2*(ctx: Context; section, field: INTEGER;
+                                VAR x, y: REAL);
+  BEGIN
+    x := 0.0; y := 0.0
+  END StyleConfigGetVec2;
+
+  PROCEDURE StyleConfigGetColorField*(ctx: Context; section, field: INTEGER;
+                                      VAR color: Color);
+  BEGIN
+    color.r := 0; color.g := 0; color.b := 0; color.a := 255
+  END StyleConfigGetColorField;
+
+  PROCEDURE StyleConfigGetInt*(ctx: Context; section, field: INTEGER;
+                               VAR value: INTEGER);
+  BEGIN
+    value := 0
+  END StyleConfigGetInt;
+
+
+  PROCEDURE StyleConfigApplyNested*(ctx: Context; section, field: INTEGER;
+                                    floatValue: REAL; colorValue: Color;
+                                    vecX, vecY: REAL; intValue: INTEGER);
+  BEGIN
+  END StyleConfigApplyNested;
+
+  PROCEDURE StyleConfigGetNested*(ctx: Context; section, field: INTEGER;
+                                  VAR floatValue: REAL;
+                                  VAR colorValue: Color;
+                                  VAR vecX, vecY: REAL;
+                                  VAR intValue: INTEGER);
+  BEGIN
+    floatValue := 0.0; colorValue.r := 0; colorValue.g := 0;
+    colorValue.b := 0; colorValue.a := 255;
+    vecX := 0.0; vecY := 0.0; intValue := 0
+  END StyleConfigGetNested;
+
+
+  PROCEDURE EditStringFiltered*(ctx: Context; flags: SET;
+                                VAR buffer: ARRAY OF CHAR;
+                                filter: INTEGER): SET;
+  BEGIN
+    RETURN {}
+  END EditStringFiltered;
+
+  PROCEDURE EditStringZeroTerminated*(ctx: Context; flags: SET;
+                                      VAR buffer: ARRAY OF CHAR;
+                                      filter: INTEGER): SET;
+  BEGIN
+    RETURN {}
+  END EditStringZeroTerminated;
 
 END Nuklear.

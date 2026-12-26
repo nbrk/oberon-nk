@@ -1,0 +1,110 @@
+MODULE DemoSmoke;
+
+  IMPORT SDL, Nuklear, NuklearSDL3, Out;
+
+  VAR window, renderer: SDL.Object;
+      ctx: Nuklear.Context;
+      atlas: Nuklear.Atlas;
+      font: Nuklear.Font;
+      event: SDL.Event;
+      active: BOOLEAN;
+      bounds: Nuklear.Rect;
+      color, c2: Nuklear.Color;
+      cf: Nuklear.ColorF;
+      s: ARRAY 64 OF CHAR;
+      i, allocated, needed, calls: INTEGER;
+
+  PROCEDURE Fill*(VAR rect: Nuklear.Rect; x, y, w, h: REAL);
+  BEGIN
+    rect.x := x; rect.y := y; rect.w := w; rect.h := h
+  END Fill;
+
+  PROCEDURE Col*(VAR c: Nuklear.Color; r, g, b, a: INTEGER);
+  BEGIN
+    c.r := r; c.g := g; c.b := b; c.a := a
+  END Col;
+
+  BEGIN
+    SDL.Init(SDL.InitVideo + SDL.InitEvents);
+    SDL.NewWindowAndRenderer("demo smoke", 800, 600,
+      SDL.WindowResizable, window, renderer);
+    ctx := NuklearSDL3.New(window, renderer);
+    ASSERT(ctx # NIL);
+    Nuklear.SetDisplaySize(ctx, 800.0, 600.0);
+    atlas := NuklearSDL3.FontStashBegin(ctx);
+    ASSERT(atlas # NIL);
+    font := Nuklear.AtlasAddFromFile(atlas,
+      "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16.0,
+      Nuklear.GlyphCyrillic);
+    ASSERT(font # NIL);
+    NuklearSDL3.FontStashEnd(ctx);
+    Nuklear.StyleSetFont(ctx, font);
+
+    Col(color, 255, 180, 60, 255);
+    Nuklear.InputBegin(ctx);
+    NEW(event);
+    event.type := SDL.EventMouseMotion;
+    event.windowID := SDL.WindowID(window);
+    event.x := 120.0; event.y := 120.0;
+    IF NuklearSDL3.HandleEvent(ctx, event) THEN END;
+    Nuklear.InputEnd(ctx);
+
+    Fill(bounds, 10.0, 10.0, 400.0, 600.0);
+    ASSERT(Nuklear.Begin(ctx, "Overview", bounds,
+      Nuklear.WindowTitle + Nuklear.WindowBorder + Nuklear.WindowMovable +
+      Nuklear.WindowScalable + Nuklear.WindowMinimizable));
+    Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
+    ASSERT(Nuklear.TreePush(ctx, Nuklear.TreeTab, "Widgets", TRUE, 1));
+    Nuklear.LayoutRowDynamic(ctx, 30.0, 2);
+    active := TRUE;
+    IF Nuklear.CheckboxLabel(ctx, "check", active) THEN END;
+    IF Nuklear.OptionLabel(ctx, "option", TRUE) THEN END;
+    Nuklear.LayoutRowDynamic(ctx, 25.0, 2);
+    i := 5;
+    IF Nuklear.SliderInt(ctx, 0, i, 10, 1) THEN END;
+    IF Nuklear.KnobInt(ctx, 0, i, 10, 1, Nuklear.HeadingDown, 60.0) THEN END;
+    Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
+    IF Nuklear.LinkLabel(ctx, "link", Nuklear.TextLeft) THEN END;
+    Nuklear.RuleHorizontal(ctx, color, TRUE);
+    Nuklear.TreePop(ctx);
+    Nuklear.LayoutRowDynamic(ctx, 120.0, 1);
+    IF Nuklear.ChartBegin(ctx, Nuklear.ChartLines, 8, -1.0, 1.0) THEN
+      FOR i := 0 TO 7 DO
+        IF Nuklear.ChartPush(ctx, 0.5) # {} THEN END
+      END;
+      Nuklear.ChartEnd(ctx)
+    END;
+    Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
+    IF Nuklear.ComboBeginColor(ctx, color, 200.0, 200.0) THEN
+      Nuklear.LayoutRowDynamic(ctx, 80.0, 1);
+      Col(c2, 10, 20, 30, 255);
+      Nuklear.ColorToColorF(c2, cf);
+      Nuklear.ColorPicker(ctx, cf, Nuklear.ColorFormatRGB, cf);
+      Nuklear.ColorFFromColor(cf, c2);
+      Nuklear.ComboEnd(ctx)
+    END;
+    Nuklear.LayoutRowDynamic(ctx, 40.0, 2);
+    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSimple, s,
+      Nuklear.FilterDefault) # {} THEN END;
+    IF Nuklear.ContextualItemLabel(ctx, "item", Nuklear.TextLeft) THEN END;
+    Fill(bounds, 20.0, 20.0, 80.0, 40.0);
+    Nuklear.CanvasFillRect(ctx, bounds, 4.0, c2);
+    Nuklear.CanvasStrokeArc(ctx, 50.0, 50.0, 20.0, 0.0, 3.14, 2.0, c2);
+    Nuklear.End(ctx);
+
+    SDL.SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL.RenderClear(renderer);
+    NuklearSDL3.Render(ctx, Nuklear.AntiAliasingOn);
+    NuklearSDL3.UpdateTextInput(ctx);
+    SDL.RenderPresent(renderer);
+    NuklearSDL3.MemoryMetrics(ctx, allocated, needed, calls);
+    ASSERT(calls >= 0);
+
+    NuklearSDL3.Shutdown(ctx);
+    ASSERT(ctx = NIL);
+    SDL.Destroy(renderer);
+    SDL.Destroy(window);
+    SDL.FlushEvents;
+    SDL.Quit;
+    Out.String("demo smoke ok"); Out.Ln
+  END DemoSmoke.
