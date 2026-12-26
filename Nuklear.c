@@ -585,6 +585,51 @@ void Nuklear__GroupEnd_(Nuklear__Context_ context_)
 	if (ctx_(context_) != NULL) nk_group_end(ctx_(context_));
 }
 
+void Nuklear__GroupEndBounds_(Nuklear__Context_ context_, struct Nuklear__Rect_ *bounds_, const OBNC_Td *bounds_td)
+{
+	struct nk_context *native_;
+	struct nk_window *window_;
+	struct nk_panel *panel_;
+	struct nk_rect groupBounds_;
+	struct nk_vec2 padding_;
+
+	(void) bounds_td;
+	if (bounds_ == NULL) {
+		return;
+	}
+	copyRect_(bounds_, nk_rect(0, 0, 0, 0));
+	native_ = ctx_(context_);
+	if (native_ == NULL) {
+		return;
+	}
+	window_ = native_->current;
+	if (window_ == NULL || window_->layout == NULL) {
+		return;
+	}
+	panel_ = window_->layout;
+	if (panel_->parent == NULL) {
+		return;
+	}
+	groupBounds_ = panel_->bounds;
+	padding_ = nk_panel_get_padding(&native_->style, NK_PANEL_GROUP);
+	groupBounds_.x -= padding_.x;
+	groupBounds_.y -= (panel_->header_height + panel_->menu.h);
+	groupBounds_.w += 2.0f * padding_.x;
+	groupBounds_.h += panel_->header_height + panel_->menu.h;
+	if (panel_->flags & NK_WINDOW_BORDER) {
+		groupBounds_.x -= panel_->border;
+		groupBounds_.y -= panel_->border;
+		groupBounds_.w += 2.0f * panel_->border;
+		groupBounds_.h += 2.0f * panel_->border;
+	}
+	if (!(panel_->flags & NK_WINDOW_NO_SCROLLBAR)) {
+		groupBounds_.w += native_->style.window.scrollbar_size.x;
+		groupBounds_.h += native_->style.window.scrollbar_size.y;
+	}
+	copyRect_(bounds_, groupBounds_);
+	nk_group_end(native_);
+}
+
 static void labelCall_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_, const struct Nuklear__Color_ *color_, int colored_, int wrap_)
 {
 	char *copy_;

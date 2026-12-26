@@ -492,6 +492,11 @@ MODULE Nuklear;
   BEGIN
   END GroupEnd;
 
+  PROCEDURE GroupEndBounds*(ctx: Context; VAR bounds: Rect);
+  BEGIN
+    bounds.x := 0.0; bounds.y := 0.0; bounds.w := 0.0; bounds.h := 0.0
+  END GroupEndBounds;
+
   PROCEDURE Label*(ctx: Context; text: ARRAY OF CHAR; align: SET);
   BEGIN
   END Label;

@@ -2548,12 +2548,11 @@ MODULE NuklearDemo;
           IF Nuklear.PropertyInt(ctx, "#G:", 0, it.color.g, 255, 1, 1.0) THEN END;
           IF Nuklear.PropertyInt(ctx, "#B:", 0, it.color.b, 255, 1, 1.0) THEN END;
           IF Nuklear.PropertyInt(ctx, "#A:", 0, it.color.a, 255, 1, 1.0) THEN END;
-          Nuklear.GroupEnd(ctx)
+          Nuklear.GroupEndBounds(ctx, b);
+          Nuklear.LayoutSpaceRectToLocal(ctx, b, lr);
+          lr.x := lr.x + editor.scrollX; lr.y := lr.y + editor.scrollY;
+          it.bounds := lr
         END;
-        Nuklear.WindowGetPanelBounds(ctx, b);
-        Nuklear.LayoutSpaceRectToLocal(ctx, b, lr);
-        lr.x := lr.x + editor.scrollX; lr.y := lr.y + editor.scrollY;
-        it.bounds := lr;
         space := FLOOR(Math.round(it.bounds.h / FLT(it.outputCount + 1)));
         FOR n := 0 TO it.outputCount - 1 DO
           FillBounds(circle, it.bounds.x + it.bounds.w - 4.0,
