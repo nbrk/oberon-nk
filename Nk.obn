@@ -1,4 +1,4 @@
-MODULE Nuklear;
+MODULE Nk;
 
   CONST
     (* Window flags *)
@@ -1333,4 +1333,4 @@ MODULE Nuklear;
     RETURN {}
   END EditStringZeroTerminated;
 
-END Nuklear.
+END Nk.

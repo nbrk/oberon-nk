@@ -1,40 +1,40 @@
 MODULE NuklearSDL3;
 
-  IMPORT SDL3, Nuklear;
+  IMPORT SDL3, Nk;
 
-  PROCEDURE New*(window, renderer: SDL3.Object): Nuklear.Context;
+  PROCEDURE New*(window, renderer: SDL3.Object): Nk.Context;
   BEGIN
     RETURN NIL
   END New;
 
-  PROCEDURE Shutdown*(VAR ctx: Nuklear.Context);
+  PROCEDURE Shutdown*(VAR ctx: Nk.Context);
   BEGIN
     ctx := NIL
   END Shutdown;
 
-  PROCEDURE HandleEvent*(ctx: Nuklear.Context; event: SDL3.Event): BOOLEAN;
+  PROCEDURE HandleEvent*(ctx: Nk.Context; event: SDL3.Event): BOOLEAN;
   BEGIN
     RETURN FALSE
   END HandleEvent;
 
-  PROCEDURE Render*(ctx: Nuklear.Context; antiAliasing: INTEGER);
+  PROCEDURE Render*(ctx: Nk.Context; antiAliasing: INTEGER);
   BEGIN
   END Render;
 
-  PROCEDURE UpdateTextInput*(ctx: Nuklear.Context);
+  PROCEDURE UpdateTextInput*(ctx: Nk.Context);
   BEGIN
   END UpdateTextInput;
 
-  PROCEDURE FontStashBegin*(ctx: Nuklear.Context): Nuklear.Atlas;
+  PROCEDURE FontStashBegin*(ctx: Nk.Context): Nk.Atlas;
   BEGIN
     RETURN NIL
   END FontStashBegin;
 
-  PROCEDURE FontStashEnd*(ctx: Nuklear.Context);
+  PROCEDURE FontStashEnd*(ctx: Nk.Context);
   BEGIN
   END FontStashEnd;
 
-  PROCEDURE MemoryMetrics*(ctx: Nuklear.Context; VAR allocated, needed, calls: INTEGER);
+  PROCEDURE MemoryMetrics*(ctx: Nk.Context; VAR allocated, needed, calls: INTEGER);
   BEGIN
     allocated := 0; needed := 0; calls := 0
   END MemoryMetrics;

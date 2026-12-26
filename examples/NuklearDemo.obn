@@ -1,6 +1,6 @@
 MODULE NuklearDemo;
 
-  IMPORT SDL, Nuklear, NuklearSDL3, Out, Math;
+  IMPORT SDL, Nk, NuklearSDL3, Out, Math;
 
   CONST
     WinW = 1280; WinH = 900;
@@ -14,8 +14,8 @@ MODULE NuklearDemo;
     NodeDesc* = RECORD
       id*: INTEGER;
       name*: ARRAY 32 OF CHAR;
-      bounds*: Nuklear.Rect;
-      color*: Nuklear.Color;
+      bounds*: Nk.Rect;
+      color*: Nk.Color;
       inputCount*, outputCount*: INTEGER;
       next*, prev*: Node
     END;
@@ -46,7 +46,7 @@ MODULE NuklearDemo;
       links*: ARRAY 64 OF Link;
       first*, last*, selected*: Node;
       nodeCount*, linkCount*: INTEGER;
-      bounds*: Nuklear.Rect;
+      bounds*: Nk.Rect;
       showGrid*: BOOLEAN;
       scrollX*, scrollY*: REAL;
       linking*: BOOLEAN;
@@ -56,9 +56,9 @@ MODULE NuklearDemo;
 
   VAR
     window, renderer: SDL.Object;
-    ctx: Nuklear.Context;
-    atlas: Nuklear.Atlas;
-    font: Nuklear.Font;
+    ctx: Nk.Context;
+    atlas: Nk.Atlas;
+    font: Nk.Font;
     event: SDL.Event;
     running: BOOLEAN;
 
@@ -80,19 +80,19 @@ MODULE NuklearDemo;
     weaponIndex, colMode: INTEGER;
     checkValues: ARRAY 5 OF BOOLEAN;
     position: ARRAY 3 OF REAL;
-    comboColor: Nuklear.Color;
-    comboColor2: Nuklear.ColorF;
+    comboColor: Nk.Color;
+    comboColor2: Nk.ColorF;
     progA, progB, progC, progD: INTEGER;
     chartSelection: REAL;
     timeH, timeM, timeS: INTEGER;
     dateDay, dateMonth, dateYear: INTEGER;
     popupActive: BOOLEAN;
-    popupColor: Nuklear.Color;
+    popupColor: Nk.Color;
     popupSelect: ARRAY 4 OF BOOLEAN;
     accumTime, tooltipDelay: REAL;
     tooltipClicked: BOOLEAN;
     tooltipText: ARRAY 64 OF CHAR;
-    tooltipOffset: Nuklear.Vec2;
+    tooltipOffset: Nk.Vec2;
     tooltipPos: INTEGER;
     showMarkers: BOOLEAN;
     chartLineIdx, chartColIdx: INTEGER;
@@ -112,7 +112,7 @@ MODULE NuklearDemo;
     splitH1, splitH2, splitH3: REAL;
 
     (* canvas state *)
-    canvasBg: Nuklear.Color;
+    canvasBg: Nk.Color;
 
     (* calculator *)
     calcA, calcB: REAL;
@@ -130,29 +130,29 @@ MODULE NuklearDemo;
     cBlue, cYellow, cLightBlue, cWhite, cRed, cDarkRed,
     cGreen, cDarkGreen, cBlack, cOrange, cCyan, cMagenta,
     cGrid, cNodeGray, cDarkBlue, cCanvasA, cCanvasB,
-    cCanvasLine, cCanvasCurve, cCanvasCircle: Nuklear.Color;
+    cCanvasLine, cCanvasCurve, cCanvasCircle: Nk.Color;
 
-  PROCEDURE FillBounds*(VAR r: Nuklear.Rect; x, y, w, h: REAL);
+  PROCEDURE FillBounds*(VAR r: Nk.Rect; x, y, w, h: REAL);
   BEGIN
     r.x := x; r.y := y; r.w := w; r.h := h
   END FillBounds;
 
-  PROCEDURE SetColor*(VAR c: Nuklear.Color; r, g, b, a: INTEGER);
+  PROCEDURE SetColor*(VAR c: Nk.Color; r, g, b, a: INTEGER);
   BEGIN
     c.r := r; c.g := g; c.b := b; c.a := a
   END SetColor;
 
-  PROCEDURE SetColorF*(VAR c: Nuklear.ColorF; r, g, b, a: REAL);
+  PROCEDURE SetColorF*(VAR c: Nk.ColorF; r, g, b, a: REAL);
   BEGIN
     c.r := r; c.g := g; c.b := b; c.a := a
   END SetColorF;
 
-  PROCEDURE RGB*(r, g, b: INTEGER; VAR c: Nuklear.Color);
+  PROCEDURE RGB*(r, g, b: INTEGER; VAR c: Nk.Color);
   BEGIN
     SetColor(c, r, g, b, 255)
   END RGB;
 
-  PROCEDURE RGBF*(r, g, b, a: REAL; VAR c: Nuklear.ColorF);
+  PROCEDURE RGBF*(r, g, b, a: REAL; VAR c: Nk.ColorF);
   BEGIN
     SetColorF(c, r, g, b, a)
   END RGBF;
@@ -276,16 +276,16 @@ MODULE NuklearDemo;
   PROCEDURE ApplyTheme*(theme: INTEGER);
   BEGIN
     CASE theme OF
-      0: Nuklear.StyleDefault(ctx)
-    | 1: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeWhite)
-    | 2: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeRed)
-    | 3: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeBlue)
-    | 4: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeDark)
-    | 5: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeDracula)
-    | 6: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeCatppuccinLatte)
-    | 7: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeCatppuccinFrappe)
-    | 8: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeCatppuccinMacchiato)
-    | 9: Nuklear.StyleSetTheme(ctx, Nuklear.ThemeCatppuccinMocha)
+      0: Nk.StyleDefault(ctx)
+    | 1: Nk.StyleSetTheme(ctx, Nk.ThemeWhite)
+    | 2: Nk.StyleSetTheme(ctx, Nk.ThemeRed)
+    | 3: Nk.StyleSetTheme(ctx, Nk.ThemeBlue)
+    | 4: Nk.StyleSetTheme(ctx, Nk.ThemeDark)
+    | 5: Nk.StyleSetTheme(ctx, Nk.ThemeDracula)
+    | 6: Nk.StyleSetTheme(ctx, Nk.ThemeCatppuccinLatte)
+    | 7: Nk.StyleSetTheme(ctx, Nk.ThemeCatppuccinFrappe)
+    | 8: Nk.StyleSetTheme(ctx, Nk.ThemeCatppuccinMacchiato)
+    | 9: Nk.StyleSetTheme(ctx, Nk.ThemeCatppuccinMocha)
     END
   END ApplyTheme;
 
@@ -293,10 +293,10 @@ MODULE NuklearDemo;
     VAR i: INTEGER;
   BEGIN
     showMenu := TRUE; disableWidgets := FALSE; showAbout := FALSE;
-    windowFlags := Nuklear.WindowTitle + Nuklear.WindowBorder +
-      Nuklear.WindowScalable + Nuklear.WindowMovable +
-      Nuklear.WindowMinimizable + Nuklear.WindowScrollAutoHide;
-    headerAlign := Nuklear.HeaderRight; currentTheme := 0;
+    windowFlags := Nk.WindowTitle + Nk.WindowBorder +
+      Nk.WindowScalable + Nk.WindowMovable +
+      Nk.WindowMinimizable + Nk.WindowScrollAutoHide;
+    headerAlign := Nk.HeaderRight; currentTheme := 0;
     mprog := 60; mslider := 10; mcheck := TRUE; prog := 40; slider := 10; check := TRUE;
     menuFile := FALSE; menuEdit := FALSE;
     menuView := FALSE; menuChart := FALSE; intSlider := 5; floatSlider := 2.5; intKnob := 5; floatKnob := 2.5;
@@ -357,18 +357,18 @@ MODULE NuklearDemo;
 
   (* ---------------- overview ---------------- *)
   PROCEDURE OverviewAboutPopup;
-    VAR r: Nuklear.Rect;
+    VAR r: Nk.Rect;
   BEGIN
     IF showAbout THEN
       FillBounds(r, 20.0, 100.0, 300.0, 190.0);
-      IF Nuklear.PopupBegin(ctx, Nuklear.PopupStatic, "About",
-        Nuklear.WindowClosable, r) THEN
-        Nuklear.LayoutRowDynamic(ctx, 20.0, 1);
-        Nuklear.Label(ctx, "Nuklear", Nuklear.TextLeft);
-        Nuklear.Label(ctx, "By Micha Mettke", Nuklear.TextLeft);
-        Nuklear.Label(ctx, "nuklear is licensed under the public domain License.",
-          Nuklear.TextLeft);
-        Nuklear.PopupEnd(ctx)
+      IF Nk.PopupBegin(ctx, Nk.PopupStatic, "About",
+        Nk.WindowClosable, r) THEN
+        Nk.LayoutRowDynamic(ctx, 20.0, 1);
+        Nk.Label(ctx, "Nuklear", Nk.TextLeft);
+        Nk.Label(ctx, "By Micha Mettke", Nk.TextLeft);
+        Nk.Label(ctx, "nuklear is licensed under the public domain License.",
+          Nk.TextLeft);
+        Nk.PopupEnd(ctx)
       ELSE
         showAbout := FALSE
       END
@@ -379,276 +379,276 @@ MODULE NuklearDemo;
     VAR i: INTEGER; vals: ARRAY 12 OF REAL;
   BEGIN
     IF showMenu THEN
-      Nuklear.MenubarBegin(ctx);
-      Nuklear.LayoutRowBegin(ctx, Nuklear.LayoutStatic, 25.0, 5);
-      Nuklear.LayoutRowPush(ctx, 45.0);
-      IF Nuklear.MenuBeginLabel(ctx, "MENU", Nuklear.TextLeft, 120.0, 200.0) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-        IF Nuklear.MenuItemLabel(ctx, "Hide", Nuklear.TextLeft) THEN showMenu := FALSE END;
-        IF Nuklear.MenuItemLabel(ctx, "About", Nuklear.TextLeft) THEN showAbout := TRUE END;
-        IF Nuklear.Progress(ctx, prog, 100, TRUE) THEN END;
-        IF Nuklear.SliderInt(ctx, 0, slider, 16, 1) THEN END;
-        IF Nuklear.CheckboxLabel(ctx, "check", check) THEN END;
-        Nuklear.MenuEnd(ctx)
+      Nk.MenubarBegin(ctx);
+      Nk.LayoutRowBegin(ctx, Nk.LayoutStatic, 25.0, 5);
+      Nk.LayoutRowPush(ctx, 45.0);
+      IF Nk.MenuBeginLabel(ctx, "MENU", Nk.TextLeft, 120.0, 200.0) THEN
+        Nk.LayoutRowDynamic(ctx, 25.0, 1);
+        IF Nk.MenuItemLabel(ctx, "Hide", Nk.TextLeft) THEN showMenu := FALSE END;
+        IF Nk.MenuItemLabel(ctx, "About", Nk.TextLeft) THEN showAbout := TRUE END;
+        IF Nk.Progress(ctx, prog, 100, TRUE) THEN END;
+        IF Nk.SliderInt(ctx, 0, slider, 16, 1) THEN END;
+        IF Nk.CheckboxLabel(ctx, "check", check) THEN END;
+        Nk.MenuEnd(ctx)
       END;
-      Nuklear.LayoutRowPush(ctx, 60.0);
-      IF Nuklear.MenuBeginLabel(ctx, "ADVANCED", Nuklear.TextLeft, 200.0, 600.0) THEN
-        IF Nuklear.TreeStatePush(ctx, Nuklear.TreeTab, "FILE",
+      Nk.LayoutRowPush(ctx, 60.0);
+      IF Nk.MenuBeginLabel(ctx, "ADVANCED", Nk.TextLeft, 200.0, 600.0) THEN
+        IF Nk.TreeStatePush(ctx, Nk.TreeTab, "FILE",
           menuFile) THEN
-          IF Nuklear.MenuItemLabel(ctx, "New", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Open", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Save", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Close", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Exit", Nuklear.TextLeft) THEN END;
-          Nuklear.TreePop(ctx)
+          IF Nk.MenuItemLabel(ctx, "New", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Open", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Save", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Close", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Exit", Nk.TextLeft) THEN END;
+          Nk.TreePop(ctx)
         END;
-        IF Nuklear.TreeStatePush(ctx, Nuklear.TreeTab, "EDIT",
+        IF Nk.TreeStatePush(ctx, Nk.TreeTab, "EDIT",
           menuEdit) THEN
-          IF Nuklear.MenuItemLabel(ctx, "Copy", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Delete", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Cut", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Paste", Nuklear.TextLeft) THEN END;
-          Nuklear.TreePop(ctx)
+          IF Nk.MenuItemLabel(ctx, "Copy", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Delete", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Cut", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Paste", Nk.TextLeft) THEN END;
+          Nk.TreePop(ctx)
         END;
-        IF Nuklear.TreeStatePush(ctx, Nuklear.TreeTab, "VIEW",
+        IF Nk.TreeStatePush(ctx, Nk.TreeTab, "VIEW",
           menuView) THEN
-          IF Nuklear.MenuItemLabel(ctx, "About", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Options", Nuklear.TextLeft) THEN END;
-          IF Nuklear.MenuItemLabel(ctx, "Customize", Nuklear.TextLeft) THEN END;
-          Nuklear.TreePop(ctx)
+          IF Nk.MenuItemLabel(ctx, "About", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Options", Nk.TextLeft) THEN END;
+          IF Nk.MenuItemLabel(ctx, "Customize", Nk.TextLeft) THEN END;
+          Nk.TreePop(ctx)
         END;
-        IF Nuklear.TreeStatePush(ctx, Nuklear.TreeTab, "CHART",
+        IF Nk.TreeStatePush(ctx, Nk.TreeTab, "CHART",
           menuChart) THEN
-          Nuklear.LayoutRowDynamic(ctx, 150.0, 1);
+          Nk.LayoutRowDynamic(ctx, 150.0, 1);
           vals[0] := 26.0; vals[1] := 13.0; vals[2] := 30.0; vals[3] := 15.0;
           vals[4] := 25.0; vals[5] := 10.0; vals[6] := 20.0; vals[7] := 40.0;
           vals[8] := 12.0; vals[9] := 8.0; vals[10] := 22.0; vals[11] := 28.0;
-          IF Nuklear.ChartBegin(ctx, Nuklear.ChartColumns, 12, 0.0, 50.0) THEN
+          IF Nk.ChartBegin(ctx, Nk.ChartColumns, 12, 0.0, 50.0) THEN
             FOR i := 0 TO 11 DO
-              IF Nuklear.ChartPush(ctx, vals[i]) # {} THEN END
+              IF Nk.ChartPush(ctx, vals[i]) # {} THEN END
             END;
-            Nuklear.ChartEnd(ctx)
+            Nk.ChartEnd(ctx)
           END;
-          Nuklear.TreePop(ctx)
+          Nk.TreePop(ctx)
         END;
-        Nuklear.MenuEnd(ctx)
+        Nk.MenuEnd(ctx)
       END;
-      Nuklear.LayoutRowPush(ctx, 70.0);
-      IF Nuklear.Progress(ctx, mprog, 100, TRUE) THEN END;
-      IF Nuklear.SliderInt(ctx, 0, mslider, 16, 1) THEN END;
-      IF Nuklear.CheckboxLabel(ctx, "check", mcheck) THEN END;
-      Nuklear.MenubarEnd(ctx)
+      Nk.LayoutRowPush(ctx, 70.0);
+      IF Nk.Progress(ctx, mprog, 100, TRUE) THEN END;
+      IF Nk.SliderInt(ctx, 0, mslider, 16, 1) THEN END;
+      IF Nk.CheckboxLabel(ctx, "check", mcheck) THEN END;
+      Nk.MenubarEnd(ctx)
     END
   END OverviewMenubar;
 
   PROCEDURE OverviewStyleSelector;
     VAR s: ARRAY 32 OF CHAR; i: INTEGER;
   BEGIN
-    Nuklear.LayoutRowDynamic(ctx, 0.0, 2);
-    Nuklear.Label(ctx, "Style:", Nuklear.TextLeft);
+    Nk.LayoutRowDynamic(ctx, 0.0, 2);
+    Nk.Label(ctx, "Style:", Nk.TextLeft);
     ThemeName(currentTheme, s);
-    IF Nuklear.ComboBeginLabel(ctx, s, 200.0, 200.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
+    IF Nk.ComboBeginLabel(ctx, s, 200.0, 200.0) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
       FOR i := 0 TO 9 DO
         ThemeName(i, s);
-        IF Nuklear.ComboItemLabel(ctx, s, Nuklear.TextLeft) THEN
+        IF Nk.ComboItemLabel(ctx, s, Nk.TextLeft) THEN
           currentTheme := i; ApplyTheme(i)
         END
       END;
-      Nuklear.ComboEnd(ctx)
+      Nk.ComboEnd(ctx)
     END
   END OverviewStyleSelector;
 
   PROCEDURE OverviewWindowFlags;
   BEGIN
-    IF Nuklear.TreePush(ctx, Nuklear.TreeTab, "Window", FALSE, 1) THEN
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 2);
-      IF Nuklear.CheckboxLabel(ctx, "Menu", showMenu) THEN END;
-      IF Nuklear.CheckboxFlagsLabel(ctx, "Titlebar", windowFlags,
-        Nuklear.WindowTitle) THEN END;
-      IF Nuklear.CheckboxFlagsLabel(ctx, "Border", windowFlags,
-        Nuklear.WindowBorder) THEN END;
-      IF Nuklear.CheckboxFlagsLabel(ctx, "Resizable", windowFlags,
-        Nuklear.WindowScalable) THEN END;
-      IF Nuklear.CheckboxFlagsLabel(ctx, "Movable", windowFlags,
-        Nuklear.WindowMovable) THEN END;
-      IF Nuklear.CheckboxFlagsLabel(ctx, "No Scrollbar", windowFlags,
-        Nuklear.WindowNoScrollbar) THEN END;
-      IF Nuklear.CheckboxFlagsLabel(ctx, "Minimizable", windowFlags,
-        Nuklear.WindowMinimizable) THEN END;
-      IF Nuklear.CheckboxFlagsLabel(ctx, "Scale Left", windowFlags,
-        Nuklear.WindowScaleLeft) THEN END;
-      IF Nuklear.CheckboxLabel(ctx, "Disable widgets", disableWidgets) THEN END;
-      Nuklear.TreePop(ctx)
+    IF Nk.TreePush(ctx, Nk.TreeTab, "Window", FALSE, 1) THEN
+      Nk.LayoutRowDynamic(ctx, 30.0, 2);
+      IF Nk.CheckboxLabel(ctx, "Menu", showMenu) THEN END;
+      IF Nk.CheckboxFlagsLabel(ctx, "Titlebar", windowFlags,
+        Nk.WindowTitle) THEN END;
+      IF Nk.CheckboxFlagsLabel(ctx, "Border", windowFlags,
+        Nk.WindowBorder) THEN END;
+      IF Nk.CheckboxFlagsLabel(ctx, "Resizable", windowFlags,
+        Nk.WindowScalable) THEN END;
+      IF Nk.CheckboxFlagsLabel(ctx, "Movable", windowFlags,
+        Nk.WindowMovable) THEN END;
+      IF Nk.CheckboxFlagsLabel(ctx, "No Scrollbar", windowFlags,
+        Nk.WindowNoScrollbar) THEN END;
+      IF Nk.CheckboxFlagsLabel(ctx, "Minimizable", windowFlags,
+        Nk.WindowMinimizable) THEN END;
+      IF Nk.CheckboxFlagsLabel(ctx, "Scale Left", windowFlags,
+        Nk.WindowScaleLeft) THEN END;
+      IF Nk.CheckboxLabel(ctx, "Disable widgets", disableWidgets) THEN END;
+      Nk.TreePop(ctx)
     END
   END OverviewWindowFlags;
 
   PROCEDURE OverviewTextWidgets;
   BEGIN
-    Nuklear.LayoutRowDynamic(ctx, 20.0, 1);
-    Nuklear.Label(ctx, "Label aligned left", Nuklear.TextLeft);
-    Nuklear.Label(ctx, "Label aligned centered", Nuklear.TextCentered);
-    Nuklear.Label(ctx, "Label aligned right", Nuklear.TextRight);
-    Nuklear.LabelColored(ctx, "Blue text", Nuklear.TextLeft, cBlue);
-    Nuklear.LabelColored(ctx, "Yellow text", Nuklear.TextLeft, cYellow);
-    Nuklear.Text(ctx, "Text without /0", Nuklear.TextRight);
-    Nuklear.LayoutRowStatic(ctx, 100.0, 200, 1);
-    Nuklear.LabelWrap(ctx,
+    Nk.LayoutRowDynamic(ctx, 20.0, 1);
+    Nk.Label(ctx, "Label aligned left", Nk.TextLeft);
+    Nk.Label(ctx, "Label aligned centered", Nk.TextCentered);
+    Nk.Label(ctx, "Label aligned right", Nk.TextRight);
+    Nk.LabelColored(ctx, "Blue text", Nk.TextLeft, cBlue);
+    Nk.LabelColored(ctx, "Yellow text", Nk.TextLeft, cYellow);
+    Nk.Text(ctx, "Text without /0", Nk.TextRight);
+    Nk.LayoutRowStatic(ctx, 100.0, 200, 1);
+    Nk.LabelWrap(ctx,
       "This is a very long line to hopefully get this text to be wrapped into multiple lines to show line wrapping");
-    Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-    Nuklear.LabelWrap(ctx,
+    Nk.LayoutRowDynamic(ctx, 100.0, 1);
+    Nk.LabelWrap(ctx,
       "This is another long text to show dynamic window changes on multiline text")
   END OverviewTextWidgets;
 
   PROCEDURE OverviewLinkWidgets;
     VAR dummy: BOOLEAN;
   BEGIN
-    Nuklear.LayoutRowDynamic(ctx, 20.0, 1);
-    dummy := Nuklear.LinkLabel(ctx, "Default underlined link", Nuklear.TextLeft);
-    dummy := Nuklear.LinkLabelHoverUnderline(ctx, "Underline on hover", Nuklear.TextLeft);
-    dummy := Nuklear.LinkLabelNoUnderline(ctx, "No underline", Nuklear.TextLeft);
-    dummy := Nuklear.LinkLabelColored(ctx, "Colored link", Nuklear.TextLeft,
+    Nk.LayoutRowDynamic(ctx, 20.0, 1);
+    dummy := Nk.LinkLabel(ctx, "Default underlined link", Nk.TextLeft);
+    dummy := Nk.LinkLabelHoverUnderline(ctx, "Underline on hover", Nk.TextLeft);
+    dummy := Nk.LinkLabelNoUnderline(ctx, "No underline", Nk.TextLeft);
+    dummy := Nk.LinkLabelColored(ctx, "Colored link", Nk.TextLeft,
       cLightBlue);
-    dummy := Nuklear.LinkLabel(ctx, "Left aligned link", Nuklear.TextLeft);
-    dummy := Nuklear.LinkLabel(ctx, "Centered link", Nuklear.TextCentered);
-    dummy := Nuklear.LinkLabel(ctx, "Right aligned link", Nuklear.TextRight);
-    Nuklear.WidgetDisableBegin(ctx);
-    dummy := Nuklear.LinkLabel(ctx, "Disabled link", Nuklear.TextLeft);
-    Nuklear.WidgetDisableEnd(ctx)
+    dummy := Nk.LinkLabel(ctx, "Left aligned link", Nk.TextLeft);
+    dummy := Nk.LinkLabel(ctx, "Centered link", Nk.TextCentered);
+    dummy := Nk.LinkLabel(ctx, "Right aligned link", Nk.TextRight);
+    Nk.WidgetDisableBegin(ctx);
+    dummy := Nk.LinkLabel(ctx, "Disabled link", Nk.TextLeft);
+    Nk.WidgetDisableEnd(ctx)
   END OverviewLinkWidgets;
 
   PROCEDURE OverviewButtonWidgets;
   BEGIN
-    Nuklear.LayoutRowStatic(ctx, 30.0, 100, 3);
-    IF Nuklear.ButtonLabel(ctx, "Button") THEN END;
-    Nuklear.InputButtonBehavior(ctx, Nuklear.ButtonRepeater);
-    IF Nuklear.ButtonLabel(ctx, "Repeater") THEN END;
-    Nuklear.InputButtonBehavior(ctx, Nuklear.ButtonDefault);
-    IF Nuklear.ButtonColor(ctx, cBlue) THEN END;
-    Nuklear.LayoutRowStatic(ctx, 25.0, 25, 8);
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolCircleSolid) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolRectSolid) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolCircleOutline) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolRectOutline) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolTriangleUp) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolTriangleRight) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolTriangleDown) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolTriangleLeft) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolTriangleUpOutline) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolTriangleRightOutline) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolTriangleDownOutline) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolTriangleLeftOutline) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolChevronUp) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolChevronRight) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolChevronDown) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolChevronLeft) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolHamburger) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolX) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolUnderscore) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolPlus) THEN END;
-    IF Nuklear.ButtonSymbol(ctx, Nuklear.SymbolMinus) THEN END;
-    Nuklear.LayoutRowStatic(ctx, 30.0, 100, 2);
-    IF Nuklear.ButtonSymbolLabel(ctx, Nuklear.SymbolTriangleLeft, "prev",
-      Nuklear.TextRight) THEN END;
-    IF Nuklear.ButtonSymbolLabel(ctx, Nuklear.SymbolTriangleRight, "next",
-      Nuklear.TextLeft) THEN END
+    Nk.LayoutRowStatic(ctx, 30.0, 100, 3);
+    IF Nk.ButtonLabel(ctx, "Button") THEN END;
+    Nk.InputButtonBehavior(ctx, Nk.ButtonRepeater);
+    IF Nk.ButtonLabel(ctx, "Repeater") THEN END;
+    Nk.InputButtonBehavior(ctx, Nk.ButtonDefault);
+    IF Nk.ButtonColor(ctx, cBlue) THEN END;
+    Nk.LayoutRowStatic(ctx, 25.0, 25, 8);
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolCircleSolid) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolRectSolid) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolCircleOutline) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolRectOutline) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolTriangleUp) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolTriangleRight) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolTriangleDown) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolTriangleLeft) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolTriangleUpOutline) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolTriangleRightOutline) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolTriangleDownOutline) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolTriangleLeftOutline) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolChevronUp) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolChevronRight) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolChevronDown) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolChevronLeft) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolHamburger) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolX) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolUnderscore) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolPlus) THEN END;
+    IF Nk.ButtonSymbol(ctx, Nk.SymbolMinus) THEN END;
+    Nk.LayoutRowStatic(ctx, 30.0, 100, 2);
+    IF Nk.ButtonSymbolLabel(ctx, Nk.SymbolTriangleLeft, "prev",
+      Nk.TextRight) THEN END;
+    IF Nk.ButtonSymbolLabel(ctx, Nk.SymbolTriangleRight, "next",
+      Nk.TextLeft) THEN END
   END OverviewButtonWidgets;
 
   PROCEDURE OverviewBasicWidgets;
     VAR ratio: ARRAY 2 OF REAL;
   BEGIN
     ratio[0] := 120.0; ratio[1] := 150.0;
-    Nuklear.LayoutRowDynamic(ctx, 0.0, 1);
-    IF Nuklear.CheckboxLabel(ctx, "CheckLeft TextLeft", checkboxLeftLeft) THEN END;
-    IF Nuklear.CheckboxLabelAlign(ctx, "CheckCenter TextRight",
-      checkboxCenterRight, Nuklear.WidgetCentered, Nuklear.TextRight) THEN END;
-    IF Nuklear.CheckboxLabelAlign(ctx, "CheckRight TextRight",
-      checkboxRightRight, Nuklear.WidgetLeft, Nuklear.TextRight) THEN END;
-    IF Nuklear.CheckboxLabelAlign(ctx, "CheckRight TextLeft",
-      checkboxRightLeft, Nuklear.WidgetRight, Nuklear.TextLeft) THEN END;
-    Nuklear.LayoutRowStatic(ctx, 30.0, 80, 3);
-    IF Nuklear.OptionLabel(ctx, "optionA", optionLeft = 0) THEN optionLeft := 0 END;
-    IF Nuklear.OptionLabel(ctx, "optionB", optionLeft = 1) THEN optionLeft := 1 END;
-    IF Nuklear.OptionLabel(ctx, "optionC", optionLeft = 2) THEN optionLeft := 2 END;
-    Nuklear.LayoutRowStatic(ctx, 30.0, 80, 3);
-    IF Nuklear.OptionLabelAlign(ctx, "optionA", optionRight = 0,
-      Nuklear.WidgetRight, Nuklear.TextRight) THEN optionRight := 0 END;
-    IF Nuklear.OptionLabelAlign(ctx, "optionB", optionRight = 1,
-      Nuklear.WidgetRight, Nuklear.TextRight) THEN optionRight := 1 END;
-    IF Nuklear.OptionLabelAlign(ctx, "optionC", optionRight = 2,
-      Nuklear.WidgetRight, Nuklear.TextRight) THEN optionRight := 2 END;
-    Nuklear.LayoutRow(ctx, Nuklear.LayoutStatic, 30.0, 2, ratio);
-    Nuklear.Label(ctx, "Slider int", Nuklear.TextLeft);
-    IF Nuklear.SliderInt(ctx, 0, intSlider, 10, 1) THEN END;
-    Nuklear.Label(ctx, "Slider float", Nuklear.TextLeft);
-    IF Nuklear.SliderFloat(ctx, 0.0, floatSlider, 5.0, 0.5) THEN END;
-    Nuklear.Label(ctx, "Progressbar:", Nuklear.TextLeft);
-    IF Nuklear.Progress(ctx, progValue, 100, TRUE) THEN END;
-    Nuklear.LayoutRow(ctx, Nuklear.LayoutStatic, 40.0, 2, ratio);
-    Nuklear.Label(ctx, "Knob int:", Nuklear.TextLeft);
-    IF Nuklear.KnobInt(ctx, 0, intKnob, 10, 1, Nuklear.HeadingDown, 60.0) THEN END;
-    Nuklear.Label(ctx, "Knob float:", Nuklear.TextLeft);
-    IF Nuklear.KnobFloat(ctx, 0.0, floatKnob, 5.0, 0.5, Nuklear.HeadingDown,
+    Nk.LayoutRowDynamic(ctx, 0.0, 1);
+    IF Nk.CheckboxLabel(ctx, "CheckLeft TextLeft", checkboxLeftLeft) THEN END;
+    IF Nk.CheckboxLabelAlign(ctx, "CheckCenter TextRight",
+      checkboxCenterRight, Nk.WidgetCentered, Nk.TextRight) THEN END;
+    IF Nk.CheckboxLabelAlign(ctx, "CheckRight TextRight",
+      checkboxRightRight, Nk.WidgetLeft, Nk.TextRight) THEN END;
+    IF Nk.CheckboxLabelAlign(ctx, "CheckRight TextLeft",
+      checkboxRightLeft, Nk.WidgetRight, Nk.TextLeft) THEN END;
+    Nk.LayoutRowStatic(ctx, 30.0, 80, 3);
+    IF Nk.OptionLabel(ctx, "optionA", optionLeft = 0) THEN optionLeft := 0 END;
+    IF Nk.OptionLabel(ctx, "optionB", optionLeft = 1) THEN optionLeft := 1 END;
+    IF Nk.OptionLabel(ctx, "optionC", optionLeft = 2) THEN optionLeft := 2 END;
+    Nk.LayoutRowStatic(ctx, 30.0, 80, 3);
+    IF Nk.OptionLabelAlign(ctx, "optionA", optionRight = 0,
+      Nk.WidgetRight, Nk.TextRight) THEN optionRight := 0 END;
+    IF Nk.OptionLabelAlign(ctx, "optionB", optionRight = 1,
+      Nk.WidgetRight, Nk.TextRight) THEN optionRight := 1 END;
+    IF Nk.OptionLabelAlign(ctx, "optionC", optionRight = 2,
+      Nk.WidgetRight, Nk.TextRight) THEN optionRight := 2 END;
+    Nk.LayoutRow(ctx, Nk.LayoutStatic, 30.0, 2, ratio);
+    Nk.Label(ctx, "Slider int", Nk.TextLeft);
+    IF Nk.SliderInt(ctx, 0, intSlider, 10, 1) THEN END;
+    Nk.Label(ctx, "Slider float", Nk.TextLeft);
+    IF Nk.SliderFloat(ctx, 0.0, floatSlider, 5.0, 0.5) THEN END;
+    Nk.Label(ctx, "Progressbar:", Nk.TextLeft);
+    IF Nk.Progress(ctx, progValue, 100, TRUE) THEN END;
+    Nk.LayoutRow(ctx, Nk.LayoutStatic, 40.0, 2, ratio);
+    Nk.Label(ctx, "Knob int:", Nk.TextLeft);
+    IF Nk.KnobInt(ctx, 0, intKnob, 10, 1, Nk.HeadingDown, 60.0) THEN END;
+    Nk.Label(ctx, "Knob float:", Nk.TextLeft);
+    IF Nk.KnobFloat(ctx, 0.0, floatKnob, 5.0, 0.5, Nk.HeadingDown,
       60.0) THEN END;
-    Nuklear.LayoutRow(ctx, Nuklear.LayoutStatic, 25.0, 2, ratio);
-    Nuklear.Label(ctx, "Property float:", Nuklear.TextLeft);
-    IF Nuklear.PropertyFloat(ctx, "Float:", 0.0, propertyFloat, 64.0, 0.1,
+    Nk.LayoutRow(ctx, Nk.LayoutStatic, 25.0, 2, ratio);
+    Nk.Label(ctx, "Property float:", Nk.TextLeft);
+    IF Nk.PropertyFloat(ctx, "Float:", 0.0, propertyFloat, 64.0, 0.1,
       0.2) THEN END;
-    Nuklear.Label(ctx, "Property int:", Nuklear.TextLeft);
-    IF Nuklear.PropertyInt(ctx, "Int:", 0, propertyInt, 100, 1, 1.0) THEN END;
-    Nuklear.Label(ctx, "Property neg:", Nuklear.TextLeft);
-    IF Nuklear.PropertyInt(ctx, "Neg:", -10, propertyNeg, 10, 1, 1.0) THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-    Nuklear.Label(ctx, "Range:", Nuklear.TextLeft);
-    Nuklear.LayoutRowDynamic(ctx, 25.0, 3);
-    IF Nuklear.PropertyFloat(ctx, "#min:", 0.0, rangeFloatMin,
+    Nk.Label(ctx, "Property int:", Nk.TextLeft);
+    IF Nk.PropertyInt(ctx, "Int:", 0, propertyInt, 100, 1, 1.0) THEN END;
+    Nk.Label(ctx, "Property neg:", Nk.TextLeft);
+    IF Nk.PropertyInt(ctx, "Neg:", -10, propertyNeg, 10, 1, 1.0) THEN END;
+    Nk.LayoutRowDynamic(ctx, 25.0, 1);
+    Nk.Label(ctx, "Range:", Nk.TextLeft);
+    Nk.LayoutRowDynamic(ctx, 25.0, 3);
+    IF Nk.PropertyFloat(ctx, "#min:", 0.0, rangeFloatMin,
       rangeFloatMax, 1.0, 0.2) THEN END;
-    IF Nuklear.PropertyFloat(ctx, "#float:", rangeFloatMin, rangeFloatValue,
+    IF Nk.PropertyFloat(ctx, "#float:", rangeFloatMin, rangeFloatValue,
       rangeFloatMax, 1.0, 0.2) THEN END;
-    IF Nuklear.PropertyFloat(ctx, "#max:", rangeFloatMin, rangeFloatMax,
+    IF Nk.PropertyFloat(ctx, "#max:", rangeFloatMin, rangeFloatMax,
       100.0, 1.0, 0.2) THEN END;
-    IF Nuklear.PropertyInt(ctx, "#min:", -2147483647, rangeIntMin,
+    IF Nk.PropertyInt(ctx, "#min:", -2147483647, rangeIntMin,
       rangeIntMax, 1, 10.0) THEN END;
-    IF Nuklear.PropertyInt(ctx, "#neg:", rangeIntMin, rangeIntValue,
+    IF Nk.PropertyInt(ctx, "#neg:", rangeIntMin, rangeIntValue,
       rangeIntMax, 1, 10.0) THEN END;
-    IF Nuklear.PropertyInt(ctx, "#max:", rangeIntMin, rangeIntMax,
+    IF Nk.PropertyInt(ctx, "#max:", rangeIntMin, rangeIntMax,
       2147483647, 1, 10.0) THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 0.0, 2);
-    Nuklear.Label(ctx, "Hidden Label:", Nuklear.TextLeft);
-    IF Nuklear.PropertyInt(ctx, "##Hidden Label", rangeIntMin,
+    Nk.LayoutRowDynamic(ctx, 0.0, 2);
+    Nk.Label(ctx, "Hidden Label:", Nk.TextLeft);
+    IF Nk.PropertyInt(ctx, "##Hidden Label", rangeIntMin,
       rangeIntValueHidden, 2147483647, 1, 10.0) THEN END
   END OverviewBasicWidgets;
 
   PROCEDURE OverviewInactive;
   BEGIN
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    IF Nuklear.CheckboxLabel(ctx, "Inactive", inactive) THEN END;
-    Nuklear.LayoutRowStatic(ctx, 30.0, 80, 1);
-    IF inactive THEN Nuklear.WidgetDisableBegin(ctx) END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.WidgetDisableEnd(ctx)
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    IF Nk.CheckboxLabel(ctx, "Inactive", inactive) THEN END;
+    Nk.LayoutRowStatic(ctx, 30.0, 80, 1);
+    IF inactive THEN Nk.WidgetDisableBegin(ctx) END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.WidgetDisableEnd(ctx)
   END OverviewInactive;
 
   PROCEDURE OverviewSelectable;
     VAR i, x, y: INTEGER; changed: BOOLEAN;
   BEGIN
-    IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "List", FALSE, 2) THEN
-      Nuklear.LayoutRowStatic(ctx, 18.0, 100, 1);
-      IF Nuklear.SelectableLabel(ctx, "Selectable", Nuklear.TextLeft,
+    IF Nk.TreePush(ctx, Nk.TreeNode, "List", FALSE, 2) THEN
+      Nk.LayoutRowStatic(ctx, 18.0, 100, 1);
+      IF Nk.SelectableLabel(ctx, "Selectable", Nk.TextLeft,
         selectedList[0]) THEN END;
-      IF Nuklear.SelectableLabel(ctx, "Selectable", Nuklear.TextLeft,
+      IF Nk.SelectableLabel(ctx, "Selectable", Nk.TextLeft,
         selectedList[1]) THEN END;
-      Nuklear.Label(ctx, "Not Selectable", Nuklear.TextLeft);
-      IF Nuklear.SelectableLabel(ctx, "Selectable", Nuklear.TextLeft,
+      Nk.Label(ctx, "Not Selectable", Nk.TextLeft);
+      IF Nk.SelectableLabel(ctx, "Selectable", Nk.TextLeft,
         selectedList[2]) THEN END;
-      IF Nuklear.SelectableLabel(ctx, "Selectable", Nuklear.TextLeft,
+      IF Nk.SelectableLabel(ctx, "Selectable", Nk.TextLeft,
         selectedList[3]) THEN END;
-      Nuklear.TreePop(ctx)
+      Nk.TreePop(ctx)
     END;
-    IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Grid", FALSE, 3) THEN
-      Nuklear.LayoutRowStatic(ctx, 50.0, 50, 4);
+    IF Nk.TreePush(ctx, Nk.TreeNode, "Grid", FALSE, 3) THEN
+      Nk.LayoutRowStatic(ctx, 50.0, 50, 4);
       FOR i := 0 TO 15 DO
-        changed := Nuklear.SelectableLabel(ctx, "Z", Nuklear.TextCentered,
+        changed := Nk.SelectableLabel(ctx, "Z", Nk.TextCentered,
           selectedGrid[i]);
         IF changed THEN
           x := i MOD 4; y := i DIV 4;
@@ -658,7 +658,7 @@ MODULE NuklearDemo;
           IF y < 3 THEN selectedGrid[i + 4] := ~selectedGrid[i + 4] END
         END
       END;
-      Nuklear.TreePop(ctx)
+      Nk.TreePop(ctx)
     END
   END OverviewSelectable;
 
@@ -670,135 +670,135 @@ MODULE NuklearDemo;
         vals: ARRAY 12 OF REAL;
         changed: BOOLEAN;
   BEGIN
-    Nuklear.LayoutRowStatic(ctx, 25.0, 200, 1);
-    IF Nuklear.ComboBeginLabel(ctx, weapons[weaponIndex], 200.0, 200.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
+    Nk.LayoutRowStatic(ctx, 25.0, 200, 1);
+    IF Nk.ComboBeginLabel(ctx, weapons[weaponIndex], 200.0, 200.0) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
       FOR i := 0 TO 4 DO
-        IF Nuklear.ComboItemLabel(ctx, weapons[i], Nuklear.TextLeft) THEN
+        IF Nk.ComboItemLabel(ctx, weapons[i], Nk.TextLeft) THEN
           weaponIndex := i
         END
       END;
-      Nuklear.ComboEnd(ctx)
+      Nk.ComboEnd(ctx)
     END;
-    IF Nuklear.ComboBeginColor(ctx, comboColor, 200.0, 200.0) THEN
+    IF Nk.ComboBeginColor(ctx, comboColor, 200.0, 200.0) THEN
       ratios[0] := 0.15; ratios[1] := 0.85;
-      Nuklear.LayoutRow(ctx, Nuklear.LayoutDynamic, 30.0, 2, ratios);
-      Nuklear.Label(ctx, "R:", Nuklear.TextLeft);
-      comboColor.r := Nuklear.SlideInt(ctx, 0, comboColor.r, 255, 5);
-      Nuklear.Label(ctx, "G:", Nuklear.TextLeft);
-      comboColor.g := Nuklear.SlideInt(ctx, 0, comboColor.g, 255, 5);
-      Nuklear.Label(ctx, "B:", Nuklear.TextLeft);
-      comboColor.b := Nuklear.SlideInt(ctx, 0, comboColor.b, 255, 5);
-      Nuklear.Label(ctx, "A:", Nuklear.TextLeft);
-      comboColor.a := Nuklear.SlideInt(ctx, 0, comboColor.a, 255, 5);
-      Nuklear.ComboEnd(ctx)
+      Nk.LayoutRow(ctx, Nk.LayoutDynamic, 30.0, 2, ratios);
+      Nk.Label(ctx, "R:", Nk.TextLeft);
+      comboColor.r := Nk.SlideInt(ctx, 0, comboColor.r, 255, 5);
+      Nk.Label(ctx, "G:", Nk.TextLeft);
+      comboColor.g := Nk.SlideInt(ctx, 0, comboColor.g, 255, 5);
+      Nk.Label(ctx, "B:", Nk.TextLeft);
+      comboColor.b := Nk.SlideInt(ctx, 0, comboColor.b, 255, 5);
+      Nk.Label(ctx, "A:", Nk.TextLeft);
+      comboColor.a := Nk.SlideInt(ctx, 0, comboColor.a, 255, 5);
+      Nk.ComboEnd(ctx)
     END;
-    Nuklear.ColorFFromColor(comboColor2, comboColor);
-    IF Nuklear.ComboBeginColor(ctx, comboColor, 200.0, 400.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 120.0, 1);
-      Nuklear.ColorPicker(ctx, comboColor2, Nuklear.ColorFormatRGBA, comboColor2);
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 2);
-      IF Nuklear.OptionLabel(ctx, "RGB", colMode = 0) THEN colMode := 0 END;
-      IF Nuklear.OptionLabel(ctx, "HSV", colMode = 1) THEN colMode := 1 END;
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
+    Nk.ColorFFromColor(comboColor2, comboColor);
+    IF Nk.ComboBeginColor(ctx, comboColor, 200.0, 400.0) THEN
+      Nk.LayoutRowDynamic(ctx, 120.0, 1);
+      Nk.ColorPicker(ctx, comboColor2, Nk.ColorFormatRGBA, comboColor2);
+      Nk.LayoutRowDynamic(ctx, 25.0, 2);
+      IF Nk.OptionLabel(ctx, "RGB", colMode = 0) THEN colMode := 0 END;
+      IF Nk.OptionLabel(ctx, "HSV", colMode = 1) THEN colMode := 1 END;
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
       IF colMode = 0 THEN
-        IF Nuklear.PropertyFloat(ctx, "#R:", 0.0, comboColor2.r, 1.0, 0.01,
+        IF Nk.PropertyFloat(ctx, "#R:", 0.0, comboColor2.r, 1.0, 0.01,
           0.005) THEN END;
-        IF Nuklear.PropertyFloat(ctx, "#G:", 0.0, comboColor2.g, 1.0, 0.01,
+        IF Nk.PropertyFloat(ctx, "#G:", 0.0, comboColor2.g, 1.0, 0.01,
           0.005) THEN END;
-        IF Nuklear.PropertyFloat(ctx, "#B:", 0.0, comboColor2.b, 1.0, 0.01,
+        IF Nk.PropertyFloat(ctx, "#B:", 0.0, comboColor2.b, 1.0, 0.01,
           0.005) THEN END;
-        IF Nuklear.PropertyFloat(ctx, "#A:", 0.0, comboColor2.a, 1.0, 0.01,
+        IF Nk.PropertyFloat(ctx, "#A:", 0.0, comboColor2.a, 1.0, 0.01,
           0.005) THEN END
       ELSE
-        Nuklear.ColorFToHSVA(comboColor2, hsva[0], hsva[1], hsva[2], hsva[3]);
-        IF Nuklear.PropertyFloat(ctx, "#H:", 0.0, hsva[0], 1.0, 0.01,
+        Nk.ColorFToHSVA(comboColor2, hsva[0], hsva[1], hsva[2], hsva[3]);
+        IF Nk.PropertyFloat(ctx, "#H:", 0.0, hsva[0], 1.0, 0.01,
           0.05) THEN END;
-        IF Nuklear.PropertyFloat(ctx, "#S:", 0.0, hsva[1], 1.0, 0.01,
+        IF Nk.PropertyFloat(ctx, "#S:", 0.0, hsva[1], 1.0, 0.01,
           0.05) THEN END;
-        IF Nuklear.PropertyFloat(ctx, "#V:", 0.0, hsva[2], 1.0, 0.01,
+        IF Nk.PropertyFloat(ctx, "#V:", 0.0, hsva[2], 1.0, 0.01,
           0.05) THEN END;
-        IF Nuklear.PropertyFloat(ctx, "#A:", 0.0, hsva[3], 1.0, 0.01,
+        IF Nk.PropertyFloat(ctx, "#A:", 0.0, hsva[3], 1.0, 0.01,
           0.05) THEN END;
-        Nuklear.HSVAFromColorF(hsva[0], hsva[1], hsva[2], hsva[3], comboColor2)
+        Nk.HSVAFromColorF(hsva[0], hsva[1], hsva[2], hsva[3], comboColor2)
       END;
-      Nuklear.ComboEnd(ctx)
+      Nk.ComboEnd(ctx)
     END;
     sum := progA + progB + progC + progD;
     FormatInt(sum, buf);
-    IF Nuklear.ComboBeginLabel(ctx, buf, 200.0, 200.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-      IF Nuklear.Progress(ctx, progA, 100, TRUE) THEN END;
-      IF Nuklear.Progress(ctx, progB, 100, TRUE) THEN END;
-      IF Nuklear.Progress(ctx, progC, 100, TRUE) THEN END;
-      IF Nuklear.Progress(ctx, progD, 100, TRUE) THEN END;
-      Nuklear.ComboEnd(ctx)
+    IF Nk.ComboBeginLabel(ctx, buf, 200.0, 200.0) THEN
+      Nk.LayoutRowDynamic(ctx, 30.0, 1);
+      IF Nk.Progress(ctx, progA, 100, TRUE) THEN END;
+      IF Nk.Progress(ctx, progB, 100, TRUE) THEN END;
+      IF Nk.Progress(ctx, progC, 100, TRUE) THEN END;
+      IF Nk.Progress(ctx, progD, 100, TRUE) THEN END;
+      Nk.ComboEnd(ctx)
     END;
     sum := 0;
     FOR i := 0 TO 4 DO IF checkValues[i] THEN INC(sum) END END;
     FormatInt(sum, buf);
-    IF Nuklear.ComboBeginLabel(ctx, buf, 200.0, 200.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
+    IF Nk.ComboBeginLabel(ctx, buf, 200.0, 200.0) THEN
+      Nk.LayoutRowDynamic(ctx, 30.0, 1);
       FOR i := 0 TO 4 DO
-        IF Nuklear.CheckboxLabel(ctx, weapons[i], checkValues[i]) THEN END
+        IF Nk.CheckboxLabel(ctx, weapons[i], checkValues[i]) THEN END
       END;
-      Nuklear.ComboEnd(ctx)
+      Nk.ComboEnd(ctx)
     END;
     FormatReal(position[0], 2, buf);
     AppendString(", ", buf); FormatReal(position[1], 2, buf);
-    IF Nuklear.ComboBeginLabel(ctx, buf, 200.0, 200.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-      IF Nuklear.PropertyFloat(ctx, "#X:", -1024.0, position[0], 1024.0,
+    IF Nk.ComboBeginLabel(ctx, buf, 200.0, 200.0) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
+      IF Nk.PropertyFloat(ctx, "#X:", -1024.0, position[0], 1024.0,
         1.0, 0.5) THEN END;
-      IF Nuklear.PropertyFloat(ctx, "#Y:", -1024.0, position[1], 1024.0,
+      IF Nk.PropertyFloat(ctx, "#Y:", -1024.0, position[1], 1024.0,
         1.0, 0.5) THEN END;
-      IF Nuklear.PropertyFloat(ctx, "#Z:", -1024.0, position[2], 1024.0,
+      IF Nk.PropertyFloat(ctx, "#Z:", -1024.0, position[2], 1024.0,
         1.0, 0.5) THEN END;
-      Nuklear.ComboEnd(ctx)
+      Nk.ComboEnd(ctx)
     END;
     FormatReal(chartSelection, 1, buf);
-    IF Nuklear.ComboBeginLabel(ctx, buf, 200.0, 250.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 150.0, 1);
+    IF Nk.ComboBeginLabel(ctx, buf, 200.0, 250.0) THEN
+      Nk.LayoutRowDynamic(ctx, 150.0, 1);
       vals[0] := 26.0; vals[1] := 13.0; vals[2] := 30.0; vals[3] := 15.0;
       vals[4] := 25.0; vals[5] := 10.0; vals[6] := 20.0; vals[7] := 40.0;
       vals[8] := 12.0; vals[9] := 8.0; vals[10] := 22.0; vals[11] := 28.0;
-      IF Nuklear.ChartBegin(ctx, Nuklear.ChartColumns, 12, 0.0, 50.0) THEN
+      IF Nk.ChartBegin(ctx, Nk.ChartColumns, 12, 0.0, 50.0) THEN
         FOR i := 0 TO 11 DO
-          changed := Nuklear.ChartPush(ctx, vals[i]) # {};
-          IF changed THEN Nuklear.ComboClose(ctx) END
+          changed := Nk.ChartPush(ctx, vals[i]) # {};
+          IF changed THEN Nk.ComboClose(ctx) END
         END;
-        Nuklear.ChartEnd(ctx)
+        Nk.ChartEnd(ctx)
       END;
-      Nuklear.ComboEnd(ctx)
+      Nk.ComboEnd(ctx)
     END;
     FormatInt(timeH, buf); AppendString(":", buf);
     FormatInt(timeM, buf); AppendString(":", buf);
     FormatInt(timeS, buf);
-    IF Nuklear.ComboBeginLabel(ctx, buf, 200.0, 250.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-      IF Nuklear.PropertyInt(ctx, "#S:", 0, timeS, 60, 1, 1.0) THEN END;
-      IF Nuklear.PropertyInt(ctx, "#M:", 0, timeM, 60, 1, 1.0) THEN END;
-      IF Nuklear.PropertyInt(ctx, "#H:", 0, timeH, 23, 1, 1.0) THEN END;
-      Nuklear.ComboEnd(ctx)
+    IF Nk.ComboBeginLabel(ctx, buf, 200.0, 250.0) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
+      IF Nk.PropertyInt(ctx, "#S:", 0, timeS, 60, 1, 1.0) THEN END;
+      IF Nk.PropertyInt(ctx, "#M:", 0, timeM, 60, 1, 1.0) THEN END;
+      IF Nk.PropertyInt(ctx, "#H:", 0, timeH, 23, 1, 1.0) THEN END;
+      Nk.ComboEnd(ctx)
     END;
     FormatInt(dateDay, buf); AppendString("-", buf);
     FormatInt(dateMonth + 1, buf); AppendString("-", buf);
     FormatInt(dateYear, buf);
-    IF Nuklear.ComboBeginLabel(ctx, buf, 350.0, 400.0) THEN
+    IF Nk.ComboBeginLabel(ctx, buf, 350.0, 400.0) THEN
       IF dateMonth = 1 THEN
         IF ((dateYear MOD 4 = 0) & (dateYear MOD 100 # 0)) OR
           (dateYear MOD 400 = 0) THEN daysInMonth := 29 ELSE daysInMonth := 28 END
       ELSIF (dateMonth = 3) OR (dateMonth = 5) OR (dateMonth = 8) OR
         (dateMonth = 10) THEN daysInMonth := 30
       ELSE daysInMonth := 31 END;
-      Nuklear.LayoutRowBegin(ctx, Nuklear.LayoutDynamic, 20.0, 3);
-      Nuklear.LayoutRowPush(ctx, 0.05);
-      IF Nuklear.ButtonSymbolLabel(ctx, Nuklear.SymbolTriangleLeft, "",
-        Nuklear.TextLeft) THEN
+      Nk.LayoutRowBegin(ctx, Nk.LayoutDynamic, 20.0, 3);
+      Nk.LayoutRowPush(ctx, 0.05);
+      IF Nk.ButtonSymbolLabel(ctx, Nk.SymbolTriangleLeft, "",
+        Nk.TextLeft) THEN
         IF dateMonth = 0 THEN dateMonth := 11; dateYear := dateYear - 1
         ELSE dateMonth := dateMonth - 1 END
       END;
-      Nuklear.LayoutRowPush(ctx, 0.9);
+      Nk.LayoutRowPush(ctx, 0.9);
       CASE dateMonth OF
         0: CopyString("January", buf) | 1: CopyString("February", buf)
       | 2: CopyString("March", buf) | 3: CopyString("April", buf)
@@ -808,20 +808,20 @@ MODULE NuklearDemo;
       | 10: CopyString("November", buf) | 11: CopyString("December", buf)
       END;
       AppendString(" ", buf); FormatInt(dateYear, buf);
-      Nuklear.Label(ctx, buf, Nuklear.TextCentered);
-      Nuklear.LayoutRowPush(ctx, 0.05);
-      IF Nuklear.ButtonSymbolLabel(ctx, Nuklear.SymbolTriangleRight, "",
-        Nuklear.TextLeft) THEN
+      Nk.Label(ctx, buf, Nk.TextCentered);
+      Nk.LayoutRowPush(ctx, 0.05);
+      IF Nk.ButtonSymbolLabel(ctx, Nk.SymbolTriangleRight, "",
+        Nk.TextLeft) THEN
         IF dateMonth = 11 THEN dateMonth := 0; dateYear := dateYear + 1
         ELSE dateMonth := dateMonth + 1 END
       END;
-      Nuklear.LayoutRowEnd(ctx);
+      Nk.LayoutRowEnd(ctx);
       yearN := dateYear; IF dateMonth < 2 THEN yearN := dateYear - 1 END;
       y := yearN MOD 100; c := yearN DIV 100;
       y4 := FLOOR(FLT(y) / 4.0); c4 := FLOOR(FLT(c) / 4.0);
       m := FLOOR(2.6 * FLT(((dateMonth + 10) MOD 12) + 1) - 0.2);
       weekDay := (((1 + m + y + y4 + c4 - 2 * c) MOD 7) + 7) MOD 7;
-      Nuklear.LayoutRowDynamic(ctx, 35.0, 7);
+      Nk.LayoutRowDynamic(ctx, 35.0, 7);
       FOR i := 0 TO 6 DO
         CASE i OF
           0: CopyString("SUN", buf) | 1: CopyString("MON", buf)
@@ -829,16 +829,16 @@ MODULE NuklearDemo;
         | 4: CopyString("THU", buf) | 5: CopyString("FRI", buf)
         | 6: CopyString("SAT", buf)
         END;
-        Nuklear.Label(ctx, buf, Nuklear.TextCentered)
+        Nk.Label(ctx, buf, Nk.TextCentered)
       END;
-      IF weekDay > 0 THEN Nuklear.Spacing(ctx, weekDay) END;
+      IF weekDay > 0 THEN Nk.Spacing(ctx, weekDay) END;
       FOR i := 1 TO daysInMonth DO
         FormatInt(i, buf);
-        IF Nuklear.ButtonLabel(ctx, buf) THEN
-          dateDay := i; Nuklear.ComboClose(ctx)
+        IF Nk.ButtonLabel(ctx, buf) THEN
+          dateDay := i; Nk.ComboClose(ctx)
         END
       END;
-      Nuklear.ComboEnd(ctx)
+      Nk.ComboEnd(ctx)
     END
   END OverviewCombo;
 
@@ -846,42 +846,42 @@ MODULE NuklearDemo;
     VAR ratio: ARRAY 2 OF REAL; mask: SET;
   BEGIN
     ratio[0] := 120.0; ratio[1] := 150.0;
-    Nuklear.LayoutRow(ctx, Nuklear.LayoutStatic, 25.0, 2, ratio);
-    Nuklear.Label(ctx, "Default:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSimple, editText,
-      Nuklear.FilterDefault) # {} THEN END;
-    Nuklear.Label(ctx, "Int:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSimple, editInt,
-      Nuklear.FilterDecimal) # {} THEN END;
-    Nuklear.Label(ctx, "Float:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSimple, editFloat,
-      Nuklear.FilterFloat) # {} THEN END;
-    Nuklear.Label(ctx, "Hex:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSimple, editHex,
-      Nuklear.FilterHex) # {} THEN END;
-    Nuklear.Label(ctx, "Octal:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSimple, editOct,
-      Nuklear.FilterOct) # {} THEN END;
-    Nuklear.Label(ctx, "Binary:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSimple, editBinary,
-      Nuklear.FilterBinary) # {} THEN END;
-    Nuklear.Label(ctx, "Password:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditField, editPassword,
-      Nuklear.FilterDefault) # {} THEN END;
-    Nuklear.Label(ctx, "Field:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditField, editField,
-      Nuklear.FilterDefault) # {} THEN END;
-    Nuklear.Label(ctx, "Field 2:", Nuklear.TextLeft);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSelectable +
-      Nuklear.EditClipboard, editField2, Nuklear.FilterDefault) # {} THEN END;
-    Nuklear.Label(ctx, "Box:", Nuklear.TextLeft);
-    Nuklear.LayoutRowStatic(ctx, 180.0, 278, 1);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditBox, editBox,
-      Nuklear.FilterDefault) # {} THEN END;
-    Nuklear.LayoutRow(ctx, Nuklear.LayoutStatic, 25.0, 2, ratio);
-    mask := Nuklear.EditStringFiltered(ctx, Nuklear.EditField +
-      Nuklear.EditSigEnter, editSubmit, Nuklear.FilterAscii);
-    IF Nuklear.ButtonLabel(ctx, "Submit") OR (mask * Nuklear.EditCommitted # {}) THEN
+    Nk.LayoutRow(ctx, Nk.LayoutStatic, 25.0, 2, ratio);
+    Nk.Label(ctx, "Default:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditSimple, editText,
+      Nk.FilterDefault) # {} THEN END;
+    Nk.Label(ctx, "Int:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditSimple, editInt,
+      Nk.FilterDecimal) # {} THEN END;
+    Nk.Label(ctx, "Float:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditSimple, editFloat,
+      Nk.FilterFloat) # {} THEN END;
+    Nk.Label(ctx, "Hex:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditSimple, editHex,
+      Nk.FilterHex) # {} THEN END;
+    Nk.Label(ctx, "Octal:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditSimple, editOct,
+      Nk.FilterOct) # {} THEN END;
+    Nk.Label(ctx, "Binary:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditSimple, editBinary,
+      Nk.FilterBinary) # {} THEN END;
+    Nk.Label(ctx, "Password:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditField, editPassword,
+      Nk.FilterDefault) # {} THEN END;
+    Nk.Label(ctx, "Field:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditField, editField,
+      Nk.FilterDefault) # {} THEN END;
+    Nk.Label(ctx, "Field 2:", Nk.TextLeft);
+    IF Nk.EditStringFiltered(ctx, Nk.EditSelectable +
+      Nk.EditClipboard, editField2, Nk.FilterDefault) # {} THEN END;
+    Nk.Label(ctx, "Box:", Nk.TextLeft);
+    Nk.LayoutRowStatic(ctx, 180.0, 278, 1);
+    IF Nk.EditStringFiltered(ctx, Nk.EditBox, editBox,
+      Nk.FilterDefault) # {} THEN END;
+    Nk.LayoutRow(ctx, Nk.LayoutStatic, 25.0, 2, ratio);
+    mask := Nk.EditStringFiltered(ctx, Nk.EditField +
+      Nk.EditSigEnter, editSubmit, Nk.FilterAscii);
+    IF Nk.ButtonLabel(ctx, "Submit") OR (mask * Nk.EditCommitted # {}) THEN
       AppendString(editSubmit, editBox);
       AppendString("\n", editBox);
       editSubmit := ""
@@ -890,46 +890,46 @@ MODULE NuklearDemo;
 
   PROCEDURE OverviewRule;
   BEGIN
-    Nuklear.LayoutRowDynamic(ctx, 12.0, 1);
-    Nuklear.Label(ctx, "Use this to subdivide spaces visually", Nuklear.TextLeft);
-    Nuklear.LayoutRowDynamic(ctx, 4.0, 1);
-    Nuklear.RuleHorizontal(ctx, cWhite, TRUE);
-    Nuklear.LayoutRowDynamic(ctx, 75.0, 1);
-    Nuklear.LabelWrap(ctx,
+    Nk.LayoutRowDynamic(ctx, 12.0, 1);
+    Nk.Label(ctx, "Use this to subdivide spaces visually", Nk.TextLeft);
+    Nk.LayoutRowDynamic(ctx, 4.0, 1);
+    Nk.RuleHorizontal(ctx, cWhite, TRUE);
+    Nk.LayoutRowDynamic(ctx, 75.0, 1);
+    Nk.LabelWrap(ctx,
       "Best used in 'Card'-like layouts, with a bigger title font on top. Takes on the size of the previous layout definition. Rounding optional.")
   END OverviewRule;
 
   PROCEDURE OverviewWidgets;
   BEGIN
-    IF Nuklear.TreePush(ctx, Nuklear.TreeTab, "Widgets", FALSE, 4) THEN
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Text", FALSE, 10) THEN
-        OverviewTextWidgets; Nuklear.TreePop(ctx)
+    IF Nk.TreePush(ctx, Nk.TreeTab, "Widgets", FALSE, 4) THEN
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Text", FALSE, 10) THEN
+        OverviewTextWidgets; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Link", FALSE, 11) THEN
-        OverviewLinkWidgets; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Link", FALSE, 11) THEN
+        OverviewLinkWidgets; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Button", FALSE, 12) THEN
-        OverviewButtonWidgets; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Button", FALSE, 12) THEN
+        OverviewButtonWidgets; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Basic", FALSE, 13) THEN
-        OverviewBasicWidgets; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Basic", FALSE, 13) THEN
+        OverviewBasicWidgets; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Inactive", FALSE, 14) THEN
-        OverviewInactive; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Inactive", FALSE, 14) THEN
+        OverviewInactive; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Selectable", FALSE, 15) THEN
-        OverviewSelectable; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Selectable", FALSE, 15) THEN
+        OverviewSelectable; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Combo", FALSE, 16) THEN
-        OverviewCombo; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Combo", FALSE, 16) THEN
+        OverviewCombo; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Input", FALSE, 17) THEN
-        OverviewInputWidgets; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Input", FALSE, 17) THEN
+        OverviewInputWidgets; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Horizontal Rule", FALSE, 18) THEN
-        OverviewRule; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Horizontal Rule", FALSE, 18) THEN
+        OverviewRule; Nk.TreePop(ctx)
       END;
-      Nuklear.TreePop(ctx)
+      Nk.TreePop(ctx)
     END
   END OverviewWidgets;
 
@@ -937,67 +937,67 @@ MODULE NuklearDemo;
     VAR step, id, v: REAL; i, idx: INTEGER; mask: SET;
   BEGIN
     step := 2.0 * 3.141592654 / 32.0; id := 0.0; idx := -1;
-    Nuklear.LayoutRowDynamic(ctx, 15.0, 1);
-    IF Nuklear.CheckboxLabel(ctx, "Show markers", showMarkers) THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-    Nuklear.StyleSetChartMarkers(ctx, showMarkers);
-    IF Nuklear.ChartBegin(ctx, Nuklear.ChartLines, 32, -1.0, 1.0) THEN
+    Nk.LayoutRowDynamic(ctx, 15.0, 1);
+    IF Nk.CheckboxLabel(ctx, "Show markers", showMarkers) THEN END;
+    Nk.LayoutRowDynamic(ctx, 100.0, 1);
+    Nk.StyleSetChartMarkers(ctx, showMarkers);
+    IF Nk.ChartBegin(ctx, Nk.ChartLines, 32, -1.0, 1.0) THEN
       FOR i := 0 TO 31 DO
-        mask := Nuklear.ChartPush(ctx, Math.cos(id));
-        IF mask * Nuklear.ChartHovering # {} THEN idx := i END;
-        IF mask * Nuklear.ChartClicked # {} THEN chartLineIdx := i END;
+        mask := Nk.ChartPush(ctx, Math.cos(id));
+        IF mask * Nk.ChartHovering # {} THEN idx := i END;
+        IF mask * Nk.ChartClicked # {} THEN chartLineIdx := i END;
         id := id + step
       END;
-      Nuklear.ChartEnd(ctx)
+      Nk.ChartEnd(ctx)
     END;
     IF idx # -1 THEN
-      Nuklear.Tooltip(ctx, "Value")
+      Nk.Tooltip(ctx, "Value")
     END;
     IF chartLineIdx # -1 THEN
-      Nuklear.LayoutRowDynamic(ctx, 20.0, 1);
-      Nuklear.Label(ctx, "Selected value", Nuklear.TextLeft)
+      Nk.LayoutRowDynamic(ctx, 20.0, 1);
+      Nk.Label(ctx, "Selected value", Nk.TextLeft)
     END;
-    Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-    IF Nuklear.ChartBegin(ctx, Nuklear.ChartColumns, 32, 0.0, 1.0) THEN
+    Nk.LayoutRowDynamic(ctx, 100.0, 1);
+    IF Nk.ChartBegin(ctx, Nk.ChartColumns, 32, 0.0, 1.0) THEN
       FOR i := 0 TO 31 DO
         v := Math.sin(id); IF v < 0.0 THEN v := -v END;
-        mask := Nuklear.ChartPush(ctx, v);
-        IF mask * Nuklear.ChartHovering # {} THEN idx := i END;
-        IF mask * Nuklear.ChartClicked # {} THEN chartColIdx := i END;
+        mask := Nk.ChartPush(ctx, v);
+        IF mask * Nk.ChartHovering # {} THEN idx := i END;
+        IF mask * Nk.ChartClicked # {} THEN chartColIdx := i END;
         id := id + step
       END;
-      Nuklear.ChartEnd(ctx)
+      Nk.ChartEnd(ctx)
     END;
-    Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-    IF Nuklear.ChartBegin(ctx, Nuklear.ChartColumns, 32, 0.0, 1.0) THEN
-      Nuklear.ChartAddSlot(ctx, Nuklear.ChartLines, 32, -1.0, 1.0);
-      Nuklear.ChartAddSlot(ctx, Nuklear.ChartLines, 32, -1.0, 1.0);
+    Nk.LayoutRowDynamic(ctx, 100.0, 1);
+    IF Nk.ChartBegin(ctx, Nk.ChartColumns, 32, 0.0, 1.0) THEN
+      Nk.ChartAddSlot(ctx, Nk.ChartLines, 32, -1.0, 1.0);
+      Nk.ChartAddSlot(ctx, Nk.ChartLines, 32, -1.0, 1.0);
       id := 0.0;
       FOR i := 0 TO 31 DO
         v := Math.sin(id); IF v < 0.0 THEN v := -v END;
-        IF Nuklear.ChartPushSlot(ctx, v, 0) # {} THEN END;
-        IF Nuklear.ChartPushSlot(ctx, Math.cos(id), 1) # {} THEN END;
-        IF Nuklear.ChartPushSlot(ctx, Math.sin(id), 2) # {} THEN END;
+        IF Nk.ChartPushSlot(ctx, v, 0) # {} THEN END;
+        IF Nk.ChartPushSlot(ctx, Math.cos(id), 1) # {} THEN END;
+        IF Nk.ChartPushSlot(ctx, Math.sin(id), 2) # {} THEN END;
         id := id + step
       END;
-      Nuklear.ChartEnd(ctx)
+      Nk.ChartEnd(ctx)
     END;
-    Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-    IF Nuklear.ChartBeginColored(ctx, Nuklear.ChartLines, cRed,
+    Nk.LayoutRowDynamic(ctx, 100.0, 1);
+    IF Nk.ChartBeginColored(ctx, Nk.ChartLines, cRed,
       cDarkRed, 32, 0.0, 1.0) THEN
-      Nuklear.ChartAddSlotColored(ctx, Nuklear.ChartLines, cBlue,
+      Nk.ChartAddSlotColored(ctx, Nk.ChartLines, cBlue,
         cDarkBlue, 32, -1.0, 1.0);
-      Nuklear.ChartAddSlotColored(ctx, Nuklear.ChartLines, cGreen,
+      Nk.ChartAddSlotColored(ctx, Nk.ChartLines, cGreen,
         cDarkGreen, 32, -1.0, 1.0);
       id := 0.0;
       FOR i := 0 TO 31 DO
         v := Math.sin(id); IF v < 0.0 THEN v := -v END;
-        IF Nuklear.ChartPushSlot(ctx, v, 0) # {} THEN END;
-        IF Nuklear.ChartPushSlot(ctx, Math.cos(id), 1) # {} THEN END;
-        IF Nuklear.ChartPushSlot(ctx, Math.sin(id), 2) # {} THEN END;
+        IF Nk.ChartPushSlot(ctx, v, 0) # {} THEN END;
+        IF Nk.ChartPushSlot(ctx, Math.cos(id), 1) # {} THEN END;
+        IF Nk.ChartPushSlot(ctx, Math.sin(id), 2) # {} THEN END;
         id := id + step
       END;
-      Nuklear.ChartEnd(ctx)
+      Nk.ChartEnd(ctx)
     END
   END OverviewCharts;
 
@@ -1017,255 +1017,255 @@ MODULE NuklearDemo;
   END TooltipPositionName;
 
   PROCEDURE OverviewPopup;
-    VAR b: Nuklear.Rect; s, tooltipName: ARRAY 64 OF CHAR; v: Nuklear.Vec2;
+    VAR b: Nk.Rect; s, tooltipName: ARRAY 64 OF CHAR; v: Nk.Vec2;
   BEGIN
-    Nuklear.LayoutRowStatic(ctx, 30.0, 160, 1);
-    Nuklear.WidgetBounds(ctx, b);
-    Nuklear.Label(ctx, "Right click me for menu", Nuklear.TextLeft);
-    IF Nuklear.ContextualBegin(ctx, {}, 100.0, 300.0, b) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-      IF Nuklear.CheckboxLabel(ctx, "Menu", showMenu) THEN END;
-      IF Nuklear.Progress(ctx, prog, 100, TRUE) THEN END;
-      IF Nuklear.SliderInt(ctx, 0, slider, 16, 1) THEN END;
-      IF Nuklear.ContextualItemLabel(ctx, "About", Nuklear.TextCentered) THEN
+    Nk.LayoutRowStatic(ctx, 30.0, 160, 1);
+    Nk.WidgetBounds(ctx, b);
+    Nk.Label(ctx, "Right click me for menu", Nk.TextLeft);
+    IF Nk.ContextualBegin(ctx, {}, 100.0, 300.0, b) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
+      IF Nk.CheckboxLabel(ctx, "Menu", showMenu) THEN END;
+      IF Nk.Progress(ctx, prog, 100, TRUE) THEN END;
+      IF Nk.SliderInt(ctx, 0, slider, 16, 1) THEN END;
+      IF Nk.ContextualItemLabel(ctx, "About", Nk.TextCentered) THEN
         showAbout := TRUE
       END;
-      IF Nuklear.SelectableLabel(ctx, "Select", Nuklear.TextLeft,
+      IF Nk.SelectableLabel(ctx, "Select", Nk.TextLeft,
         popupSelect[0]) THEN END;
-      IF Nuklear.SelectableLabel(ctx, "Select", Nuklear.TextLeft,
+      IF Nk.SelectableLabel(ctx, "Select", Nk.TextLeft,
         popupSelect[1]) THEN END;
-      IF Nuklear.SelectableLabel(ctx, "Select", Nuklear.TextLeft,
+      IF Nk.SelectableLabel(ctx, "Select", Nk.TextLeft,
         popupSelect[2]) THEN END;
-      IF Nuklear.SelectableLabel(ctx, "Select", Nuklear.TextLeft,
+      IF Nk.SelectableLabel(ctx, "Select", Nk.TextLeft,
         popupSelect[3]) THEN END;
-      Nuklear.ContextualEnd(ctx)
+      Nk.ContextualEnd(ctx)
     END;
-    Nuklear.LayoutRowBegin(ctx, Nuklear.LayoutStatic, 30.0, 2);
-    Nuklear.LayoutRowPush(ctx, 120.0);
-    Nuklear.Label(ctx, "Right Click here:", Nuklear.TextLeft);
-    Nuklear.LayoutRowPush(ctx, 50.0);
-    Nuklear.WidgetBounds(ctx, b);
-    IF Nuklear.ButtonColor(ctx, popupColor) THEN END;
-    Nuklear.LayoutRowEnd(ctx);
-    IF Nuklear.ContextualBegin(ctx, {}, 350.0, 60.0, b) THEN
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 4);
-      IF Nuklear.PropertyInt(ctx, "#r", 0, popupColor.r, 255, 1, 1.0) THEN END;
-      IF Nuklear.PropertyInt(ctx, "#g", 0, popupColor.g, 255, 1, 1.0) THEN END;
-      IF Nuklear.PropertyInt(ctx, "#b", 0, popupColor.b, 255, 1, 1.0) THEN END;
-      IF Nuklear.PropertyInt(ctx, "#a", 0, popupColor.a, 255, 1, 1.0) THEN END;
-      Nuklear.ContextualEnd(ctx)
+    Nk.LayoutRowBegin(ctx, Nk.LayoutStatic, 30.0, 2);
+    Nk.LayoutRowPush(ctx, 120.0);
+    Nk.Label(ctx, "Right Click here:", Nk.TextLeft);
+    Nk.LayoutRowPush(ctx, 50.0);
+    Nk.WidgetBounds(ctx, b);
+    IF Nk.ButtonColor(ctx, popupColor) THEN END;
+    Nk.LayoutRowEnd(ctx);
+    IF Nk.ContextualBegin(ctx, {}, 350.0, 60.0, b) THEN
+      Nk.LayoutRowDynamic(ctx, 30.0, 4);
+      IF Nk.PropertyInt(ctx, "#r", 0, popupColor.r, 255, 1, 1.0) THEN END;
+      IF Nk.PropertyInt(ctx, "#g", 0, popupColor.g, 255, 1, 1.0) THEN END;
+      IF Nk.PropertyInt(ctx, "#b", 0, popupColor.b, 255, 1, 1.0) THEN END;
+      IF Nk.PropertyInt(ctx, "#a", 0, popupColor.a, 255, 1, 1.0) THEN END;
+      Nk.ContextualEnd(ctx)
     END;
-    Nuklear.LayoutRowBegin(ctx, Nuklear.LayoutStatic, 30.0, 2);
-    Nuklear.LayoutRowPush(ctx, 120.0);
-    Nuklear.Label(ctx, "Popup:", Nuklear.TextLeft);
-    Nuklear.LayoutRowPush(ctx, 50.0);
-    IF Nuklear.ButtonLabel(ctx, "Popup") THEN popupActive := TRUE END;
-    Nuklear.LayoutRowEnd(ctx);
+    Nk.LayoutRowBegin(ctx, Nk.LayoutStatic, 30.0, 2);
+    Nk.LayoutRowPush(ctx, 120.0);
+    Nk.Label(ctx, "Popup:", Nk.TextLeft);
+    Nk.LayoutRowPush(ctx, 50.0);
+    IF Nk.ButtonLabel(ctx, "Popup") THEN popupActive := TRUE END;
+    Nk.LayoutRowEnd(ctx);
     IF popupActive THEN
       FillBounds(b, 20.0, 100.0, 220.0, 90.0);
-      IF Nuklear.PopupBegin(ctx, Nuklear.PopupStatic, "Error", {},
+      IF Nk.PopupBegin(ctx, Nk.PopupStatic, "Error", {},
         b) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-        Nuklear.Label(ctx, "A terrible error as occurred", Nuklear.TextLeft);
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 2);
-        IF Nuklear.ButtonLabel(ctx, "OK") THEN
-          popupActive := FALSE; Nuklear.PopupClose(ctx)
+        Nk.LayoutRowDynamic(ctx, 25.0, 1);
+        Nk.Label(ctx, "A terrible error as occurred", Nk.TextLeft);
+        Nk.LayoutRowDynamic(ctx, 25.0, 2);
+        IF Nk.ButtonLabel(ctx, "OK") THEN
+          popupActive := FALSE; Nk.PopupClose(ctx)
         END;
-        IF Nuklear.ButtonLabel(ctx, "Cancel") THEN
-          popupActive := FALSE; Nuklear.PopupClose(ctx)
+        IF Nk.ButtonLabel(ctx, "Cancel") THEN
+          popupActive := FALSE; Nk.PopupClose(ctx)
         END;
-        Nuklear.PopupEnd(ctx)
+        Nk.PopupEnd(ctx)
       ELSE
         popupActive := FALSE
       END
     END;
-    Nuklear.LayoutRowStatic(ctx, 30.0, 400, 1);
-    Nuklear.WidgetBounds(ctx, b);
-    Nuklear.Label(ctx, "Hover for default tooltip", Nuklear.TextLeft);
-    IF Nuklear.InputIsMouseHoveringRect(ctx, b) THEN
-      Nuklear.Tooltip(ctx, "This is a default tooltip")
+    Nk.LayoutRowStatic(ctx, 30.0, 400, 1);
+    Nk.WidgetBounds(ctx, b);
+    Nk.Label(ctx, "Hover for default tooltip", Nk.TextLeft);
+    IF Nk.InputIsMouseHoveringRect(ctx, b) THEN
+      Nk.Tooltip(ctx, "This is a default tooltip")
     END;
-    Nuklear.WidgetBounds(ctx, b);
-    Nuklear.Label(ctx, "Hover motionless for a default delayed tooltip",
-      Nuklear.TextLeft);
-    Nuklear.TooltipDelay(ctx, "This is a delayed tooltip", b, tooltipDelay);
-    Nuklear.WidgetBounds(ctx, b);
-    Nuklear.Label(ctx, "Hover motionless longer a custom delayed tooltip",
-      Nuklear.TextLeft);
-    IF Nuklear.InputIsMouseHoveringStillDelayRect(ctx, b, tooltipDelay, 1.5) THEN
-      Nuklear.Tooltip(ctx, "This is a custom delayed tooltip")
+    Nk.WidgetBounds(ctx, b);
+    Nk.Label(ctx, "Hover motionless for a default delayed tooltip",
+      Nk.TextLeft);
+    Nk.TooltipDelay(ctx, "This is a delayed tooltip", b, tooltipDelay);
+    Nk.WidgetBounds(ctx, b);
+    Nk.Label(ctx, "Hover motionless longer a custom delayed tooltip",
+      Nk.TextLeft);
+    IF Nk.InputIsMouseHoveringStillDelayRect(ctx, b, tooltipDelay, 1.5) THEN
+      Nk.Tooltip(ctx, "This is a custom delayed tooltip")
     END;
-    Nuklear.WidgetBounds(ctx, b);
-    IF Nuklear.ButtonLabel(ctx, "Delayed tooltip with click sensitivity") THEN
+    Nk.WidgetBounds(ctx, b);
+    IF Nk.ButtonLabel(ctx, "Delayed tooltip with click sensitivity") THEN
       tooltipClicked := TRUE
     END;
-    Nuklear.TooltipDelayClicked(ctx, "disappears when clicked, timer starts when you move again",
+    Nk.TooltipDelayClicked(ctx, "disappears when clicked, timer starts when you move again",
       b, tooltipDelay, tooltipClicked);
-    Nuklear.WidgetBounds(ctx, b);
-    Nuklear.Label(ctx, "Hover for Gnome-like tooltip", Nuklear.TextLeft);
-    IF Nuklear.InputIsMouseHoveringRect(ctx, b) THEN
+    Nk.WidgetBounds(ctx, b);
+    Nk.Label(ctx, "Hover for Gnome-like tooltip", Nk.TextLeft);
+    IF Nk.InputIsMouseHoveringRect(ctx, b) THEN
       s := "Gnome bottom centers plus a -y offset";
       v.x := 0.0; v.y := -15.0;
-      Nuklear.TooltipOffset(ctx, s, Nuklear.TooltipBottomCenter, v)
+      Nk.TooltipOffset(ctx, s, Nk.TooltipBottomCenter, v)
     END;
-    Nuklear.WidgetBounds(ctx, b);
-    Nuklear.Label(ctx, "Hover for a bottom left tooltip", Nuklear.TextLeft);
-    IF Nuklear.InputIsMouseHoveringRect(ctx, b) THEN
+    Nk.WidgetBounds(ctx, b);
+    Nk.Label(ctx, "Hover for a bottom left tooltip", Nk.TextLeft);
+    IF Nk.InputIsMouseHoveringRect(ctx, b) THEN
       v.x := 0.0; v.y := 0.0;
-      Nuklear.TooltipOffset(ctx, "Bottom left positioning",
-        Nuklear.TooltipBottomLeft, v)
+      Nk.TooltipOffset(ctx, "Bottom left positioning",
+        Nk.TooltipBottomLeft, v)
     END;
-    Nuklear.WidgetBounds(ctx, b);
-    Nuklear.Label(ctx, "Hover for MAGIC!", Nuklear.TextLeft);
-    IF Nuklear.InputIsMouseHoveringRect(ctx, b) THEN
+    Nk.WidgetBounds(ctx, b);
+    Nk.Label(ctx, "Hover for MAGIC!", Nk.TextLeft);
+    IF Nk.InputIsMouseHoveringRect(ctx, b) THEN
       v.x := 50.0 * Math.cos(accumTime * 3.0);
       v.y := 50.0 * Math.sin(accumTime * 3.0);
-      Nuklear.TooltipOffset(ctx, "WOW!", Nuklear.TooltipMiddleCenter, v);
-      accumTime := accumTime + Nuklear.DeltaTime(ctx)
+      Nk.TooltipOffset(ctx, "WOW!", Nk.TooltipMiddleCenter, v);
+      accumTime := accumTime + Nk.DeltaTime(ctx)
     END;
-    Nuklear.WidgetBounds(ctx, b);
-    Nuklear.Label(ctx, "Hover for custom tooltip (you can customize it below)",
-      Nuklear.TextLeft);
-    IF Nuklear.InputIsMouseHoveringRect(ctx, b) THEN
-      Nuklear.TooltipOffset(ctx, tooltipText, tooltipPos, tooltipOffset)
+    Nk.WidgetBounds(ctx, b);
+    Nk.Label(ctx, "Hover for custom tooltip (you can customize it below)",
+      Nk.TextLeft);
+    IF Nk.InputIsMouseHoveringRect(ctx, b) THEN
+      Nk.TooltipOffset(ctx, tooltipText, tooltipPos, tooltipOffset)
     END;
-    Nuklear.LayoutRowDynamic(ctx, 1.0, 1);
-    Nuklear.RuleHorizontal(ctx, cWhite, TRUE);
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 2);
-    Nuklear.Label(ctx, "custom tooltip text:", Nuklear.TextLeft);
-    IF Nuklear.EditString(ctx, Nuklear.EditSimple, tooltipText) # {} THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.LayoutRowDynamic(ctx, 1.0, 1);
+    Nk.RuleHorizontal(ctx, cWhite, TRUE);
+    Nk.LayoutRowDynamic(ctx, 30.0, 2);
+    Nk.Label(ctx, "custom tooltip text:", Nk.TextLeft);
+    IF Nk.EditString(ctx, Nk.EditSimple, tooltipText) # {} THEN END;
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
     TooltipPositionName(tooltipPos, tooltipName);
-    IF Nuklear.ComboBeginLabel(ctx, tooltipName, 200.0, 200.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-      IF Nuklear.ComboItemLabel(ctx, "TOP_LEFT", Nuklear.TextLeft) THEN tooltipPos := 0 END;
-      IF Nuklear.ComboItemLabel(ctx, "TOP_CENTER", Nuklear.TextLeft) THEN tooltipPos := 1 END;
-      IF Nuklear.ComboItemLabel(ctx, "TOP_RIGHT", Nuklear.TextLeft) THEN tooltipPos := 2 END;
-      IF Nuklear.ComboItemLabel(ctx, "MIDDLE_LEFT", Nuklear.TextLeft) THEN tooltipPos := 3 END;
-      IF Nuklear.ComboItemLabel(ctx, "MIDDLE_CENTER", Nuklear.TextLeft) THEN tooltipPos := 4 END;
-      IF Nuklear.ComboItemLabel(ctx, "MIDDLE_RIGHT", Nuklear.TextLeft) THEN tooltipPos := 5 END;
-      IF Nuklear.ComboItemLabel(ctx, "BOTTOM_LEFT", Nuklear.TextLeft) THEN tooltipPos := 6 END;
-      IF Nuklear.ComboItemLabel(ctx, "BOTTOM_CENTER", Nuklear.TextLeft) THEN tooltipPos := 7 END;
-      IF Nuklear.ComboItemLabel(ctx, "BOTTOM_RIGHT", Nuklear.TextLeft) THEN tooltipPos := 8 END;
-      Nuklear.ComboEnd(ctx)
+    IF Nk.ComboBeginLabel(ctx, tooltipName, 200.0, 200.0) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
+      IF Nk.ComboItemLabel(ctx, "TOP_LEFT", Nk.TextLeft) THEN tooltipPos := 0 END;
+      IF Nk.ComboItemLabel(ctx, "TOP_CENTER", Nk.TextLeft) THEN tooltipPos := 1 END;
+      IF Nk.ComboItemLabel(ctx, "TOP_RIGHT", Nk.TextLeft) THEN tooltipPos := 2 END;
+      IF Nk.ComboItemLabel(ctx, "MIDDLE_LEFT", Nk.TextLeft) THEN tooltipPos := 3 END;
+      IF Nk.ComboItemLabel(ctx, "MIDDLE_CENTER", Nk.TextLeft) THEN tooltipPos := 4 END;
+      IF Nk.ComboItemLabel(ctx, "MIDDLE_RIGHT", Nk.TextLeft) THEN tooltipPos := 5 END;
+      IF Nk.ComboItemLabel(ctx, "BOTTOM_LEFT", Nk.TextLeft) THEN tooltipPos := 6 END;
+      IF Nk.ComboItemLabel(ctx, "BOTTOM_CENTER", Nk.TextLeft) THEN tooltipPos := 7 END;
+      IF Nk.ComboItemLabel(ctx, "BOTTOM_RIGHT", Nk.TextLeft) THEN tooltipPos := 8 END;
+      Nk.ComboEnd(ctx)
     END;
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 2);
-    Nuklear.Label(ctx, "custom tooltip offset", Nuklear.TextLeft);
-    IF Nuklear.PropertyFloat(ctx, "#x", -100.0, tooltipOffset.x, 100.0,
+    Nk.LayoutRowDynamic(ctx, 30.0, 2);
+    Nk.Label(ctx, "custom tooltip offset", Nk.TextLeft);
+    IF Nk.PropertyFloat(ctx, "#x", -100.0, tooltipOffset.x, 100.0,
       5.0, 0.5) THEN END;
-    Nuklear.Label(ctx, "custom tooltip offset", Nuklear.TextLeft);
-    IF Nuklear.PropertyFloat(ctx, "#y", -100.0, tooltipOffset.y, 100.0,
+    Nk.Label(ctx, "custom tooltip offset", Nk.TextLeft);
+    IF Nk.PropertyFloat(ctx, "#y", -100.0, tooltipOffset.y, 100.0,
       5.0, 0.5) THEN END
   END OverviewPopup;
 
   PROCEDURE OverviewLayoutWidget;
     VAR ratio: ARRAY 3 OF REAL; width: ARRAY 3 OF REAL;
-        r: Nuklear.Rect;
+        r: Nk.Rect;
   BEGIN
     ratio[0] := 0.2; ratio[1] := 0.6; ratio[2] := 0.2;
     width[0] := 100.0; width[1] := 200.0; width[2] := 50.0;
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    Nuklear.Label(ctx, "Dynamic fixed column layout with generated position and size:",
-      Nuklear.TextLeft);
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 3);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    Nuklear.Label(ctx, "static fixed column layout with generated position and size:",
-      Nuklear.TextLeft);
-    Nuklear.LayoutRowStatic(ctx, 30.0, 100, 3);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    Nuklear.Label(ctx, "Dynamic array-based custom column layout with generated position and custom size:",
-      Nuklear.TextLeft);
-    Nuklear.LayoutRow(ctx, Nuklear.LayoutDynamic, 30.0, 3, ratio);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    Nuklear.Label(ctx, "Static array-based custom column layout with generated position and custom size:",
-      Nuklear.TextLeft);
-    Nuklear.LayoutRow(ctx, Nuklear.LayoutStatic, 30.0, 3, width);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    Nuklear.Label(ctx, "Dynamic immediate mode custom column layout with generated position and custom size:",
-      Nuklear.TextLeft);
-    Nuklear.LayoutRowBegin(ctx, Nuklear.LayoutDynamic, 30.0, 3);
-    Nuklear.LayoutRowPush(ctx, 0.2);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowPush(ctx, 0.6);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowPush(ctx, 0.2);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowEnd(ctx);
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    Nuklear.Label(ctx, "Static immediate mode custom column layout with generated position and custom size:",
-      Nuklear.TextLeft);
-    Nuklear.LayoutRowBegin(ctx, Nuklear.LayoutStatic, 30.0, 3);
-    Nuklear.LayoutRowPush(ctx, 100.0);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowPush(ctx, 200.0);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowPush(ctx, 50.0);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutRowEnd(ctx);
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    Nuklear.Label(ctx, "Static free space with custom position and custom size:",
-      Nuklear.TextLeft);
-    Nuklear.LayoutSpaceBegin(ctx, Nuklear.LayoutStatic, 60.0, 4);
-    r.x := 100.0; r.y := 0.0; r.w := 100.0; r.h := 30.0; Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    r.x := 0.0; r.y := 15.0; r.w := 100.0; r.h := 30.0; Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    r.x := 200.0; r.y := 15.0; r.w := 100.0; r.h := 30.0; Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    r.x := 100.0; r.y := 30.0; r.w := 100.0; r.h := 30.0; Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    Nuklear.LayoutSpaceEnd(ctx);
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-    Nuklear.Label(ctx, "Row template:", Nuklear.TextLeft);
-    Nuklear.LayoutRowTemplateBegin(ctx, 30.0);
-    Nuklear.LayoutRowTemplatePushDynamic(ctx);
-    Nuklear.LayoutRowTemplatePushVariable(ctx, 80.0);
-    Nuklear.LayoutRowTemplatePushStatic(ctx, 80.0);
-    Nuklear.LayoutRowTemplateEnd(ctx);
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END;
-    IF Nuklear.ButtonLabel(ctx, "button") THEN END
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.Label(ctx, "Dynamic fixed column layout with generated position and size:",
+      Nk.TextLeft);
+    Nk.LayoutRowDynamic(ctx, 30.0, 3);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.Label(ctx, "static fixed column layout with generated position and size:",
+      Nk.TextLeft);
+    Nk.LayoutRowStatic(ctx, 30.0, 100, 3);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.Label(ctx, "Dynamic array-based custom column layout with generated position and custom size:",
+      Nk.TextLeft);
+    Nk.LayoutRow(ctx, Nk.LayoutDynamic, 30.0, 3, ratio);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.Label(ctx, "Static array-based custom column layout with generated position and custom size:",
+      Nk.TextLeft);
+    Nk.LayoutRow(ctx, Nk.LayoutStatic, 30.0, 3, width);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.Label(ctx, "Dynamic immediate mode custom column layout with generated position and custom size:",
+      Nk.TextLeft);
+    Nk.LayoutRowBegin(ctx, Nk.LayoutDynamic, 30.0, 3);
+    Nk.LayoutRowPush(ctx, 0.2);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowPush(ctx, 0.6);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowPush(ctx, 0.2);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowEnd(ctx);
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.Label(ctx, "Static immediate mode custom column layout with generated position and custom size:",
+      Nk.TextLeft);
+    Nk.LayoutRowBegin(ctx, Nk.LayoutStatic, 30.0, 3);
+    Nk.LayoutRowPush(ctx, 100.0);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowPush(ctx, 200.0);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowPush(ctx, 50.0);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutRowEnd(ctx);
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.Label(ctx, "Static free space with custom position and custom size:",
+      Nk.TextLeft);
+    Nk.LayoutSpaceBegin(ctx, Nk.LayoutStatic, 60.0, 4);
+    r.x := 100.0; r.y := 0.0; r.w := 100.0; r.h := 30.0; Nk.LayoutSpacePush(ctx, r);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    r.x := 0.0; r.y := 15.0; r.w := 100.0; r.h := 30.0; Nk.LayoutSpacePush(ctx, r);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    r.x := 200.0; r.y := 15.0; r.w := 100.0; r.h := 30.0; Nk.LayoutSpacePush(ctx, r);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    r.x := 100.0; r.y := 30.0; r.w := 100.0; r.h := 30.0; Nk.LayoutSpacePush(ctx, r);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    Nk.LayoutSpaceEnd(ctx);
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.Label(ctx, "Row template:", Nk.TextLeft);
+    Nk.LayoutRowTemplateBegin(ctx, 30.0);
+    Nk.LayoutRowTemplatePushDynamic(ctx);
+    Nk.LayoutRowTemplatePushVariable(ctx, 80.0);
+    Nk.LayoutRowTemplatePushStatic(ctx, 80.0);
+    Nk.LayoutRowTemplateEnd(ctx);
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END;
+    IF Nk.ButtonLabel(ctx, "button") THEN END
   END OverviewLayoutWidget;
 
   PROCEDURE OverviewLayoutGroup;
     VAR flags: SET; i: INTEGER;
   BEGIN
     flags := {};
-    IF groupBorder THEN flags := flags + Nuklear.WindowBorder END;
-    IF groupNoScrollbar THEN flags := flags + Nuklear.WindowNoScrollbar END;
-    IF groupTitlebar THEN flags := flags + Nuklear.WindowTitle END;
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 3);
-    IF Nuklear.CheckboxLabel(ctx, "Titlebar", groupTitlebar) THEN END;
-    IF Nuklear.CheckboxLabel(ctx, "Border", groupBorder) THEN END;
-    IF Nuklear.CheckboxLabel(ctx, "No Scrollbar", groupNoScrollbar) THEN END;
-    Nuklear.LayoutRowBegin(ctx, Nuklear.LayoutStatic, 22.0, 3);
-    Nuklear.LayoutRowPush(ctx, 50.0);
-    Nuklear.Label(ctx, "size:", Nuklear.TextLeft);
-    Nuklear.LayoutRowPush(ctx, 130.0);
-    IF Nuklear.PropertyInt(ctx, "#Width:", 100, groupWidth, 500, 10, 1.0) THEN END;
-    Nuklear.LayoutRowPush(ctx, 130.0);
-    IF Nuklear.PropertyInt(ctx, "#Height:", 100, groupHeight, 500, 10, 1.0) THEN END;
-    Nuklear.LayoutRowEnd(ctx);
-    Nuklear.LayoutRowStatic(ctx, FLT(groupHeight), groupWidth, 2);
-    IF Nuklear.GroupBegin(ctx, "Group", flags) THEN
-      Nuklear.LayoutRowStatic(ctx, 18.0, 100, 1);
+    IF groupBorder THEN flags := flags + Nk.WindowBorder END;
+    IF groupNoScrollbar THEN flags := flags + Nk.WindowNoScrollbar END;
+    IF groupTitlebar THEN flags := flags + Nk.WindowTitle END;
+    Nk.LayoutRowDynamic(ctx, 30.0, 3);
+    IF Nk.CheckboxLabel(ctx, "Titlebar", groupTitlebar) THEN END;
+    IF Nk.CheckboxLabel(ctx, "Border", groupBorder) THEN END;
+    IF Nk.CheckboxLabel(ctx, "No Scrollbar", groupNoScrollbar) THEN END;
+    Nk.LayoutRowBegin(ctx, Nk.LayoutStatic, 22.0, 3);
+    Nk.LayoutRowPush(ctx, 50.0);
+    Nk.Label(ctx, "size:", Nk.TextLeft);
+    Nk.LayoutRowPush(ctx, 130.0);
+    IF Nk.PropertyInt(ctx, "#Width:", 100, groupWidth, 500, 10, 1.0) THEN END;
+    Nk.LayoutRowPush(ctx, 130.0);
+    IF Nk.PropertyInt(ctx, "#Height:", 100, groupHeight, 500, 10, 1.0) THEN END;
+    Nk.LayoutRowEnd(ctx);
+    Nk.LayoutRowStatic(ctx, FLT(groupHeight), groupWidth, 2);
+    IF Nk.GroupBegin(ctx, "Group", flags) THEN
+      Nk.LayoutRowStatic(ctx, 18.0, 100, 1);
       FOR i := 0 TO 15 DO
-        IF Nuklear.SelectableLabel(ctx, "Unselected", Nuklear.TextCentered,
+        IF Nk.SelectableLabel(ctx, "Unselected", Nk.TextCentered,
           groupSelected[i]) THEN END
       END;
-      Nuklear.GroupEnd(ctx)
+      Nk.GroupEnd(ctx)
     END
   END OverviewLayoutGroup;
 
@@ -1273,33 +1273,33 @@ MODULE NuklearDemo;
     VAR sel, nodeSel: BOOLEAN; i: INTEGER;
   BEGIN
     sel := treeRootSelected;
-    IF Nuklear.TreeElementPush(ctx, Nuklear.TreeNode, "Root", FALSE, sel, 1) THEN
+    IF Nk.TreeElementPush(ctx, Nk.TreeNode, "Root", FALSE, sel, 1) THEN
       nodeSel := treeNodeSelected;
       IF sel # treeRootSelected THEN
         treeRootSelected := sel;
         FOR i := 0 TO 7 DO treeSelected[i] := sel END
       END;
-      IF Nuklear.TreeElementPush(ctx, Nuklear.TreeNode, "Node", FALSE,
+      IF Nk.TreeElementPush(ctx, Nk.TreeNode, "Node", FALSE,
         nodeSel, 2) THEN
         IF nodeSel # treeNodeSelected THEN
           treeNodeSelected := nodeSel;
           FOR i := 0 TO 3 DO treeNodes[i] := nodeSel END
         END;
-        Nuklear.LayoutRowStatic(ctx, 18.0, 100, 1);
+        Nk.LayoutRowStatic(ctx, 18.0, 100, 1);
         FOR i := 0 TO 3 DO
-          IF Nuklear.SelectableSymbolLabel(ctx, Nuklear.SymbolCircleSolid,
-            "Unselected", Nuklear.TextRight, treeNodes[i]) THEN END
+          IF Nk.SelectableSymbolLabel(ctx, Nk.SymbolCircleSolid,
+            "Unselected", Nk.TextRight, treeNodes[i]) THEN END
         END;
-        Nuklear.TreeElementPop(ctx)
+        Nk.TreeElementPop(ctx)
       END;
-      Nuklear.LayoutRowStatic(ctx, 18.0, 100, 1);
+      Nk.LayoutRowStatic(ctx, 18.0, 100, 1);
       FOR i := 1 TO 7 DO
-        IF Nuklear.SelectableSymbolLabel(ctx, Nuklear.SymbolCircleSolid,
-          "Unselected", Nuklear.TextRight, treeSelected[i]) THEN END
+        IF Nk.SelectableSymbolLabel(ctx, Nk.SymbolCircleSolid,
+          "Unselected", Nk.TextRight, treeSelected[i]) THEN END
       END;
-      Nuklear.TreeElementPop(ctx)
+      Nk.TreeElementPop(ctx)
     END;
-    Nuklear.TreePop(ctx)
+    Nk.TreePop(ctx)
   END OverviewLayoutTree;
 
   PROCEDURE OverviewNotebook;
@@ -1309,411 +1309,411 @@ MODULE NuklearDemo;
     CopyString("Lines", names[0]); CopyString("Columns", names[1]);
     CopyString("Mixed", names[2]);
     step := 2.0 * 3.141592654 / 32.0;
-    Nuklear.StylePushVec2(ctx, 0, 0.0, 0.0);
-    Nuklear.StylePushFloat(ctx, 0, 0.0);
-    Nuklear.LayoutRowBegin(ctx, Nuklear.LayoutStatic, 20.0, 3);
+    Nk.StylePushVec2(ctx, 0, 0.0, 0.0);
+    Nk.StylePushFloat(ctx, 0, 0.0);
+    Nk.LayoutRowBegin(ctx, Nk.LayoutStatic, 20.0, 3);
     FOR i := 0 TO 2 DO
-      w := Nuklear.MeasureText(ctx, names[i]) + 3.0 * 8.0;
-      Nuklear.LayoutRowPush(ctx, w);
+      w := Nk.MeasureText(ctx, names[i]) + 3.0 * 8.0;
+      Nk.LayoutRowPush(ctx, w);
       IF currentTab = i THEN
-        IF Nuklear.ButtonLabel(ctx, names[i]) THEN currentTab := i END
+        IF Nk.ButtonLabel(ctx, names[i]) THEN currentTab := i END
       ELSE
-        IF Nuklear.ButtonLabel(ctx, names[i]) THEN currentTab := i END
+        IF Nk.ButtonLabel(ctx, names[i]) THEN currentTab := i END
       END
     END;
-    Nuklear.StylePopFloat(ctx);
-    Nuklear.LayoutRowDynamic(ctx, 140.0, 1);
-    IF Nuklear.GroupBegin(ctx, "Notebook", Nuklear.WindowBorder) THEN
-      Nuklear.StylePopVec2(ctx);
+    Nk.StylePopFloat(ctx);
+    Nk.LayoutRowDynamic(ctx, 140.0, 1);
+    IF Nk.GroupBegin(ctx, "Notebook", Nk.WindowBorder) THEN
+      Nk.StylePopVec2(ctx);
       CASE currentTab OF
-        0: Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-           IF Nuklear.ChartBeginColored(ctx, Nuklear.ChartLines, cRed,
+        0: Nk.LayoutRowDynamic(ctx, 100.0, 1);
+           IF Nk.ChartBeginColored(ctx, Nk.ChartLines, cRed,
              cDarkRed, 32, 0.0, 1.0) THEN
-             Nuklear.ChartAddSlotColored(ctx, Nuklear.ChartLines,
+             Nk.ChartAddSlotColored(ctx, Nk.ChartLines,
                cBlue, cDarkBlue, 32, -1.0, 1.0);
              id := 0.0;
              FOR i := 0 TO 31 DO
                v := Math.sin(id); IF v < 0.0 THEN v := -v END;
-               IF Nuklear.ChartPushSlot(ctx, v, 0) # {} THEN END;
-               IF Nuklear.ChartPushSlot(ctx, Math.cos(id), 1) # {} THEN END;
+               IF Nk.ChartPushSlot(ctx, v, 0) # {} THEN END;
+               IF Nk.ChartPushSlot(ctx, Math.cos(id), 1) # {} THEN END;
                id := id + step
              END;
-             Nuklear.ChartEnd(ctx)
+             Nk.ChartEnd(ctx)
            END
-      | 1: Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-           IF Nuklear.ChartBeginColored(ctx, Nuklear.ChartColumns, cRed,
+      | 1: Nk.LayoutRowDynamic(ctx, 100.0, 1);
+           IF Nk.ChartBeginColored(ctx, Nk.ChartColumns, cRed,
              cDarkRed, 32, 0.0, 1.0) THEN
              id := 0.0;
              FOR i := 0 TO 31 DO
                v := Math.sin(id); IF v < 0.0 THEN v := -v END;
-               IF Nuklear.ChartPushSlot(ctx, v, 0) # {} THEN END;
+               IF Nk.ChartPushSlot(ctx, v, 0) # {} THEN END;
                id := id + step
              END;
-             Nuklear.ChartEnd(ctx)
+             Nk.ChartEnd(ctx)
            END
-      | 2: Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-           IF Nuklear.ChartBeginColored(ctx, Nuklear.ChartLines, cRed,
+      | 2: Nk.LayoutRowDynamic(ctx, 100.0, 1);
+           IF Nk.ChartBeginColored(ctx, Nk.ChartLines, cRed,
              cDarkRed, 32, 0.0, 1.0) THEN
-             Nuklear.ChartAddSlotColored(ctx, Nuklear.ChartLines,
+             Nk.ChartAddSlotColored(ctx, Nk.ChartLines,
                cBlue, cDarkBlue, 32, -1.0, 1.0);
-             Nuklear.ChartAddSlotColored(ctx, Nuklear.ChartColumns,
+             Nk.ChartAddSlotColored(ctx, Nk.ChartColumns,
                cGreen, cDarkGreen, 32, 0.0, 1.0);
              id := 0.0;
              FOR i := 0 TO 31 DO
                v := Math.sin(id); IF v < 0.0 THEN v := -v END;
-               IF Nuklear.ChartPushSlot(ctx, v, 0) # {} THEN END;
+               IF Nk.ChartPushSlot(ctx, v, 0) # {} THEN END;
                v := Math.cos(id); IF v < 0.0 THEN v := -v END;
-               IF Nuklear.ChartPushSlot(ctx, v, 1) # {} THEN END;
-               IF Nuklear.ChartPushSlot(ctx, Math.sin(id), 2) # {} THEN END;
+               IF Nk.ChartPushSlot(ctx, v, 1) # {} THEN END;
+               IF Nk.ChartPushSlot(ctx, Math.sin(id), 2) # {} THEN END;
                id := id + step
              END;
-             Nuklear.ChartEnd(ctx)
+             Nk.ChartEnd(ctx)
            END
       END;
-      Nuklear.GroupEnd(ctx)
+      Nk.GroupEnd(ctx)
     ELSE
-      Nuklear.StylePopVec2(ctx)
+      Nk.StylePopVec2(ctx)
     END
   END OverviewNotebook;
 
   PROCEDURE OverviewLayoutSimple;
     VAR i: INTEGER; buf: ARRAY 32 OF CHAR;
   BEGIN
-    Nuklear.LayoutRowDynamic(ctx, 300.0, 2);
-    IF Nuklear.GroupBegin(ctx, "Group_Without_Border", {}) THEN
-      Nuklear.LayoutRowStatic(ctx, 18.0, 150, 1);
+    Nk.LayoutRowDynamic(ctx, 300.0, 2);
+    IF Nk.GroupBegin(ctx, "Group_Without_Border", {}) THEN
+      Nk.LayoutRowStatic(ctx, 18.0, 150, 1);
       FOR i := 0 TO 63 DO
         FormatInt(i, buf);
-        Nuklear.Label(ctx, "scrollable region", Nuklear.TextLeft)
+        Nk.Label(ctx, "scrollable region", Nk.TextLeft)
       END;
-      Nuklear.GroupEnd(ctx)
+      Nk.GroupEnd(ctx)
     END;
-    IF Nuklear.GroupBegin(ctx, "Group_With_Border", Nuklear.WindowBorder) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 2);
+    IF Nk.GroupBegin(ctx, "Group_With_Border", Nk.WindowBorder) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 2);
       FOR i := 0 TO 63 DO
         FormatInt(i, buf);
-        IF Nuklear.ButtonLabel(ctx, buf) THEN END
+        IF Nk.ButtonLabel(ctx, buf) THEN END
       END;
-      Nuklear.GroupEnd(ctx)
+      Nk.GroupEnd(ctx)
     END
   END OverviewLayoutSimple;
 
   PROCEDURE OverviewLayoutComplex;
-    VAR i: INTEGER; r: Nuklear.Rect;
+    VAR i: INTEGER; r: Nk.Rect;
   BEGIN
-    Nuklear.LayoutSpaceBegin(ctx, Nuklear.LayoutStatic, 500.0, 64);
+    Nk.LayoutSpaceBegin(ctx, Nk.LayoutStatic, 500.0, 64);
     FillBounds(r, 0.0, 0.0, 150.0, 500.0);
-    Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.GroupBegin(ctx, "Group_left", Nuklear.WindowBorder) THEN
-      Nuklear.LayoutRowStatic(ctx, 18.0, 100, 1);
+    Nk.LayoutSpacePush(ctx, r);
+    IF Nk.GroupBegin(ctx, "Group_left", Nk.WindowBorder) THEN
+      Nk.LayoutRowStatic(ctx, 18.0, 100, 1);
       FOR i := 0 TO 31 DO
-        IF Nuklear.SelectableLabel(ctx, "Unselected", Nuklear.TextCentered,
+        IF Nk.SelectableLabel(ctx, "Unselected", Nk.TextCentered,
           selectedGrid[i MOD 16]) THEN END
       END;
-      Nuklear.GroupEnd(ctx)
+      Nk.GroupEnd(ctx)
     END;
     FillBounds(r, 160.0, 0.0, 150.0, 240.0);
-    Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.GroupBegin(ctx, "Group_top", Nuklear.WindowBorder) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-      IF Nuklear.ButtonLabel(ctx, "#FFAA") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFBB") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFCC") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFDD") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFEE") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFFF") THEN END;
-      Nuklear.GroupEnd(ctx)
+    Nk.LayoutSpacePush(ctx, r);
+    IF Nk.GroupBegin(ctx, "Group_top", Nk.WindowBorder) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
+      IF Nk.ButtonLabel(ctx, "#FFAA") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFBB") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFCC") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFDD") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFEE") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFFF") THEN END;
+      Nk.GroupEnd(ctx)
     END;
     FillBounds(r, 160.0, 250.0, 150.0, 250.0);
-    Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.GroupBegin(ctx, "Group_buttom", Nuklear.WindowBorder) THEN
-      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-      IF Nuklear.ButtonLabel(ctx, "#FFAA") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFBB") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFCC") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFDD") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFEE") THEN END;
-      IF Nuklear.ButtonLabel(ctx, "#FFFF") THEN END;
-      Nuklear.GroupEnd(ctx)
+    Nk.LayoutSpacePush(ctx, r);
+    IF Nk.GroupBegin(ctx, "Group_buttom", Nk.WindowBorder) THEN
+      Nk.LayoutRowDynamic(ctx, 25.0, 1);
+      IF Nk.ButtonLabel(ctx, "#FFAA") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFBB") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFCC") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFDD") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFEE") THEN END;
+      IF Nk.ButtonLabel(ctx, "#FFFF") THEN END;
+      Nk.GroupEnd(ctx)
     END;
     FillBounds(r, 320.0, 0.0, 150.0, 150.0);
-    Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.GroupBegin(ctx, "Group_right_top", Nuklear.WindowBorder) THEN
-      Nuklear.LayoutRowStatic(ctx, 18.0, 100, 1);
+    Nk.LayoutSpacePush(ctx, r);
+    IF Nk.GroupBegin(ctx, "Group_right_top", Nk.WindowBorder) THEN
+      Nk.LayoutRowStatic(ctx, 18.0, 100, 1);
       FOR i := 0 TO 3 DO
-        IF Nuklear.SelectableLabel(ctx, "Unselected", Nuklear.TextCentered,
+        IF Nk.SelectableLabel(ctx, "Unselected", Nk.TextCentered,
           selectedList[i]) THEN END
       END;
-      Nuklear.GroupEnd(ctx)
+      Nk.GroupEnd(ctx)
     END;
     FillBounds(r, 320.0, 160.0, 150.0, 150.0);
-    Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.GroupBegin(ctx, "Group_right_center", Nuklear.WindowBorder) THEN
-      Nuklear.LayoutRowStatic(ctx, 18.0, 100, 1);
+    Nk.LayoutSpacePush(ctx, r);
+    IF Nk.GroupBegin(ctx, "Group_right_center", Nk.WindowBorder) THEN
+      Nk.LayoutRowStatic(ctx, 18.0, 100, 1);
       FOR i := 0 TO 3 DO
-        IF Nuklear.SelectableLabel(ctx, "Unselected", Nuklear.TextCentered,
+        IF Nk.SelectableLabel(ctx, "Unselected", Nk.TextCentered,
           selectedList[i]) THEN END
       END;
-      Nuklear.GroupEnd(ctx)
+      Nk.GroupEnd(ctx)
     END;
     FillBounds(r, 320.0, 320.0, 150.0, 150.0);
-    Nuklear.LayoutSpacePush(ctx, r);
-    IF Nuklear.GroupBegin(ctx, "Group_right_bottom", Nuklear.WindowBorder) THEN
-      Nuklear.LayoutRowStatic(ctx, 18.0, 100, 1);
+    Nk.LayoutSpacePush(ctx, r);
+    IF Nk.GroupBegin(ctx, "Group_right_bottom", Nk.WindowBorder) THEN
+      Nk.LayoutRowStatic(ctx, 18.0, 100, 1);
       FOR i := 0 TO 3 DO
-        IF Nuklear.SelectableLabel(ctx, "Unselected", Nuklear.TextCentered,
+        IF Nk.SelectableLabel(ctx, "Unselected", Nk.TextCentered,
           selectedList[i]) THEN END
       END;
-      Nuklear.GroupEnd(ctx)
+      Nk.GroupEnd(ctx)
     END;
-    Nuklear.LayoutSpaceEnd(ctx)
+    Nk.LayoutSpaceEnd(ctx)
   END OverviewLayoutComplex;
 
   PROCEDURE OverviewSplitter;
-    VAR b: Nuklear.Rect;
+    VAR b: Nk.Rect;
   BEGIN
-    Nuklear.LayoutRowStatic(ctx, 20.0, 320, 1);
-    Nuklear.Label(ctx, "Use slider and spinner to change tile size", Nuklear.TextLeft);
-    Nuklear.Label(ctx, "Drag the space between tiles to change tile ratio", Nuklear.TextLeft);
-    IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Vertical", FALSE, 30) THEN
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 3);
-      Nuklear.Label(ctx, "top:", Nuklear.TextLeft);
-      IF Nuklear.SliderFloat(ctx, 10.0, splitV1, 200.0, 10.0) THEN END;
-      Nuklear.Label(ctx, "middle:", Nuklear.TextLeft);
-      IF Nuklear.SliderFloat(ctx, 10.0, splitV2, 200.0, 10.0) THEN END;
-      Nuklear.Label(ctx, "bottom:", Nuklear.TextLeft);
-      IF Nuklear.SliderFloat(ctx, 10.0, splitV3, 200.0, 10.0) THEN END;
-      Nuklear.LayoutRowDynamic(ctx, splitV1, 1);
-      IF Nuklear.GroupBegin(ctx, "top", Nuklear.WindowBorder) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 3);
-        IF Nuklear.ButtonLabel(ctx, "#FFAA") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFBB") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFCC") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFDD") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFEE") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFFF") THEN END;
-        Nuklear.GroupEnd(ctx)
+    Nk.LayoutRowStatic(ctx, 20.0, 320, 1);
+    Nk.Label(ctx, "Use slider and spinner to change tile size", Nk.TextLeft);
+    Nk.Label(ctx, "Drag the space between tiles to change tile ratio", Nk.TextLeft);
+    IF Nk.TreePush(ctx, Nk.TreeNode, "Vertical", FALSE, 30) THEN
+      Nk.LayoutRowDynamic(ctx, 30.0, 3);
+      Nk.Label(ctx, "top:", Nk.TextLeft);
+      IF Nk.SliderFloat(ctx, 10.0, splitV1, 200.0, 10.0) THEN END;
+      Nk.Label(ctx, "middle:", Nk.TextLeft);
+      IF Nk.SliderFloat(ctx, 10.0, splitV2, 200.0, 10.0) THEN END;
+      Nk.Label(ctx, "bottom:", Nk.TextLeft);
+      IF Nk.SliderFloat(ctx, 10.0, splitV3, 200.0, 10.0) THEN END;
+      Nk.LayoutRowDynamic(ctx, splitV1, 1);
+      IF Nk.GroupBegin(ctx, "top", Nk.WindowBorder) THEN
+        Nk.LayoutRowDynamic(ctx, 25.0, 3);
+        IF Nk.ButtonLabel(ctx, "#FFAA") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFBB") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFCC") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFDD") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFEE") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFFF") THEN END;
+        Nk.GroupEnd(ctx)
       END;
-      Nuklear.LayoutRowDynamic(ctx, 8.0, 1);
-      Nuklear.WidgetBounds(ctx, b);
-      Nuklear.Spacing(ctx, 1);
-      IF (Nuklear.InputIsMouseHoveringRect(ctx, b) OR
-        Nuklear.InputIsMousePrevHoveringRect(ctx, b)) &
-        Nuklear.InputIsMouseDown(ctx, Nuklear.ButtonLeft) THEN
-        splitV1 := splitV1 + Nuklear.InputMouseDeltaY(ctx);
-        splitV2 := splitV2 - Nuklear.InputMouseDeltaY(ctx)
+      Nk.LayoutRowDynamic(ctx, 8.0, 1);
+      Nk.WidgetBounds(ctx, b);
+      Nk.Spacing(ctx, 1);
+      IF (Nk.InputIsMouseHoveringRect(ctx, b) OR
+        Nk.InputIsMousePrevHoveringRect(ctx, b)) &
+        Nk.InputIsMouseDown(ctx, Nk.ButtonLeft) THEN
+        splitV1 := splitV1 + Nk.InputMouseDeltaY(ctx);
+        splitV2 := splitV2 - Nk.InputMouseDeltaY(ctx)
       END;
-      Nuklear.LayoutRowDynamic(ctx, splitV2, 1);
-      IF Nuklear.GroupBegin(ctx, "middle", Nuklear.WindowBorder) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 3);
-        IF Nuklear.ButtonLabel(ctx, "#FFAA") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFBB") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFCC") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFDD") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFEE") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFFF") THEN END;
-        Nuklear.GroupEnd(ctx)
+      Nk.LayoutRowDynamic(ctx, splitV2, 1);
+      IF Nk.GroupBegin(ctx, "middle", Nk.WindowBorder) THEN
+        Nk.LayoutRowDynamic(ctx, 25.0, 3);
+        IF Nk.ButtonLabel(ctx, "#FFAA") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFBB") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFCC") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFDD") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFEE") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFFF") THEN END;
+        Nk.GroupEnd(ctx)
       END;
-      Nuklear.LayoutRowDynamic(ctx, 8.0, 1);
-      Nuklear.WidgetBounds(ctx, b);
-      IF (Nuklear.InputIsMouseHoveringRect(ctx, b) OR
-        Nuklear.InputIsMousePrevHoveringRect(ctx, b)) &
-        Nuklear.InputIsMouseDown(ctx, Nuklear.ButtonLeft) THEN
-        splitV2 := splitV2 + Nuklear.InputMouseDeltaY(ctx);
-        splitV3 := splitV3 - Nuklear.InputMouseDeltaY(ctx)
+      Nk.LayoutRowDynamic(ctx, 8.0, 1);
+      Nk.WidgetBounds(ctx, b);
+      IF (Nk.InputIsMouseHoveringRect(ctx, b) OR
+        Nk.InputIsMousePrevHoveringRect(ctx, b)) &
+        Nk.InputIsMouseDown(ctx, Nk.ButtonLeft) THEN
+        splitV2 := splitV2 + Nk.InputMouseDeltaY(ctx);
+        splitV3 := splitV3 - Nk.InputMouseDeltaY(ctx)
       END;
-      Nuklear.LayoutRowDynamic(ctx, splitV3, 1);
-      IF Nuklear.GroupBegin(ctx, "bottom", Nuklear.WindowBorder) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 3);
-        IF Nuklear.ButtonLabel(ctx, "#FFAA") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFBB") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFCC") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFDD") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFEE") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFFF") THEN END;
-        Nuklear.GroupEnd(ctx)
+      Nk.LayoutRowDynamic(ctx, splitV3, 1);
+      IF Nk.GroupBegin(ctx, "bottom", Nk.WindowBorder) THEN
+        Nk.LayoutRowDynamic(ctx, 25.0, 3);
+        IF Nk.ButtonLabel(ctx, "#FFAA") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFBB") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFCC") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFDD") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFEE") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFFF") THEN END;
+        Nk.GroupEnd(ctx)
       END;
-      Nuklear.TreePop(ctx)
+      Nk.TreePop(ctx)
     END;
-    IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Horizontal", FALSE, 31) THEN
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 3);
-      Nuklear.Label(ctx, "top:", Nuklear.TextLeft);
-      IF Nuklear.SliderFloat(ctx, 10.0, splitH1, 200.0, 10.0) THEN END;
-      Nuklear.Label(ctx, "middle:", Nuklear.TextLeft);
-      IF Nuklear.SliderFloat(ctx, 10.0, splitH2, 200.0, 10.0) THEN END;
-      Nuklear.Label(ctx, "bottom:", Nuklear.TextLeft);
-      IF Nuklear.SliderFloat(ctx, 10.0, splitH3, 200.0, 10.0) THEN END;
-      Nuklear.LayoutRowDynamic(ctx, splitH1, 1);
-      IF Nuklear.GroupBegin(ctx, "top", Nuklear.WindowBorder) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 3);
-        IF Nuklear.ButtonLabel(ctx, "#FFAA") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFBB") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFCC") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFDD") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFEE") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFFF") THEN END;
-        Nuklear.GroupEnd(ctx)
+    IF Nk.TreePush(ctx, Nk.TreeNode, "Horizontal", FALSE, 31) THEN
+      Nk.LayoutRowDynamic(ctx, 30.0, 3);
+      Nk.Label(ctx, "top:", Nk.TextLeft);
+      IF Nk.SliderFloat(ctx, 10.0, splitH1, 200.0, 10.0) THEN END;
+      Nk.Label(ctx, "middle:", Nk.TextLeft);
+      IF Nk.SliderFloat(ctx, 10.0, splitH2, 200.0, 10.0) THEN END;
+      Nk.Label(ctx, "bottom:", Nk.TextLeft);
+      IF Nk.SliderFloat(ctx, 10.0, splitH3, 200.0, 10.0) THEN END;
+      Nk.LayoutRowDynamic(ctx, splitH1, 1);
+      IF Nk.GroupBegin(ctx, "top", Nk.WindowBorder) THEN
+        Nk.LayoutRowDynamic(ctx, 25.0, 3);
+        IF Nk.ButtonLabel(ctx, "#FFAA") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFBB") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFCC") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFDD") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFEE") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFFF") THEN END;
+        Nk.GroupEnd(ctx)
       END;
-      Nuklear.LayoutRowDynamic(ctx, 8.0, 1);
-      Nuklear.WidgetBounds(ctx, b);
-      Nuklear.Spacing(ctx, 1);
-      IF (Nuklear.InputIsMouseHoveringRect(ctx, b) OR
-        Nuklear.InputIsMousePrevHoveringRect(ctx, b)) &
-        Nuklear.InputIsMouseDown(ctx, Nuklear.ButtonLeft) THEN
-        splitH1 := splitH1 + Nuklear.InputMouseDeltaX(ctx);
-        splitH2 := splitH2 - Nuklear.InputMouseDeltaX(ctx)
+      Nk.LayoutRowDynamic(ctx, 8.0, 1);
+      Nk.WidgetBounds(ctx, b);
+      Nk.Spacing(ctx, 1);
+      IF (Nk.InputIsMouseHoveringRect(ctx, b) OR
+        Nk.InputIsMousePrevHoveringRect(ctx, b)) &
+        Nk.InputIsMouseDown(ctx, Nk.ButtonLeft) THEN
+        splitH1 := splitH1 + Nk.InputMouseDeltaX(ctx);
+        splitH2 := splitH2 - Nk.InputMouseDeltaX(ctx)
       END;
-      Nuklear.LayoutRowDynamic(ctx, splitH2, 1);
-      IF Nuklear.GroupBegin(ctx, "middle", Nuklear.WindowBorder) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 3);
-        IF Nuklear.ButtonLabel(ctx, "#FFAA") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFBB") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFCC") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFDD") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFEE") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFFF") THEN END;
-        Nuklear.GroupEnd(ctx)
+      Nk.LayoutRowDynamic(ctx, splitH2, 1);
+      IF Nk.GroupBegin(ctx, "middle", Nk.WindowBorder) THEN
+        Nk.LayoutRowDynamic(ctx, 25.0, 3);
+        IF Nk.ButtonLabel(ctx, "#FFAA") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFBB") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFCC") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFDD") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFEE") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFFF") THEN END;
+        Nk.GroupEnd(ctx)
       END;
-      Nuklear.LayoutRowDynamic(ctx, 8.0, 1);
-      Nuklear.WidgetBounds(ctx, b);
-      IF (Nuklear.InputIsMouseHoveringRect(ctx, b) OR
-        Nuklear.InputIsMousePrevHoveringRect(ctx, b)) &
-        Nuklear.InputIsMouseDown(ctx, Nuklear.ButtonLeft) THEN
-        splitH2 := splitH2 + Nuklear.InputMouseDeltaX(ctx);
-        splitH3 := splitH3 - Nuklear.InputMouseDeltaX(ctx)
+      Nk.LayoutRowDynamic(ctx, 8.0, 1);
+      Nk.WidgetBounds(ctx, b);
+      IF (Nk.InputIsMouseHoveringRect(ctx, b) OR
+        Nk.InputIsMousePrevHoveringRect(ctx, b)) &
+        Nk.InputIsMouseDown(ctx, Nk.ButtonLeft) THEN
+        splitH2 := splitH2 + Nk.InputMouseDeltaX(ctx);
+        splitH3 := splitH3 - Nk.InputMouseDeltaX(ctx)
       END;
-      Nuklear.LayoutRowDynamic(ctx, splitH3, 1);
-      IF Nuklear.GroupBegin(ctx, "bottom", Nuklear.WindowBorder) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 3);
-        IF Nuklear.ButtonLabel(ctx, "#FFAA") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFBB") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFCC") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFDD") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFEE") THEN END;
-        IF Nuklear.ButtonLabel(ctx, "#FFFF") THEN END;
-        Nuklear.GroupEnd(ctx)
+      Nk.LayoutRowDynamic(ctx, splitH3, 1);
+      IF Nk.GroupBegin(ctx, "bottom", Nk.WindowBorder) THEN
+        Nk.LayoutRowDynamic(ctx, 25.0, 3);
+        IF Nk.ButtonLabel(ctx, "#FFAA") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFBB") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFCC") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFDD") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFEE") THEN END;
+        IF Nk.ButtonLabel(ctx, "#FFFF") THEN END;
+        Nk.GroupEnd(ctx)
       END;
-      Nuklear.TreePop(ctx)
+      Nk.TreePop(ctx)
     END
   END OverviewSplitter;
 
   PROCEDURE OverviewLayout;
   BEGIN
-    IF Nuklear.TreePush(ctx, Nuklear.TreeTab, "Layout", FALSE, 5) THEN
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Widget", FALSE, 20) THEN
-        OverviewLayoutWidget; Nuklear.TreePop(ctx)
+    IF Nk.TreePush(ctx, Nk.TreeTab, "Layout", FALSE, 5) THEN
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Widget", FALSE, 20) THEN
+        OverviewLayoutWidget; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Group", FALSE, 21) THEN
-        OverviewLayoutGroup; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Group", FALSE, 21) THEN
+        OverviewLayoutGroup; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Tree", FALSE, 22) THEN
-        OverviewLayoutTree; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Tree", FALSE, 22) THEN
+        OverviewLayoutTree; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Notebook", FALSE, 23) THEN
-        OverviewNotebook; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Notebook", FALSE, 23) THEN
+        OverviewNotebook; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Simple", FALSE, 24) THEN
-        OverviewLayoutSimple; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Simple", FALSE, 24) THEN
+        OverviewLayoutSimple; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Complex", FALSE, 25) THEN
-        OverviewLayoutComplex; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Complex", FALSE, 25) THEN
+        OverviewLayoutComplex; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeNode, "Splitter", FALSE, 26) THEN
-        OverviewSplitter; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeNode, "Splitter", FALSE, 26) THEN
+        OverviewSplitter; Nk.TreePop(ctx)
       END;
-      Nuklear.TreePop(ctx)
+      Nk.TreePop(ctx)
     END
   END OverviewLayout;
 
   PROCEDURE OverviewInput;
     VAR i: INTEGER; names: ARRAY 6, 16 OF CHAR; buf: ARRAY 64 OF CHAR;
   BEGIN
-    IF Nuklear.TreePush(ctx, Nuklear.TreeTab, "Input", FALSE, 6) THEN
+    IF Nk.TreePush(ctx, Nk.TreeTab, "Input", FALSE, 6) THEN
       CopyString("Left", names[0]); CopyString("Middle", names[1]);
       CopyString("Right", names[2]); CopyString("Double Click", names[3]);
       CopyString("X1", names[4]); CopyString("X2", names[5]);
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-      Nuklear.Label(ctx, "Mouse Buttons", Nuklear.TextLeft);
-      Nuklear.LayoutRowDynamic(ctx, 20.0, 2);
+      Nk.LayoutRowDynamic(ctx, 30.0, 1);
+      Nk.Label(ctx, "Mouse Buttons", Nk.TextLeft);
+      Nk.LayoutRowDynamic(ctx, 20.0, 2);
       FOR i := 0 TO 5 DO
-        Nuklear.Label(ctx, names[i], Nuklear.TextLeft);
-        IF Nuklear.InputIsMousePressed(ctx, i) THEN
-          Nuklear.Label(ctx, "Pressed", Nuklear.TextLeft)
-        ELSIF Nuklear.InputIsMouseDown(ctx, i) THEN
-          Nuklear.Label(ctx, "Down", Nuklear.TextLeft)
-        ELSIF Nuklear.InputIsMouseReleased(ctx, i) THEN
-          Nuklear.Label(ctx, "Released", Nuklear.TextLeft)
+        Nk.Label(ctx, names[i], Nk.TextLeft);
+        IF Nk.InputIsMousePressed(ctx, i) THEN
+          Nk.Label(ctx, "Pressed", Nk.TextLeft)
+        ELSIF Nk.InputIsMouseDown(ctx, i) THEN
+          Nk.Label(ctx, "Down", Nk.TextLeft)
+        ELSIF Nk.InputIsMouseReleased(ctx, i) THEN
+          Nk.Label(ctx, "Released", Nk.TextLeft)
         ELSE
-          Nuklear.Label(ctx, "Up", Nuklear.TextLeft)
+          Nk.Label(ctx, "Up", Nk.TextLeft)
         END
       END;
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-      Nuklear.Label(ctx, "Mouse Wheel", Nuklear.TextLeft);
-      Nuklear.LayoutRowDynamic(ctx, 20.0, 2);
-      FormatReal(Nuklear.InputScrollDeltaX(ctx), 2, buf);
-      Nuklear.Label(ctx, buf, Nuklear.TextLeft);
-      FormatReal(Nuklear.InputScrollDeltaY(ctx), 2, buf);
-      Nuklear.Label(ctx, buf, Nuklear.TextLeft);
-      Nuklear.TreePop(ctx)
+      Nk.LayoutRowDynamic(ctx, 30.0, 1);
+      Nk.Label(ctx, "Mouse Wheel", Nk.TextLeft);
+      Nk.LayoutRowDynamic(ctx, 20.0, 2);
+      FormatReal(Nk.InputScrollDeltaX(ctx), 2, buf);
+      Nk.Label(ctx, buf, Nk.TextLeft);
+      FormatReal(Nk.InputScrollDeltaY(ctx), 2, buf);
+      Nk.Label(ctx, buf, Nk.TextLeft);
+      Nk.TreePop(ctx)
     END
   END OverviewInput;
 
   PROCEDURE Overview;
     VAR flags: SET;
   BEGIN
-    Nuklear.StyleSetHeaderAlign(ctx, headerAlign);
+    Nk.StyleSetHeaderAlign(ctx, headerAlign);
     flags := windowFlags;
-    IF Nuklear.WindowTitle * flags = {} THEN
-      flags := flags - Nuklear.WindowMinimizable - Nuklear.WindowClosable
+    IF Nk.WindowTitle * flags = {} THEN
+      flags := flags - Nk.WindowMinimizable - Nk.WindowClosable
     END;
     FillBounds(editor.bounds, 10.0, 10.0, FLT(PanelW), FLT(PanelH));
-    IF Nuklear.Begin(ctx, "Overview", editor.bounds, flags) THEN
+    IF Nk.Begin(ctx, "Overview", editor.bounds, flags) THEN
       OverviewMenubar;
       OverviewAboutPopup;
       OverviewStyleSelector;
       OverviewWindowFlags;
-      IF disableWidgets THEN Nuklear.WidgetDisableBegin(ctx) END;
+      IF disableWidgets THEN Nk.WidgetDisableBegin(ctx) END;
       OverviewWidgets;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeTab, "Chart", FALSE, 7) THEN
-        OverviewCharts; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeTab, "Chart", FALSE, 7) THEN
+        OverviewCharts; Nk.TreePop(ctx)
       END;
-      IF Nuklear.TreePush(ctx, Nuklear.TreeTab, "Popup", FALSE, 8) THEN
-        OverviewPopup; Nuklear.TreePop(ctx)
+      IF Nk.TreePush(ctx, Nk.TreeTab, "Popup", FALSE, 8) THEN
+        OverviewPopup; Nk.TreePop(ctx)
       END;
       OverviewLayout;
       OverviewInput;
-      Nuklear.WidgetDisableEnd(ctx)
+      Nk.WidgetDisableEnd(ctx)
     END;
-    Nuklear.End(ctx)
+    Nk.End(ctx)
   END Overview;
 
   (* ---------------- calculator ---------------- *)
   PROCEDURE Calculator;
-    VAR r: Nuklear.Rect; i: INTEGER; buf: ARRAY 64 OF CHAR;
+    VAR r: Nk.Rect; i: INTEGER; buf: ARRAY 64 OF CHAR;
         ch: ARRAY 2 OF CHAR; v: REAL;
   BEGIN
     FillBounds(r, 10.0, 10.0, 180.0, 250.0);
-    IF Nuklear.Begin(ctx, "Calculator", r,
-      Nuklear.WindowBorder + Nuklear.WindowNoScrollbar + Nuklear.WindowMovable) THEN
+    IF Nk.Begin(ctx, "Calculator", r,
+      Nk.WindowBorder + Nk.WindowNoScrollbar + Nk.WindowMovable) THEN
       IF calcCurrentIsA THEN v := calcA ELSE v := calcB END;
       FormatReal(v, 2, buf);
-      Nuklear.LayoutRowDynamic(ctx, 35.0, 1);
-      IF Nuklear.EditString(ctx, Nuklear.EditSimple, buf) # {} THEN END;
+      Nk.LayoutRowDynamic(ctx, 35.0, 1);
+      IF Nk.EditString(ctx, Nk.EditSimple, buf) # {} THEN END;
       v := ParseReal(buf);
       IF calcCurrentIsA THEN calcA := v ELSE calcB := v END;
-      Nuklear.LayoutRowDynamic(ctx, 35.0, 4);
+      Nk.LayoutRowDynamic(ctx, 35.0, 4);
       FOR i := 0 TO 15 DO
         IF (i >= 12) & (i < 15) THEN
           IF i = 12 THEN
-            IF Nuklear.ButtonLabel(ctx, "C") THEN
+            IF Nk.ButtonLabel(ctx, "C") THEN
               calcA := 0.0; calcB := 0.0; calcCurrentIsA := TRUE;
               calcSet := FALSE; calcSolve := FALSE
             END;
-            IF Nuklear.ButtonLabel(ctx, "0") THEN
+            IF Nk.ButtonLabel(ctx, "0") THEN
               IF calcCurrentIsA THEN calcA := calcA * 10.0 ELSE calcB := calcB * 10.0 END;
               calcSet := FALSE
             END;
-            IF Nuklear.ButtonLabel(ctx, "=") THEN
+            IF Nk.ButtonLabel(ctx, "=") THEN
               calcPrevOp := calcOp; calcSolve := TRUE
             END
           END
@@ -1727,7 +1727,7 @@ MODULE NuklearDemo;
                ELSIF i MOD 4 = 1 THEN ch := "2" ELSE ch := "3" END
           | 3: ch := "0"
           END;
-          IF Nuklear.ButtonLabel(ctx, ch) THEN
+          IF Nk.ButtonLabel(ctx, ch) THEN
             IF calcCurrentIsA THEN
               calcA := calcA * 10.0 + FLT(ORD(ch[0]) - ORD("0"))
             ELSE
@@ -1739,7 +1739,7 @@ MODULE NuklearDemo;
           CASE i DIV 4 OF
             0: ch := "+" | 1: ch := "-" | 2: ch := "*" | 3: ch := "/"
           END;
-          IF Nuklear.ButtonLabel(ctx, ch) THEN
+          IF Nk.ButtonLabel(ctx, ch) THEN
             IF ~calcSet THEN
               IF calcCurrentIsA THEN calcCurrentIsA := FALSE
               ELSE
@@ -1759,43 +1759,43 @@ MODULE NuklearDemo;
         calcCurrentIsA := TRUE; calcB := 0.0; calcSolve := FALSE; calcSet := FALSE
       END
     END;
-    Nuklear.End(ctx)
+    Nk.End(ctx)
   END Calculator;
 
   (* ---------------- canvas ---------------- *)
   PROCEDURE CanvasDemo;
-    VAR r, total: Nuklear.Rect; flags: SET; x, y: REAL;
+    VAR r, total: Nk.Rect; flags: SET; x, y: REAL;
         pts: ARRAY 12 OF REAL; pts2: ARRAY 8 OF REAL;
-        savedSpacing, savedPadding: Nuklear.Vec2;
-        savedBg: Nuklear.Color;
+        savedSpacing, savedPadding: Nk.Vec2;
+        savedBg: Nk.Color;
     BEGIN
-    Nuklear.StyleConfigGetVec2(ctx, 18, 10, savedSpacing.x, savedSpacing.y);
-    Nuklear.StyleConfigGetVec2(ctx, 18, 13, savedPadding.x, savedPadding.y);
-    Nuklear.StyleConfigGetColorField(ctx, 18, 1, savedBg);
-    Nuklear.StyleSetWindowSpacing(ctx, 0.0, 0.0);
-    Nuklear.StyleSetWindowPadding(ctx, 0.0, 0.0);
-    Nuklear.StyleSetWindowFixedBackground(ctx, canvasBg);
-    flags := Nuklear.WindowNoScrollbar + Nuklear.WindowBorder +
-      Nuklear.WindowMovable + Nuklear.WindowScalable +
-      Nuklear.WindowClosable + Nuklear.WindowMinimizable + Nuklear.WindowTitle;
+    Nk.StyleConfigGetVec2(ctx, 18, 10, savedSpacing.x, savedSpacing.y);
+    Nk.StyleConfigGetVec2(ctx, 18, 13, savedPadding.x, savedPadding.y);
+    Nk.StyleConfigGetColorField(ctx, 18, 1, savedBg);
+    Nk.StyleSetWindowSpacing(ctx, 0.0, 0.0);
+    Nk.StyleSetWindowPadding(ctx, 0.0, 0.0);
+    Nk.StyleSetWindowFixedBackground(ctx, canvasBg);
+    flags := Nk.WindowNoScrollbar + Nk.WindowBorder +
+      Nk.WindowMovable + Nk.WindowScalable +
+      Nk.WindowClosable + Nk.WindowMinimizable + Nk.WindowTitle;
     FillBounds(r, 10.0, 10.0, 500.0, 550.0);
-    IF Nuklear.Begin(ctx, "Canvas", r, flags) THEN
-      Nuklear.WindowGetContentRegion(ctx, total);
-      Nuklear.LayoutRowDynamic(ctx, total.h, 1);
-      IF Nuklear.Widget(ctx, total) # 0 THEN END;
-      x := Nuklear.CanvasClipX(ctx);
-      y := Nuklear.CanvasClipY(ctx);
+    IF Nk.Begin(ctx, "Canvas", r, flags) THEN
+      Nk.WindowGetContentRegion(ctx, total);
+      Nk.LayoutRowDynamic(ctx, total.h, 1);
+      IF Nk.Widget(ctx, total) # 0 THEN END;
+      x := Nk.CanvasClipX(ctx);
+      y := Nk.CanvasClipY(ctx);
       FillBounds(r, x + 15.0, y + 15.0, 210.0, 210.0);
-      Nuklear.CanvasFillRect(ctx, r, 5.0, cCanvasA);
+      Nk.CanvasFillRect(ctx, r, 5.0, cCanvasA);
       FillBounds(r, x + 20.0, y + 20.0, 200.0, 200.0);
-      Nuklear.CanvasFillRect(ctx, r, 5.0, cCanvasB);
+      Nk.CanvasFillRect(ctx, r, 5.0, cCanvasB);
       FillBounds(r, x + 250.0, y + 20.0, 100.0, 100.0);
-      Nuklear.CanvasFillRect(ctx, r, 0.0, cBlue);
+      Nk.CanvasFillRect(ctx, r, 0.0, cBlue);
       FillBounds(r, x + 20.0, y + 250.0, 100.0, 100.0);
-      Nuklear.CanvasFillCircle(ctx, r, cRed);
-      Nuklear.CanvasFillTriangle(ctx, x + 250.0, y + 250.0,
+      Nk.CanvasFillCircle(ctx, r, cRed);
+      Nk.CanvasFillTriangle(ctx, x + 250.0, y + 250.0,
         x + 350.0, y + 250.0, x + 300.0, y + 350.0, cGreen);
-      Nuklear.CanvasFillArc(ctx, x + 300.0, y + 420.0, 50.0, 0.0,
+      Nk.CanvasFillArc(ctx, x + 300.0, y + 420.0, 50.0, 0.0,
         3.141592654 * 3.0 / 4.0, cYellow);
       pts[0] := x + 200.0; pts[1] := y + 250.0;
       pts[2] := x + 250.0; pts[3] := y + 350.0;
@@ -1803,37 +1803,37 @@ MODULE NuklearDemo;
       pts[6] := x + 200.0; pts[7] := y + 300.0;
       pts[8] := x + 175.0; pts[9] := y + 350.0;
       pts[10] := x + 150.0; pts[11] := y + 350.0;
-      Nuklear.CanvasFillPolygon(ctx, pts, 6, cBlack);
+      Nk.CanvasFillPolygon(ctx, pts, 6, cBlack);
       pts[0] := x + 200.0; pts[1] := y + 370.0;
       pts[2] := x + 250.0; pts[3] := y + 470.0;
       pts[4] := x + 225.0; pts[5] := y + 470.0;
       pts[6] := x + 200.0; pts[7] := y + 420.0;
       pts[8] := x + 175.0; pts[9] := y + 470.0;
       pts[10] := x + 150.0; pts[11] := y + 470.0;
-      Nuklear.CanvasStrokePolygon(ctx, pts, 6, 4.0, cBlack);
+      Nk.CanvasStrokePolygon(ctx, pts, 6, 4.0, cBlack);
       pts2[0] := x + 250.0; pts2[1] := y + 200.0;
       pts2[2] := x + 275.0; pts2[3] := y + 220.0;
       pts2[4] := x + 325.0; pts2[5] := y + 170.0;
       pts2[6] := x + 350.0; pts2[7] := y + 200.0;
-      Nuklear.CanvasStrokePolyline(ctx, pts2, 4, 2.0, cOrange);
-      Nuklear.CanvasStrokeLine(ctx, x + 15.0, y + 10.0, x + 200.0,
+      Nk.CanvasStrokePolyline(ctx, pts2, 4, 2.0, cOrange);
+      Nk.CanvasStrokeLine(ctx, x + 15.0, y + 10.0, x + 200.0,
         y + 10.0, 2.0, cCanvasLine);
       FillBounds(r, x + 370.0, y + 20.0, 100.0, 100.0);
-      Nuklear.CanvasStrokeRect(ctx, r, 10.0, 3.0, cBlue);
-      Nuklear.CanvasStrokeCurve(ctx, x + 380.0, y + 200.0, x + 405.0,
+      Nk.CanvasStrokeRect(ctx, r, 10.0, 3.0, cBlue);
+      Nk.CanvasStrokeCurve(ctx, x + 380.0, y + 200.0, x + 405.0,
         y + 270.0, x + 455.0, y + 120.0, x + 480.0, y + 200.0, 2.0,
         cCanvasCurve);
       FillBounds(r, x + 20.0, y + 370.0, 100.0, 100.0);
-      Nuklear.CanvasStrokeCircle(ctx, r, 5.0, cCanvasCircle);
-      Nuklear.CanvasStrokeTriangle(ctx, x + 370.0, y + 250.0,
+      Nk.CanvasStrokeCircle(ctx, r, 5.0, cCanvasCircle);
+      Nk.CanvasStrokeTriangle(ctx, x + 370.0, y + 250.0,
         x + 470.0, y + 250.0, x + 420.0, y + 350.0, 6.0, cMagenta);
-      Nuklear.CanvasStrokeArc(ctx, x + 420.0, y + 420.0, 50.0, 0.0,
+      Nk.CanvasStrokeArc(ctx, x + 420.0, y + 420.0, 50.0, 0.0,
         3.141592654 * 3.0 / 4.0, 5.0, cCyan)
     END;
-    Nuklear.End(ctx);
-    Nuklear.StyleSetWindowSpacing(ctx, savedSpacing.x, savedSpacing.y);
-    Nuklear.StyleSetWindowPadding(ctx, savedPadding.x, savedPadding.y);
-    Nuklear.StyleSetWindowFixedBackground(ctx, savedBg)
+    Nk.End(ctx);
+    Nk.StyleSetWindowSpacing(ctx, savedSpacing.x, savedSpacing.y);
+    Nk.StyleSetWindowPadding(ctx, savedPadding.x, savedPadding.y);
+    Nk.StyleSetWindowFixedBackground(ctx, savedBg)
   END CanvasDemo;
 
   (* ---------------- style configurator ---------------- *)
@@ -2258,68 +2258,68 @@ MODULE NuklearDemo;
     sections[31].fields := sections[16].fields; sections[31].count := sections[16].count
   END BuildSections;
 
-  PROCEDURE ConfigColorControl(VAR c: Nuklear.Color);
-    VAR cf: Nuklear.ColorF;
+  PROCEDURE ConfigColorControl(VAR c: Nk.Color);
+    VAR cf: Nk.ColorF;
   BEGIN
-    Nuklear.ColorToColorF(c, cf);
-    Nuklear.ColorPicker(ctx, cf, Nuklear.ColorFormatRGB, cf);
-    Nuklear.ColorFFromColor(cf, c)
+    Nk.ColorToColorF(c, cf);
+    Nk.ColorPicker(ctx, cf, Nk.ColorFormatRGB, cf);
+    Nk.ColorFFromColor(cf, c)
   END ConfigColorControl;
 
 
 
   PROCEDURE ConfigFieldControl(section, field: INTEGER; VAR f: FieldDesc);
-    VAR c: Nuklear.Color; cf: Nuklear.ColorF; x, y, fv: REAL;
+    VAR c: Nk.Color; cf: Nk.ColorF; x, y, fv: REAL;
         iv, i: INTEGER;
   BEGIN
-    Nuklear.Label(ctx, f.label, Nuklear.TextLeft);
+    Nk.Label(ctx, f.label, Nk.TextLeft);
     CASE f.kind OF
       ColorField:
-        Nuklear.StyleConfigGetColorField(ctx, section, field, c);
-        IF Nuklear.ComboBeginColor(ctx, c, 200.0, 200.0) THEN
-          Nuklear.LayoutRowDynamic(ctx, 120.0, 1);
+        Nk.StyleConfigGetColorField(ctx, section, field, c);
+        IF Nk.ComboBeginColor(ctx, c, 200.0, 200.0) THEN
+          Nk.LayoutRowDynamic(ctx, 120.0, 1);
           ConfigColorControl(c);
-          Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-          Nuklear.ColorToColorF(c, cf);
-          IF Nuklear.PropertyFloat(ctx, "#R:", 0.0, cf.r, 1.0, 0.01, 0.005) THEN END;
-          IF Nuklear.PropertyFloat(ctx, "#G:", 0.0, cf.g, 1.0, 0.01, 0.005) THEN END;
-          IF Nuklear.PropertyFloat(ctx, "#B:", 0.0, cf.b, 1.0, 0.01, 0.005) THEN END;
-          Nuklear.ColorFFromColor(cf, c);
-          Nuklear.StyleConfigApply(ctx, section, field, 0.0, c, 0.0, 0.0, 0);
-          Nuklear.ComboEnd(ctx)
+          Nk.LayoutRowDynamic(ctx, 25.0, 1);
+          Nk.ColorToColorF(c, cf);
+          IF Nk.PropertyFloat(ctx, "#R:", 0.0, cf.r, 1.0, 0.01, 0.005) THEN END;
+          IF Nk.PropertyFloat(ctx, "#G:", 0.0, cf.g, 1.0, 0.01, 0.005) THEN END;
+          IF Nk.PropertyFloat(ctx, "#B:", 0.0, cf.b, 1.0, 0.01, 0.005) THEN END;
+          Nk.ColorFFromColor(cf, c);
+          Nk.StyleConfigApply(ctx, section, field, 0.0, c, 0.0, 0.0, 0);
+          Nk.ComboEnd(ctx)
         END
     | Vec2Field:
-        Nuklear.StyleConfigGetVec2(ctx, section, field, x, y);
-        IF Nuklear.ComboBeginLabel(ctx, "x, y", 200.0, 200.0) THEN
-          Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-          IF Nuklear.PropertyFloat(ctx, "#X:", -100.0, x, 100.0, 1.0, 0.5) THEN END;
-          IF Nuklear.PropertyFloat(ctx, "#Y:", -100.0, y, 100.0, 1.0, 0.5) THEN END;
-          Nuklear.StyleConfigApply(ctx, section, field, 0.0, popupColor, x, y, 0);
-          Nuklear.ComboEnd(ctx)
+        Nk.StyleConfigGetVec2(ctx, section, field, x, y);
+        IF Nk.ComboBeginLabel(ctx, "x, y", 200.0, 200.0) THEN
+          Nk.LayoutRowDynamic(ctx, 25.0, 1);
+          IF Nk.PropertyFloat(ctx, "#X:", -100.0, x, 100.0, 1.0, 0.5) THEN END;
+          IF Nk.PropertyFloat(ctx, "#Y:", -100.0, y, 100.0, 1.0, 0.5) THEN END;
+          Nk.StyleConfigApply(ctx, section, field, 0.0, popupColor, x, y, 0);
+          Nk.ComboEnd(ctx)
         END
     | FloatField:
-        Nuklear.StyleConfigGetFloat(ctx, section, field, fv);
-        IF Nuklear.PropertyFloat(ctx, f.label, f.min, fv, f.max, f.step,
+        Nk.StyleConfigGetFloat(ctx, section, field, fv);
+        IF Nk.PropertyFloat(ctx, f.label, f.min, fv, f.max, f.step,
           f.inc) THEN
-          Nuklear.StyleConfigApply(ctx, section, field, fv, popupColor,
+          Nk.StyleConfigApply(ctx, section, field, fv, popupColor,
             0.0, 0.0, 0)
         END
     | IntField:
-        Nuklear.StyleConfigGetInt(ctx, section, field, iv);
+        Nk.StyleConfigGetInt(ctx, section, field, iv);
         IF f.nameCount > 0 THEN
-          IF Nuklear.ComboBeginLabel(ctx, f.names[iv MOD f.nameCount], 200.0, 200.0) THEN
-            Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
+          IF Nk.ComboBeginLabel(ctx, f.names[iv MOD f.nameCount], 200.0, 200.0) THEN
+            Nk.LayoutRowDynamic(ctx, 25.0, 1);
             FOR i := 0 TO f.nameCount - 1 DO
-              IF Nuklear.ComboItemLabel(ctx, f.names[i], Nuklear.TextLeft) THEN
-                Nuklear.StyleConfigApply(ctx, section, field, 0.0, popupColor,
+              IF Nk.ComboItemLabel(ctx, f.names[i], Nk.TextLeft) THEN
+                Nk.StyleConfigApply(ctx, section, field, 0.0, popupColor,
                   0.0, 0.0, i)
               END
             END;
-            Nuklear.ComboEnd(ctx)
+            Nk.ComboEnd(ctx)
           END
         ELSE
-          IF Nuklear.PropertyInt(ctx, "#", 0, iv, 100, 1, 1.0) THEN
-            Nuklear.StyleConfigApply(ctx, section, field, 0.0, popupColor,
+          IF Nk.PropertyInt(ctx, "#", 0, iv, 100, 1, 1.0) THEN
+            Nk.StyleConfigApply(ctx, section, field, 0.0, popupColor,
               0.0, 0.0, iv)
           END
         END
@@ -2327,82 +2327,82 @@ MODULE NuklearDemo;
   END ConfigFieldControl;
 
   PROCEDURE StyleConfigurator;
-    VAR r: Nuklear.Rect; i, j, k: INTEGER; flags: SET;
-        c: Nuklear.Color; v, x, y: REAL; iv: INTEGER;
+    VAR r: Nk.Rect; i, j, k: INTEGER; flags: SET;
+        c: Nk.Color; v, x, y: REAL; iv: INTEGER;
   BEGIN
-    flags := Nuklear.WindowBorder + Nuklear.WindowScalable +
-      Nuklear.WindowMovable + Nuklear.WindowMinimizable;
+    flags := Nk.WindowBorder + Nk.WindowScalable +
+      Nk.WindowMovable + Nk.WindowMinimizable;
     FillBounds(r, 10.0, 10.0, 400.0, 600.0);
-    IF Nuklear.Begin(ctx, "Configurator", r, flags) THEN
-      IF Nuklear.TreePush(ctx, Nuklear.TreeTab, "Global Colors", FALSE, 100) THEN
-        Nuklear.LayoutRowDynamic(ctx, 30.0, 2);
+    IF Nk.Begin(ctx, "Configurator", r, flags) THEN
+      IF Nk.TreePush(ctx, Nk.TreeTab, "Global Colors", FALSE, 100) THEN
+        Nk.LayoutRowDynamic(ctx, 30.0, 2);
         FOR i := 0 TO 31 DO
-          Nuklear.StyleConfigGetColor(ctx, i, c);
-          Nuklear.Label(ctx, "COLOR:", Nuklear.TextLeft);
-          IF Nuklear.ComboBeginColor(ctx, c, 200.0, 200.0) THEN
-            Nuklear.LayoutRowDynamic(ctx, 120.0, 1);
+          Nk.StyleConfigGetColor(ctx, i, c);
+          Nk.Label(ctx, "COLOR:", Nk.TextLeft);
+          IF Nk.ComboBeginColor(ctx, c, 200.0, 200.0) THEN
+            Nk.LayoutRowDynamic(ctx, 120.0, 1);
             ConfigColorControl(c);
-            Nuklear.StyleConfigSetColor(ctx, i, c);
-            Nuklear.ComboEnd(ctx)
+            Nk.StyleConfigSetColor(ctx, i, c);
+            Nk.ComboEnd(ctx)
           END
         END;
-        Nuklear.TreePop(ctx)
+        Nk.TreePop(ctx)
       END;
       FOR i := 0 TO 31 DO
         IF sections[i].section >= 0 THEN
-          IF Nuklear.TreePush(ctx, Nuklear.TreeTab, sections[i].title,
+          IF Nk.TreePush(ctx, Nk.TreeTab, sections[i].title,
             FALSE, 200 + i) THEN
-            Nuklear.LayoutRowDynamic(ctx, 30.0, 2);
+            Nk.LayoutRowDynamic(ctx, 30.0, 2);
             FOR j := 0 TO sections[i].count - 1 DO
               IF sections[i].nested THEN
-                Nuklear.StyleConfigGetNested(ctx, sections[i].section,
+                Nk.StyleConfigGetNested(ctx, sections[i].section,
                   sections[i].fields[j].field, v, c, x, y, iv);
                 IF sections[i].fields[j].kind = ColorField THEN
-                  Nuklear.Label(ctx, sections[i].fields[j].label, Nuklear.TextLeft);
-                  IF Nuklear.ComboBeginColor(ctx, c, 200.0, 200.0) THEN
-                    Nuklear.LayoutRowDynamic(ctx, 120.0, 1);
+                  Nk.Label(ctx, sections[i].fields[j].label, Nk.TextLeft);
+                  IF Nk.ComboBeginColor(ctx, c, 200.0, 200.0) THEN
+                    Nk.LayoutRowDynamic(ctx, 120.0, 1);
                     ConfigColorControl(c);
-                    Nuklear.StyleConfigApplyNested(ctx, sections[i].section,
+                    Nk.StyleConfigApplyNested(ctx, sections[i].section,
                       sections[i].fields[j].field, 0.0, c, 0.0, 0.0, 0);
-                    Nuklear.ComboEnd(ctx)
+                    Nk.ComboEnd(ctx)
                   END
                 ELSIF sections[i].fields[j].kind = Vec2Field THEN
-                  Nuklear.Label(ctx, sections[i].fields[j].label, Nuklear.TextLeft);
-                  IF Nuklear.ComboBeginLabel(ctx, "x, y", 200.0, 200.0) THEN
-                    Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-                    IF Nuklear.PropertyFloat(ctx, "#X:", -100.0, x, 100.0, 1.0, 0.5) THEN END;
-                    IF Nuklear.PropertyFloat(ctx, "#Y:", -100.0, y, 100.0, 1.0, 0.5) THEN END;
-                    Nuklear.StyleConfigApplyNested(ctx, sections[i].section,
+                  Nk.Label(ctx, sections[i].fields[j].label, Nk.TextLeft);
+                  IF Nk.ComboBeginLabel(ctx, "x, y", 200.0, 200.0) THEN
+                    Nk.LayoutRowDynamic(ctx, 25.0, 1);
+                    IF Nk.PropertyFloat(ctx, "#X:", -100.0, x, 100.0, 1.0, 0.5) THEN END;
+                    IF Nk.PropertyFloat(ctx, "#Y:", -100.0, y, 100.0, 1.0, 0.5) THEN END;
+                    Nk.StyleConfigApplyNested(ctx, sections[i].section,
                       sections[i].fields[j].field, 0.0, popupColor, x, y, 0);
-                    Nuklear.ComboEnd(ctx)
+                    Nk.ComboEnd(ctx)
                   END
                 ELSIF sections[i].fields[j].kind = FloatField THEN
-                  IF Nuklear.PropertyFloat(ctx, sections[i].fields[j].label,
+                  IF Nk.PropertyFloat(ctx, sections[i].fields[j].label,
                     sections[i].fields[j].min, v, sections[i].fields[j].max,
                     sections[i].fields[j].step, sections[i].fields[j].inc) THEN
-                    Nuklear.StyleConfigApplyNested(ctx, sections[i].section,
+                    Nk.StyleConfigApplyNested(ctx, sections[i].section,
                       sections[i].fields[j].field, v, popupColor, 0.0, 0.0, 0)
                   END
                 ELSE
                   IF sections[i].fields[j].nameCount > 0 THEN
-                    IF Nuklear.ComboBeginLabel(ctx,
+                    IF Nk.ComboBeginLabel(ctx,
                       sections[i].fields[j].names[iv MOD sections[i].fields[j].nameCount],
                       200.0, 200.0) THEN
-                      Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
+                      Nk.LayoutRowDynamic(ctx, 25.0, 1);
                       FOR k := 0 TO sections[i].fields[j].nameCount - 1 DO
-                        IF Nuklear.ComboItemLabel(ctx, sections[i].fields[j].names[k],
-                          Nuklear.TextLeft) THEN
-                          Nuklear.StyleConfigApplyNested(ctx, sections[i].section,
+                        IF Nk.ComboItemLabel(ctx, sections[i].fields[j].names[k],
+                          Nk.TextLeft) THEN
+                          Nk.StyleConfigApplyNested(ctx, sections[i].section,
                             sections[i].fields[j].field, 0.0, popupColor,
                             0.0, 0.0, k)
                         END
                       END;
-                      Nuklear.ComboEnd(ctx)
+                      Nk.ComboEnd(ctx)
                     END
                   ELSE
-                    IF Nuklear.PropertyInt(ctx, sections[i].fields[j].label, 0,
+                    IF Nk.PropertyInt(ctx, sections[i].fields[j].label, 0,
                       iv, 100, 1, 1.0) THEN
-                      Nuklear.StyleConfigApplyNested(ctx, sections[i].section,
+                      Nk.StyleConfigApplyNested(ctx, sections[i].section,
                         sections[i].fields[j].field, 0.0, popupColor, 0.0, 0.0, iv)
                     END
                   END
@@ -2412,21 +2412,21 @@ MODULE NuklearDemo;
                   sections[i].fields[j].field, sections[i].fields[j])
               END
             END;
-            Nuklear.TreePop(ctx)
+            Nk.TreePop(ctx)
           END
         END
       END;
-      Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
-      IF Nuklear.ButtonLabel(ctx, "Reset all styles to defaults") THEN
-        Nuklear.StyleConfigDefault(ctx)
+      Nk.LayoutRowDynamic(ctx, 30.0, 1);
+      IF Nk.ButtonLabel(ctx, "Reset all styles to defaults") THEN
+        Nk.StyleConfigDefault(ctx)
       END
     END;
-    Nuklear.End(ctx)
+    Nk.End(ctx)
   END StyleConfigurator;
 
   (* ---------------- node editor ---------------- *)
   PROCEDURE NodeAdd(VAR ed: Editor; name: ARRAY OF CHAR;
-                    bounds: Nuklear.Rect; color: Nuklear.Color;
+                    bounds: Nk.Rect; color: Nk.Color;
                     inCount, outCount: INTEGER);
     VAR n: Node;
   BEGIN
@@ -2498,19 +2498,19 @@ MODULE NuklearDemo;
     NodeLink(ed, 1, 0, 2, 1)
   END InitEditor;
 
-  PROCEDURE DrawNodeGrid(VAR ed: Editor; size: Nuklear.Rect);
+  PROCEDURE DrawNodeGrid(VAR ed: Editor; size: Nk.Rect);
     VAR x, y: REAL;
   BEGIN
     IF ed.showGrid THEN
       x := size.x - ed.scrollX;
       WHILE x < size.w DO
-        Nuklear.CanvasStrokeLine(ctx, x + size.x, size.y,
+        Nk.CanvasStrokeLine(ctx, x + size.x, size.y,
           x + size.x, size.y + size.h, 1.0, cGrid);
         x := x + 32.0
       END;
       y := size.y - ed.scrollY;
       WHILE y < size.h DO
-        Nuklear.CanvasStrokeLine(ctx, size.x, y + size.y,
+        Nk.CanvasStrokeLine(ctx, size.x, y + size.y,
           size.x + size.w, y + size.y, 1.0, cGrid);
         y := y + 32.0
       END
@@ -2518,38 +2518,38 @@ MODULE NuklearDemo;
   END DrawNodeGrid;
 
   PROCEDURE NodeEditor;
-    VAR total, size, nb, circle, b, lr: Nuklear.Rect;
+    VAR total, size, nb, circle, b, lr: Nk.Rect;
         it, updated: Node; n, space: INTEGER;
-        l0, l1: Nuklear.Vec2;
+        l0, l1: Nk.Vec2;
   BEGIN
     FillBounds(total, 0.0, 0.0, 800.0, 600.0);
-    IF Nuklear.Begin(ctx, "NodeEdit", total,
-      Nuklear.WindowBorder + Nuklear.WindowNoScrollbar +
-      Nuklear.WindowMovable + Nuklear.WindowClosable) THEN
-      Nuklear.WindowGetContentRegion(ctx, total);
-      Nuklear.LayoutSpaceBegin(ctx, Nuklear.LayoutStatic, total.h, editor.nodeCount);
-      Nuklear.LayoutSpaceBounds(ctx, size);
+    IF Nk.Begin(ctx, "NodeEdit", total,
+      Nk.WindowBorder + Nk.WindowNoScrollbar +
+      Nk.WindowMovable + Nk.WindowClosable) THEN
+      Nk.WindowGetContentRegion(ctx, total);
+      Nk.LayoutSpaceBegin(ctx, Nk.LayoutStatic, total.h, editor.nodeCount);
+      Nk.LayoutSpaceBounds(ctx, size);
       DrawNodeGrid(editor, size);
       updated := NIL;
       it := editor.first;
       WHILE it # NIL DO
         FillBounds(nb, it.bounds.x - editor.scrollX,
           it.bounds.y - editor.scrollY, it.bounds.w, it.bounds.h);
-        Nuklear.LayoutSpacePush(ctx, nb);
-        IF Nuklear.GroupBegin(ctx, it.name, Nuklear.WindowMovable +
-          Nuklear.WindowNoScrollbar + Nuklear.WindowBorder +
-          Nuklear.WindowTitle) THEN
-          Nuklear.WindowGetPanelBounds(ctx, b);
-          IF Nuklear.InputMouseClicked(ctx, Nuklear.ButtonLeft, b) &
+        Nk.LayoutSpacePush(ctx, nb);
+        IF Nk.GroupBegin(ctx, it.name, Nk.WindowMovable +
+          Nk.WindowNoScrollbar + Nk.WindowBorder +
+          Nk.WindowTitle) THEN
+          Nk.WindowGetPanelBounds(ctx, b);
+          IF Nk.InputMouseClicked(ctx, Nk.ButtonLeft, b) &
             (editor.last # it) THEN updated := it END;
-          Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-          IF Nuklear.ButtonColor(ctx, it.color) THEN END;
-          IF Nuklear.PropertyInt(ctx, "#R:", 0, it.color.r, 255, 1, 1.0) THEN END;
-          IF Nuklear.PropertyInt(ctx, "#G:", 0, it.color.g, 255, 1, 1.0) THEN END;
-          IF Nuklear.PropertyInt(ctx, "#B:", 0, it.color.b, 255, 1, 1.0) THEN END;
-          IF Nuklear.PropertyInt(ctx, "#A:", 0, it.color.a, 255, 1, 1.0) THEN END;
-          Nuklear.GroupEndBounds(ctx, b);
-          Nuklear.LayoutSpaceRectToLocal(ctx, b, lr);
+          Nk.LayoutRowDynamic(ctx, 25.0, 1);
+          IF Nk.ButtonColor(ctx, it.color) THEN END;
+          IF Nk.PropertyInt(ctx, "#R:", 0, it.color.r, 255, 1, 1.0) THEN END;
+          IF Nk.PropertyInt(ctx, "#G:", 0, it.color.g, 255, 1, 1.0) THEN END;
+          IF Nk.PropertyInt(ctx, "#B:", 0, it.color.b, 255, 1, 1.0) THEN END;
+          IF Nk.PropertyInt(ctx, "#A:", 0, it.color.a, 255, 1, 1.0) THEN END;
+          Nk.GroupEndBounds(ctx, b);
+          Nk.LayoutSpaceRectToLocal(ctx, b, lr);
           lr.x := lr.x + editor.scrollX; lr.y := lr.y + editor.scrollY;
           it.bounds := lr
         END;
@@ -2557,9 +2557,9 @@ MODULE NuklearDemo;
         FOR n := 0 TO it.outputCount - 1 DO
           FillBounds(circle, it.bounds.x + it.bounds.w - 4.0,
             it.bounds.y + FLT(space * (n + 1)), 8.0, 8.0);
-          Nuklear.LayoutSpaceRectToScreen(ctx, circle, circle);
-          Nuklear.CanvasFillCircle(ctx, circle, cNodeGray);
-          IF Nuklear.InputHasMouseClickDownInRect(ctx, Nuklear.ButtonLeft,
+          Nk.LayoutSpaceRectToScreen(ctx, circle, circle);
+          Nk.CanvasFillCircle(ctx, circle, cNodeGray);
+          IF Nk.InputHasMouseClickDownInRect(ctx, Nk.ButtonLeft,
             circle, TRUE) THEN
             editor.linking := TRUE; editor.linkNode := it;
             editor.linkInputID := it.id; editor.linkInputSlot := n
@@ -2567,9 +2567,9 @@ MODULE NuklearDemo;
           IF editor.linking & (editor.linkNode = it) &
             (editor.linkInputSlot = n) THEN
             l0.x := circle.x + 3.0; l0.y := circle.y + 3.0;
-            l1.x := Nuklear.InputMousePosX(ctx);
-            l1.y := Nuklear.InputMousePosY(ctx);
-            Nuklear.CanvasStrokeCurve(ctx, l0.x, l0.y, l0.x + 50.0, l0.y,
+            l1.x := Nk.InputMousePosX(ctx);
+            l1.y := Nk.InputMousePosY(ctx);
+            Nk.CanvasStrokeCurve(ctx, l0.x, l0.y, l0.x + 50.0, l0.y,
               l1.x - 50.0, l1.y, l1.x, l1.y, 1.0, cNodeGray)
           END
         END;
@@ -2577,10 +2577,10 @@ MODULE NuklearDemo;
         FOR n := 0 TO it.inputCount - 1 DO
           FillBounds(circle, it.bounds.x - 4.0,
             it.bounds.y + FLT(space * (n + 1)), 8.0, 8.0);
-          Nuklear.LayoutSpaceRectToScreen(ctx, circle, circle);
-          Nuklear.CanvasFillCircle(ctx, circle, cNodeGray);
-          IF Nuklear.InputIsMouseReleased(ctx, Nuklear.ButtonLeft) &
-            Nuklear.InputIsMouseHoveringRect(ctx, circle) &
+          Nk.LayoutSpaceRectToScreen(ctx, circle, circle);
+          Nk.CanvasFillCircle(ctx, circle, cNodeGray);
+          IF Nk.InputIsMouseReleased(ctx, Nk.ButtonLeft) &
+            Nk.InputIsMouseHoveringRect(ctx, circle) &
             editor.linking & (editor.linkNode # it) THEN
             editor.linking := FALSE;
             NodeLink(editor, editor.linkInputID, editor.linkInputSlot,
@@ -2589,7 +2589,7 @@ MODULE NuklearDemo;
         END;
         it := it.next
       END;
-      IF editor.linking & Nuklear.InputIsMouseReleased(ctx, Nuklear.ButtonLeft) THEN
+      IF editor.linking & Nk.InputIsMouseReleased(ctx, Nk.ButtonLeft) THEN
         editor.linking := FALSE; editor.linkNode := NIL
       END;
       FOR n := 0 TO editor.linkCount - 1 DO
@@ -2607,50 +2607,50 @@ MODULE NuklearDemo;
           l1.y := it.bounds.y + it.bounds.h / FLT(it.inputCount + 1) *
             FLT(editor.links[n].outputSlot + 1)
         END;
-        Nuklear.LayoutSpaceToScreen(ctx, l0, l0);
-        Nuklear.LayoutSpaceToScreen(ctx, l1, l1);
+        Nk.LayoutSpaceToScreen(ctx, l0, l0);
+        Nk.LayoutSpaceToScreen(ctx, l1, l1);
         l0.x := l0.x - editor.scrollX; l0.y := l0.y - editor.scrollY;
         l1.x := l1.x - editor.scrollX; l1.y := l1.y - editor.scrollY;
-        Nuklear.CanvasStrokeCurve(ctx, l0.x, l0.y, l0.x + 50.0, l0.y,
+        Nk.CanvasStrokeCurve(ctx, l0.x, l0.y, l0.x + 50.0, l0.y,
           l1.x - 50.0, l1.y, l1.x, l1.y, 1.0, cNodeGray)
       END;
       IF updated # NIL THEN
         NodePop(editor, updated); NodePush(editor, updated)
       END;
-      Nuklear.LayoutSpaceBounds(ctx, size);
-      IF Nuklear.InputMouseClicked(ctx, Nuklear.ButtonLeft, size) THEN
+      Nk.LayoutSpaceBounds(ctx, size);
+      IF Nk.InputMouseClicked(ctx, Nk.ButtonLeft, size) THEN
         editor.selected := NIL;
-        FillBounds(editor.bounds, Nuklear.InputMousePosX(ctx),
-          Nuklear.InputMousePosY(ctx), 100.0, 200.0);
+        FillBounds(editor.bounds, Nk.InputMousePosX(ctx),
+          Nk.InputMousePosY(ctx), 100.0, 200.0);
         it := editor.first;
         WHILE it # NIL DO
-          Nuklear.LayoutSpaceRectToScreen(ctx, it.bounds, b);
+          Nk.LayoutSpaceRectToScreen(ctx, it.bounds, b);
           b.x := b.x - editor.scrollX; b.y := b.y - editor.scrollY;
-          IF Nuklear.InputIsMouseHoveringRect(ctx, b) THEN editor.selected := it END;
+          IF Nk.InputIsMouseHoveringRect(ctx, b) THEN editor.selected := it END;
           it := it.next
         END
       END;
-      Nuklear.WindowGetBounds(ctx, b);
-      IF Nuklear.ContextualBegin(ctx, {}, 100.0, 220.0, b) THEN
-        Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-        IF Nuklear.ContextualItemLabel(ctx, "New", Nuklear.TextCentered) THEN
+      Nk.WindowGetBounds(ctx, b);
+      IF Nk.ContextualBegin(ctx, {}, 100.0, 220.0, b) THEN
+        Nk.LayoutRowDynamic(ctx, 25.0, 1);
+        IF Nk.ContextualItemLabel(ctx, "New", Nk.TextCentered) THEN
           FillBounds(b, 400.0, 260.0, 180.0, 220.0);
           NodeAdd(editor, "New", b, cWhite, 1, 2)
         END;
-        IF Nuklear.ContextualItemLabel(ctx, "Show Grid", Nuklear.TextCentered) THEN
+        IF Nk.ContextualItemLabel(ctx, "Show Grid", Nk.TextCentered) THEN
           editor.showGrid := ~editor.showGrid
         END;
-        Nuklear.ContextualEnd(ctx)
+        Nk.ContextualEnd(ctx)
       END;
-      Nuklear.LayoutSpaceEnd(ctx);
-      Nuklear.WindowGetBounds(ctx, b);
-      IF Nuklear.InputIsMouseHoveringRect(ctx, b) &
-        Nuklear.InputIsMouseDown(ctx, Nuklear.ButtonMiddle) THEN
-        editor.scrollX := editor.scrollX + Nuklear.InputMouseDeltaX(ctx);
-        editor.scrollY := editor.scrollY + Nuklear.InputMouseDeltaY(ctx)
+      Nk.LayoutSpaceEnd(ctx);
+      Nk.WindowGetBounds(ctx, b);
+      IF Nk.InputIsMouseHoveringRect(ctx, b) &
+        Nk.InputIsMouseDown(ctx, Nk.ButtonMiddle) THEN
+        editor.scrollX := editor.scrollX + Nk.InputMouseDeltaX(ctx);
+        editor.scrollY := editor.scrollY + Nk.InputMouseDeltaY(ctx)
       END
     END;
-    Nuklear.End(ctx)
+    Nk.End(ctx)
   END NodeEditor;
 
   PROCEDURE Main;
@@ -2661,22 +2661,22 @@ MODULE NuklearDemo;
     SDL.SetRenderVSync(renderer, 1);
     ctx := NuklearSDL3.New(window, renderer);
     ASSERT(ctx # NIL);
-    Nuklear.SetDisplaySize(ctx, 1280.0, 900.0);
+    Nk.SetDisplaySize(ctx, 1280.0, 900.0);
     atlas := NuklearSDL3.FontStashBegin(ctx);
     ASSERT(atlas # NIL);
-    font := Nuklear.AtlasAddFromFile(atlas,
+    font := Nk.AtlasAddFromFile(atlas,
       "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16.0,
-      Nuklear.GlyphCyrillic);
+      Nk.GlyphCyrillic);
     ASSERT(font # NIL);
     NuklearSDL3.FontStashEnd(ctx);
-    Nuklear.StyleSetFont(ctx, font);
+    Nk.StyleSetFont(ctx, font);
     InitState;
     ApplyTheme(currentTheme);
     BuildSections;
     InitEditor(editor);
     running := TRUE;
     WHILE running DO
-      Nuklear.InputBegin(ctx);
+      Nk.InputBegin(ctx);
       event := NIL;
       SDL.PollEvent(event);
       WHILE event # NIL DO
@@ -2690,7 +2690,7 @@ MODULE NuklearDemo;
         event := NIL;
         SDL.PollEvent(event)
       END;
-      Nuklear.InputEnd(ctx);
+      Nk.InputEnd(ctx);
       Overview;
       Calculator;
       CanvasDemo;
@@ -2698,7 +2698,7 @@ MODULE NuklearDemo;
       NodeEditor;
       SDL.SetRenderDrawColor(renderer, 18, 24, 38, 255);
       SDL.RenderClear(renderer);
-      NuklearSDL3.Render(ctx, Nuklear.AntiAliasingOn);
+      NuklearSDL3.Render(ctx, Nk.AntiAliasingOn);
       NuklearSDL3.UpdateTextInput(ctx);
       SDL.RenderPresent(renderer);
       SDL.Delay(16)

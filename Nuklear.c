@@ -1,4 +1,4 @@
-#include ".obnc/Nuklear.h"
+#include ".obnc/Nk.h"
 #include "NuklearBridge.h"
 #include "NuklearConfig.h"
 #include <obnc/OBNC.h>
@@ -12,35 +12,35 @@
 #define NK_SDL3_RENDERER_IMPLEMENTATION
 #include "vendor/nuklear/nuklear_sdl3_renderer.h"
 
-const int Nuklear__ContextDesc_id;
-const int *const Nuklear__ContextDesc_ids[1] = {&Nuklear__ContextDesc_id};
-const OBNC_Td Nuklear__ContextDesc_td = {Nuklear__ContextDesc_ids, 1};
+const int Nk__ContextDesc_id;
+const int *const Nk__ContextDesc_ids[1] = {&Nk__ContextDesc_id};
+const OBNC_Td Nk__ContextDesc_td = {Nk__ContextDesc_ids, 1};
 
-const int Nuklear__FontDesc_id;
-const int *const Nuklear__FontDesc_ids[1] = {&Nuklear__FontDesc_id};
-const OBNC_Td Nuklear__FontDesc_td = {Nuklear__FontDesc_ids, 1};
+const int Nk__FontDesc_id;
+const int *const Nk__FontDesc_ids[1] = {&Nk__FontDesc_id};
+const OBNC_Td Nk__FontDesc_td = {Nk__FontDesc_ids, 1};
 
-const int Nuklear__AtlasDesc_id;
-const int *const Nuklear__AtlasDesc_ids[1] = {&Nuklear__AtlasDesc_id};
-const OBNC_Td Nuklear__AtlasDesc_td = {Nuklear__AtlasDesc_ids, 1};
+const int Nk__AtlasDesc_id;
+const int *const Nk__AtlasDesc_ids[1] = {&Nk__AtlasDesc_id};
+const OBNC_Td Nk__AtlasDesc_td = {Nk__AtlasDesc_ids, 1};
 
-const int Nuklear__Rect_id;
-const int *const Nuklear__Rect_ids[1] = {&Nuklear__Rect_id};
-const OBNC_Td Nuklear__Rect_td = {Nuklear__Rect_ids, 1};
+const int Nk__Rect_id;
+const int *const Nk__Rect_ids[1] = {&Nk__Rect_id};
+const OBNC_Td Nk__Rect_td = {Nk__Rect_ids, 1};
 
-const int Nuklear__Vec2_id;
-const int *const Nuklear__Vec2_ids[1] = {&Nuklear__Vec2_id};
-const OBNC_Td Nuklear__Vec2_td = {Nuklear__Vec2_ids, 1};
+const int Nk__Vec2_id;
+const int *const Nk__Vec2_ids[1] = {&Nk__Vec2_id};
+const OBNC_Td Nk__Vec2_td = {Nk__Vec2_ids, 1};
 
-const int Nuklear__Color_id;
-const int *const Nuklear__Color_ids[1] = {&Nuklear__Color_id};
-const OBNC_Td Nuklear__Color_td = {Nuklear__Color_ids, 1};
+const int Nk__Color_id;
+const int *const Nk__Color_ids[1] = {&Nk__Color_id};
+const OBNC_Td Nk__Color_td = {Nk__Color_ids, 1};
 
-const int Nuklear__ColorF_id;
-const int *const Nuklear__ColorF_ids[1] = {&Nuklear__ColorF_id};
-const OBNC_Td Nuklear__ColorF_td = {Nuklear__ColorF_ids, 1};
+const int Nk__ColorF_id;
+const int *const Nk__ColorF_ids[1] = {&Nk__ColorF_id};
+const OBNC_Td Nk__ColorF_td = {Nk__ColorF_ids, 1};
 
-void Nuklear__Init(void)
+void Nk__Init(void)
 {
 }
 
@@ -125,37 +125,37 @@ static void *allocNative_(const OBNC_Td *td_, void *native_)
 	return &heap_->fields;
 }
 
-void *NuklearContextRaw(Nuklear__Context_ context_)
+void *NuklearContextRaw(Nk__Context_ context_)
 {
 	return context_ == NULL ? NULL : ((NativeHeap_ *) ((char *) context_ - offsetof(NativeHeap_, fields)))->native;
 }
 
-void *NuklearFontRaw(Nuklear__Font_ font_)
+void *NuklearFontRaw(Nk__Font_ font_)
 {
 	return font_ == NULL ? NULL : ((NativeHeap_ *) ((char *) font_ - offsetof(NativeHeap_, fields)))->native;
 }
 
-void *NuklearAtlasRaw(Nuklear__Atlas_ atlas_)
+void *NuklearAtlasRaw(Nk__Atlas_ atlas_)
 {
 	return atlas_ == NULL ? NULL : ((NativeHeap_ *) ((char *) atlas_ - offsetof(NativeHeap_, fields)))->native;
 }
 
-Nuklear__Context_ NuklearContextFromRaw(void *context_)
+Nk__Context_ NuklearContextFromRaw(void *context_)
 {
-	return context_ == NULL ? NULL : (Nuklear__Context_) allocNative_(&Nuklear__ContextDesc_td, context_);
+	return context_ == NULL ? NULL : (Nk__Context_) allocNative_(&Nk__ContextDesc_td, context_);
 }
 
-Nuklear__Font_ NuklearFontFromRaw(void *font_)
+Nk__Font_ NuklearFontFromRaw(void *font_)
 {
-	return font_ == NULL ? NULL : (Nuklear__Font_) allocNative_(&Nuklear__FontDesc_td, font_);
+	return font_ == NULL ? NULL : (Nk__Font_) allocNative_(&Nk__FontDesc_td, font_);
 }
 
-Nuklear__Atlas_ NuklearAtlasFromRaw(void *atlas_)
+Nk__Atlas_ NuklearAtlasFromRaw(void *atlas_)
 {
-	return atlas_ == NULL ? NULL : (Nuklear__Atlas_) allocNative_(&Nuklear__AtlasDesc_td, atlas_);
+	return atlas_ == NULL ? NULL : (Nk__Atlas_) allocNative_(&Nk__AtlasDesc_td, atlas_);
 }
 
-void NuklearInvalidateContext(Nuklear__Context_ context_)
+void NuklearInvalidateContext(Nk__Context_ context_)
 {
 	NativeHeap_ *heap_;
 	if (context_ != NULL) {
@@ -164,37 +164,37 @@ void NuklearInvalidateContext(Nuklear__Context_ context_)
 	}
 }
 
-static struct nk_context *ctx_(Nuklear__Context_ context_)
+static struct nk_context *ctx_(Nk__Context_ context_)
 {
 	return (struct nk_context *) NuklearContextRaw(context_);
 }
 
-static struct nk_font *font_(Nuklear__Font_ font_)
+static struct nk_font *font_(Nk__Font_ font_)
 {
 	return (struct nk_font *) NuklearFontRaw(font_);
 }
 
-static struct nk_font_atlas *atlas_(Nuklear__Atlas_ atlas_)
+static struct nk_font_atlas *atlas_(Nk__Atlas_ atlas_)
 {
 	return (struct nk_font_atlas *) NuklearAtlasRaw(atlas_);
 }
 
-static struct nk_rect rectVal_(const struct Nuklear__Rect_ *r_)
+static struct nk_rect rectVal_(const struct Nk__Rect_ *r_)
 {
 	return nk_rect((float) r_->x_, (float) r_->y_, (float) r_->w_, (float) r_->h_);
 }
 
-static struct nk_vec2 vec2Val_(const struct Nuklear__Vec2_ *v_)
+static struct nk_vec2 vec2Val_(const struct Nk__Vec2_ *v_)
 {
 	return nk_vec2((float) v_->x_, (float) v_->y_);
 }
 
-static struct nk_color colorVal_(const struct Nuklear__Color_ *c_)
+static struct nk_color colorVal_(const struct Nk__Color_ *c_)
 {
 	return nk_rgba((int) c_->r_, (int) c_->g_, (int) c_->b_, (int) c_->a_);
 }
 
-static void copyRect_(struct Nuklear__Rect_ *out_, struct nk_rect value_)
+static void copyRect_(struct Nk__Rect_ *out_, struct nk_rect value_)
 {
 	out_->x_ = (OBNC_REAL) value_.x;
 	out_->y_ = (OBNC_REAL) value_.y;
@@ -202,7 +202,7 @@ static void copyRect_(struct Nuklear__Rect_ *out_, struct nk_rect value_)
 	out_->h_ = (OBNC_REAL) value_.h;
 }
 
-static void copyVec2_(struct Nuklear__Vec2_ *out_, struct nk_vec2 value_)
+static void copyVec2_(struct Nk__Vec2_ *out_, struct nk_vec2 value_)
 {
 	out_->x_ = (OBNC_REAL) value_.x;
 	out_->y_ = (OBNC_REAL) value_.y;
@@ -233,81 +233,81 @@ static char *copyOberonString_(const char text_[], OBNC_INTEGER textLen_)
 static const nk_rune *glyphRangesVal_(OBNC_INTEGER kind_)
 {
 	switch (kind_) {
-	case Nuklear__GlyphCyrillic_:
+	case Nk__GlyphCyrillic_:
 		return nk_font_cyrillic_glyph_ranges();
-	case Nuklear__GlyphChinese_:
+	case Nk__GlyphChinese_:
 		return nk_font_chinese_glyph_ranges();
-	case Nuklear__GlyphKorean_:
+	case Nk__GlyphKorean_:
 		return nk_font_korean_glyph_ranges();
 	default:
 		return nk_font_default_glyph_ranges();
 	}
 }
 
-void Nuklear__InputBegin_(Nuklear__Context_ context_)
+void Nk__InputBegin_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_input_begin(ctx_(context_));
 	}
 }
 
-void Nuklear__InputMotion_(Nuklear__Context_ context_, OBNC_INTEGER x_, OBNC_INTEGER y_)
+void Nk__InputMotion_(Nk__Context_ context_, OBNC_INTEGER x_, OBNC_INTEGER y_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_input_motion(ctx_(context_), (int) x_, (int) y_);
 	}
 }
 
-void Nuklear__InputKey_(Nuklear__Context_ context_, OBNC_INTEGER key_, int down_)
+void Nk__InputKey_(Nk__Context_ context_, OBNC_INTEGER key_, int down_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_input_key(ctx_(context_), (enum nk_keys) key_, down_ ? nk_true : nk_false);
 	}
 }
 
-void Nuklear__InputButton_(Nuklear__Context_ context_, OBNC_INTEGER button_, OBNC_INTEGER x_, OBNC_INTEGER y_, int down_)
+void Nk__InputButton_(Nk__Context_ context_, OBNC_INTEGER button_, OBNC_INTEGER x_, OBNC_INTEGER y_, int down_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_input_button(ctx_(context_), (enum nk_buttons) button_, (int) x_, (int) y_, down_ ? nk_true : nk_false);
 	}
 }
 
-void Nuklear__InputScroll_(Nuklear__Context_ context_, OBNC_REAL x_, OBNC_REAL y_)
+void Nk__InputScroll_(Nk__Context_ context_, OBNC_REAL x_, OBNC_REAL y_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_input_scroll(ctx_(context_), nk_vec2((float) x_, (float) y_));
 	}
 }
 
-void Nuklear__InputUnicode_(Nuklear__Context_ context_, OBNC_INTEGER rune_)
+void Nk__InputUnicode_(Nk__Context_ context_, OBNC_INTEGER rune_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_input_unicode(ctx_(context_), (nk_rune) rune_);
 	}
 }
 
-void Nuklear__InputEnd_(Nuklear__Context_ context_)
+void Nk__InputEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_input_end(ctx_(context_));
 	}
 }
 
-void Nuklear__SetDisplaySize_(Nuklear__Context_ context_, OBNC_REAL w_, OBNC_REAL h_)
+void Nk__SetDisplaySize_(Nk__Context_ context_, OBNC_REAL w_, OBNC_REAL h_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_set_display_size(ctx_(context_), (float) w_, (float) h_);
 	}
 }
 
-void Nuklear__SetDisplayBounds_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_)
+void Nk__SetDisplayBounds_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_set_display_bounds(ctx_(context_), rectVal_(bounds_));
 	}
 }
 
-int Nuklear__Begin_(Nuklear__Context_ context_, const char title_[], OBNC_INTEGER title_len, const struct Nuklear__Rect_ *bounds_, unsigned OBNC_INTEGER flags_)
+int Nk__Begin_(Nk__Context_ context_, const char title_[], OBNC_INTEGER title_len, const struct Nk__Rect_ *bounds_, unsigned OBNC_INTEGER flags_)
 {
 	char *titleCopy_;
 	int result_;
@@ -324,7 +324,7 @@ int Nuklear__Begin_(Nuklear__Context_ context_, const char title_[], OBNC_INTEGE
 	return result_;
 }
 
-int Nuklear__BeginTitled_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len, const char title_[], OBNC_INTEGER title_len, const struct Nuklear__Rect_ *bounds_, unsigned OBNC_INTEGER flags_)
+int Nk__BeginTitled_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len, const char title_[], OBNC_INTEGER title_len, const struct Nk__Rect_ *bounds_, unsigned OBNC_INTEGER flags_)
 {
 	char *nameCopy_, *titleCopy_;
 	int result_;
@@ -345,14 +345,14 @@ int Nuklear__BeginTitled_(Nuklear__Context_ context_, const char name_[], OBNC_I
 	return result_;
 }
 
-void Nuklear__End_(Nuklear__Context_ context_)
+void Nk__End_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_end(ctx_(context_));
 	}
 }
 
-void Nuklear__WindowSetBounds_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len, const struct Nuklear__Rect_ *bounds_)
+void Nk__WindowSetBounds_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len, const struct Nk__Rect_ *bounds_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -362,7 +362,7 @@ void Nuklear__WindowSetBounds_(Nuklear__Context_ context_, const char name_[], O
 	free(copy_);
 }
 
-void Nuklear__WindowSetPosition_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len, const struct Nuklear__Vec2_ *pos_)
+void Nk__WindowSetPosition_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len, const struct Nk__Vec2_ *pos_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -372,7 +372,7 @@ void Nuklear__WindowSetPosition_(Nuklear__Context_ context_, const char name_[],
 	free(copy_);
 }
 
-void Nuklear__WindowSetSize_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len, const struct Nuklear__Vec2_ *size_)
+void Nk__WindowSetSize_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len, const struct Nk__Vec2_ *size_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -382,7 +382,7 @@ void Nuklear__WindowSetSize_(Nuklear__Context_ context_, const char name_[], OBN
 	free(copy_);
 }
 
-void Nuklear__WindowSetFocus_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len)
+void Nk__WindowSetFocus_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -392,7 +392,7 @@ void Nuklear__WindowSetFocus_(Nuklear__Context_ context_, const char name_[], OB
 	free(copy_);
 }
 
-void Nuklear__WindowClose_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len)
+void Nk__WindowClose_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -402,7 +402,7 @@ void Nuklear__WindowClose_(Nuklear__Context_ context_, const char name_[], OBNC_
 	free(copy_);
 }
 
-void Nuklear__WindowCollapse_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len, int collapsed_)
+void Nk__WindowCollapse_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len, int collapsed_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -412,7 +412,7 @@ void Nuklear__WindowCollapse_(Nuklear__Context_ context_, const char name_[], OB
 	free(copy_);
 }
 
-void Nuklear__WindowShow_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len, int shown_)
+void Nk__WindowShow_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len, int shown_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -422,46 +422,46 @@ void Nuklear__WindowShow_(Nuklear__Context_ context_, const char name_[], OBNC_I
 	free(copy_);
 }
 
-void Nuklear__WindowGetBounds_(Nuklear__Context_ context_, struct Nuklear__Rect_ *bounds_, const OBNC_Td *bounds_td)
+void Nk__WindowGetBounds_(Nk__Context_ context_, struct Nk__Rect_ *bounds_, const OBNC_Td *bounds_td)
 {
 	(void) bounds_td;
 	if (ctx_(context_) != NULL) copyRect_(bounds_, nk_window_get_bounds(ctx_(context_)));
 }
 
-void Nuklear__WindowGetPosition_(Nuklear__Context_ context_, struct Nuklear__Vec2_ *pos_, const OBNC_Td *pos_td)
+void Nk__WindowGetPosition_(Nk__Context_ context_, struct Nk__Vec2_ *pos_, const OBNC_Td *pos_td)
 {
 	(void) pos_td;
 	if (ctx_(context_) != NULL) copyVec2_(pos_, nk_window_get_position(ctx_(context_)));
 }
 
-void Nuklear__WindowGetSize_(Nuklear__Context_ context_, struct Nuklear__Vec2_ *size_, const OBNC_Td *size_td)
+void Nk__WindowGetSize_(Nk__Context_ context_, struct Nk__Vec2_ *size_, const OBNC_Td *size_td)
 {
 	(void) size_td;
 	if (ctx_(context_) != NULL) copyVec2_(size_, nk_window_get_size(ctx_(context_)));
 }
 
-void Nuklear__WindowGetContentRegion_(Nuklear__Context_ context_, struct Nuklear__Rect_ *bounds_, const OBNC_Td *bounds_td)
+void Nk__WindowGetContentRegion_(Nk__Context_ context_, struct Nk__Rect_ *bounds_, const OBNC_Td *bounds_td)
 {
 	(void) bounds_td;
 	if (ctx_(context_) != NULL) copyRect_(bounds_, nk_window_get_content_region(ctx_(context_)));
 }
 
-int Nuklear__WindowHasFocus_(Nuklear__Context_ context_)
+int Nk__WindowHasFocus_(Nk__Context_ context_)
 {
 	return ctx_(context_) != NULL && nk_window_has_focus(ctx_(context_)) ? 1 : 0;
 }
 
-int Nuklear__WindowIsHovered_(Nuklear__Context_ context_)
+int Nk__WindowIsHovered_(Nk__Context_ context_)
 {
 	return ctx_(context_) != NULL && nk_window_is_hovered(ctx_(context_)) ? 1 : 0;
 }
 
-int Nuklear__WindowIsAnyHovered_(Nuklear__Context_ context_)
+int Nk__WindowIsAnyHovered_(Nk__Context_ context_)
 {
 	return ctx_(context_) != NULL && nk_window_is_any_hovered(ctx_(context_)) ? 1 : 0;
 }
 
-int Nuklear__WindowIsCollapsed_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len)
+int Nk__WindowIsCollapsed_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -472,7 +472,7 @@ int Nuklear__WindowIsCollapsed_(Nuklear__Context_ context_, const char name_[], 
 	return result_;
 }
 
-int Nuklear__WindowIsClosed_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len)
+int Nk__WindowIsClosed_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -483,7 +483,7 @@ int Nuklear__WindowIsClosed_(Nuklear__Context_ context_, const char name_[], OBN
 	return result_;
 }
 
-int Nuklear__WindowIsHidden_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len)
+int Nk__WindowIsHidden_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -494,7 +494,7 @@ int Nuklear__WindowIsHidden_(Nuklear__Context_ context_, const char name_[], OBN
 	return result_;
 }
 
-int Nuklear__WindowIsActive_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len)
+int Nk__WindowIsActive_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -505,12 +505,12 @@ int Nuklear__WindowIsActive_(Nuklear__Context_ context_, const char name_[], OBN
 	return result_;
 }
 
-void Nuklear__WindowSetScroll_(Nuklear__Context_ context_, OBNC_INTEGER x_, OBNC_INTEGER y_)
+void Nk__WindowSetScroll_(Nk__Context_ context_, OBNC_INTEGER x_, OBNC_INTEGER y_)
 {
 	if (ctx_(context_) != NULL) nk_window_set_scroll(ctx_(context_), (nk_uint) x_, (nk_uint) y_);
 }
 
-void Nuklear__WindowGetScroll_(Nuklear__Context_ context_, OBNC_INTEGER *x_, OBNC_INTEGER *y_)
+void Nk__WindowGetScroll_(Nk__Context_ context_, OBNC_INTEGER *x_, OBNC_INTEGER *y_)
 {
 	nk_uint x__, y__;
 	x__ = 0; y__ = 0;
@@ -523,53 +523,53 @@ void Nuklear__WindowGetScroll_(Nuklear__Context_ context_, OBNC_INTEGER *x_, OBN
 	}
 }
 
-void Nuklear__LayoutRowDynamic_(Nuklear__Context_ context_, OBNC_REAL height_, OBNC_INTEGER cols_)
+void Nk__LayoutRowDynamic_(Nk__Context_ context_, OBNC_REAL height_, OBNC_INTEGER cols_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_dynamic(ctx_(context_), (float) height_, (int) cols_);
 }
 
-void Nuklear__LayoutRowStatic_(Nuklear__Context_ context_, OBNC_REAL height_, OBNC_INTEGER itemWidth_, OBNC_INTEGER cols_)
+void Nk__LayoutRowStatic_(Nk__Context_ context_, OBNC_REAL height_, OBNC_INTEGER itemWidth_, OBNC_INTEGER cols_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_static(ctx_(context_), (float) height_, (int) itemWidth_, (int) cols_);
 }
 
-void Nuklear__LayoutRowBegin_(Nuklear__Context_ context_, OBNC_INTEGER format_, OBNC_REAL rowHeight_, OBNC_INTEGER cols_)
+void Nk__LayoutRowBegin_(Nk__Context_ context_, OBNC_INTEGER format_, OBNC_REAL rowHeight_, OBNC_INTEGER cols_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_begin(ctx_(context_), (enum nk_layout_format) format_, (float) rowHeight_, (int) cols_);
 }
 
-void Nuklear__LayoutRowPush_(Nuklear__Context_ context_, OBNC_REAL value_)
+void Nk__LayoutRowPush_(Nk__Context_ context_, OBNC_REAL value_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_push(ctx_(context_), (float) value_);
 }
 
-void Nuklear__LayoutRowEnd_(Nuklear__Context_ context_)
+void Nk__LayoutRowEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_end(ctx_(context_));
 }
 
-void Nuklear__LayoutSpaceBegin_(Nuklear__Context_ context_, OBNC_INTEGER format_, OBNC_REAL height_, OBNC_INTEGER widgetCount_)
+void Nk__LayoutSpaceBegin_(Nk__Context_ context_, OBNC_INTEGER format_, OBNC_REAL height_, OBNC_INTEGER widgetCount_)
 {
 	if (ctx_(context_) != NULL) nk_layout_space_begin(ctx_(context_), (enum nk_layout_format) format_, (float) height_, (int) widgetCount_);
 }
 
-void Nuklear__LayoutSpacePush_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_)
+void Nk__LayoutSpacePush_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_)
 {
 	if (ctx_(context_) != NULL) nk_layout_space_push(ctx_(context_), rectVal_(bounds_));
 }
 
-void Nuklear__LayoutSpaceEnd_(Nuklear__Context_ context_)
+void Nk__LayoutSpaceEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_layout_space_end(ctx_(context_));
 }
 
-void Nuklear__LayoutSpaceBounds_(Nuklear__Context_ context_, struct Nuklear__Rect_ *bounds_, const OBNC_Td *bounds_td)
+void Nk__LayoutSpaceBounds_(Nk__Context_ context_, struct Nk__Rect_ *bounds_, const OBNC_Td *bounds_td)
 {
 	(void) bounds_td;
 	if (ctx_(context_) != NULL) copyRect_(bounds_, nk_layout_space_bounds(ctx_(context_)));
 }
 
-int Nuklear__GroupBegin_(Nuklear__Context_ context_, const char title_[], OBNC_INTEGER title_len, unsigned OBNC_INTEGER flags_)
+int Nk__GroupBegin_(Nk__Context_ context_, const char title_[], OBNC_INTEGER title_len, unsigned OBNC_INTEGER flags_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -580,12 +580,12 @@ int Nuklear__GroupBegin_(Nuklear__Context_ context_, const char title_[], OBNC_I
 	return result_;
 }
 
-void Nuklear__GroupEnd_(Nuklear__Context_ context_)
+void Nk__GroupEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_group_end(ctx_(context_));
 }
 
-void Nuklear__GroupEndBounds_(Nuklear__Context_ context_, struct Nuklear__Rect_ *bounds_, const OBNC_Td *bounds_td)
+void Nk__GroupEndBounds_(Nk__Context_ context_, struct Nk__Rect_ *bounds_, const OBNC_Td *bounds_td)
 {
 	struct nk_context *native_;
 	struct nk_window *window_;
@@ -630,7 +630,7 @@ void Nuklear__GroupEndBounds_(Nuklear__Context_ context_, struct Nuklear__Rect_ 
 	nk_group_end(native_);
 }
 
-static void labelCall_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_, const struct Nuklear__Color_ *color_, int colored_, int wrap_)
+static void labelCall_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_, const struct Nk__Color_ *color_, int colored_, int wrap_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -646,27 +646,27 @@ static void labelCall_(Nuklear__Context_ context_, const char text_[], OBNC_INTE
 	free(copy_);
 }
 
-void Nuklear__Label_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_)
+void Nk__Label_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_)
 {
 	labelCall_(context_, text_, text_len, align_, NULL, 0, 0);
 }
 
-void Nuklear__LabelColored_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_, const struct Nuklear__Color_ *color_)
+void Nk__LabelColored_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_, const struct Nk__Color_ *color_)
 {
 	labelCall_(context_, text_, text_len, align_, color_, 1, 0);
 }
 
-void Nuklear__LabelWrap_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len)
+void Nk__LabelWrap_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len)
 {
 	labelCall_(context_, text_, text_len, 0, NULL, 0, 1);
 }
 
-void Nuklear__LabelColoredWrap_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, const struct Nuklear__Color_ *color_)
+void Nk__LabelColoredWrap_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, const struct Nk__Color_ *color_)
 {
 	labelCall_(context_, text_, text_len, 0, color_, 1, 1);
 }
 
-void Nuklear__Text_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_)
+void Nk__Text_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -676,7 +676,7 @@ void Nuklear__Text_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER
 	free(copy_);
 }
 
-void Nuklear__TextColored_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_, const struct Nuklear__Color_ *color_)
+void Nk__TextColored_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, unsigned OBNC_INTEGER align_, const struct Nk__Color_ *color_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -686,7 +686,7 @@ void Nuklear__TextColored_(Nuklear__Context_ context_, const char text_[], OBNC_
 	free(copy_);
 }
 
-static int buttonCall_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, int lenArg_)
+static int buttonCall_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, int lenArg_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -697,22 +697,22 @@ static int buttonCall_(Nuklear__Context_ context_, const char text_[], OBNC_INTE
 	return result_ ? 1 : 0;
 }
 
-int Nuklear__ButtonLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len)
+int Nk__ButtonLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len)
 {
 	return buttonCall_(context_, label_, label_len, 0);
 }
 
-int Nuklear__ButtonText_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len)
+int Nk__ButtonText_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len)
 {
 	return buttonCall_(context_, text_, text_len, 1);
 }
 
-int Nuklear__ButtonColor_(Nuklear__Context_ context_, const struct Nuklear__Color_ *color_)
+int Nk__ButtonColor_(Nk__Context_ context_, const struct Nk__Color_ *color_)
 {
 	return ctx_(context_) != NULL && nk_button_color(ctx_(context_), colorVal_(color_)) ? 1 : 0;
 }
 
-int Nuklear__ButtonSymbolLabel_(Nuklear__Context_ context_, OBNC_INTEGER symbol_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
+int Nk__ButtonSymbolLabel_(Nk__Context_ context_, OBNC_INTEGER symbol_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -723,7 +723,7 @@ int Nuklear__ButtonSymbolLabel_(Nuklear__Context_ context_, OBNC_INTEGER symbol_
 	return result_;
 }
 
-int Nuklear__CheckboxLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, int *active_)
+int Nk__CheckboxLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, int *active_)
 {
 	char *copy_; nk_bool activeValue_; int changed_;
 	if (ctx_(context_) == NULL) return 0;
@@ -736,7 +736,7 @@ int Nuklear__CheckboxLabel_(Nuklear__Context_ context_, const char label_[], OBN
 	return changed_;
 }
 
-int Nuklear__OptionLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, int active_)
+int Nk__OptionLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, int active_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -747,7 +747,7 @@ int Nuklear__OptionLabel_(Nuklear__Context_ context_, const char label_[], OBNC_
 	return result_;
 }
 
-int Nuklear__SelectableLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_, int *value_)
+int Nk__SelectableLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_, int *value_)
 {
 	char *copy_; nk_bool value__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -760,7 +760,7 @@ int Nuklear__SelectableLabel_(Nuklear__Context_ context_, const char label_[], O
 	return result_;
 }
 
-int Nuklear__SliderInt_(Nuklear__Context_ context_, OBNC_INTEGER min_, OBNC_INTEGER *value_, OBNC_INTEGER max_, OBNC_INTEGER step_)
+int Nk__SliderInt_(Nk__Context_ context_, OBNC_INTEGER min_, OBNC_INTEGER *value_, OBNC_INTEGER max_, OBNC_INTEGER step_)
 {
 	int value__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -770,7 +770,7 @@ int Nuklear__SliderInt_(Nuklear__Context_ context_, OBNC_INTEGER min_, OBNC_INTE
 	return result_;
 }
 
-int Nuklear__SliderFloat_(Nuklear__Context_ context_, OBNC_REAL min_, OBNC_REAL *value_, OBNC_REAL max_, OBNC_REAL step_)
+int Nk__SliderFloat_(Nk__Context_ context_, OBNC_REAL min_, OBNC_REAL *value_, OBNC_REAL max_, OBNC_REAL step_)
 {
 	float value__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -780,7 +780,7 @@ int Nuklear__SliderFloat_(Nuklear__Context_ context_, OBNC_REAL min_, OBNC_REAL 
 	return result_;
 }
 
-int Nuklear__Progress_(Nuklear__Context_ context_, OBNC_INTEGER *current_, OBNC_INTEGER max_, int modifyable_)
+int Nk__Progress_(Nk__Context_ context_, OBNC_INTEGER *current_, OBNC_INTEGER max_, int modifyable_)
 {
 	nk_size current__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -790,7 +790,7 @@ int Nuklear__Progress_(Nuklear__Context_ context_, OBNC_INTEGER *current_, OBNC_
 	return result_;
 }
 
-int Nuklear__PropertyInt_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len, OBNC_INTEGER min_, OBNC_INTEGER *value_, OBNC_INTEGER max_, OBNC_INTEGER step_, OBNC_REAL incPerPixel_)
+int Nk__PropertyInt_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len, OBNC_INTEGER min_, OBNC_INTEGER *value_, OBNC_INTEGER max_, OBNC_INTEGER step_, OBNC_REAL incPerPixel_)
 {
 	char *copy_; int value__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -803,7 +803,7 @@ int Nuklear__PropertyInt_(Nuklear__Context_ context_, const char name_[], OBNC_I
 	return result_;
 }
 
-int Nuklear__PropertyFloat_(Nuklear__Context_ context_, const char name_[], OBNC_INTEGER name_len, OBNC_REAL min_, OBNC_REAL *value_, OBNC_REAL max_, OBNC_REAL step_, OBNC_REAL incPerPixel_)
+int Nk__PropertyFloat_(Nk__Context_ context_, const char name_[], OBNC_INTEGER name_len, OBNC_REAL min_, OBNC_REAL *value_, OBNC_REAL max_, OBNC_REAL step_, OBNC_REAL incPerPixel_)
 {
 	char *copy_; float value__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -816,7 +816,7 @@ int Nuklear__PropertyFloat_(Nuklear__Context_ context_, const char name_[], OBNC
 	return result_;
 }
 
-unsigned OBNC_INTEGER Nuklear__EditString_(Nuklear__Context_ context_, unsigned OBNC_INTEGER flags_, char buffer_[], OBNC_INTEGER buffer_len)
+unsigned OBNC_INTEGER Nk__EditString_(Nk__Context_ context_, unsigned OBNC_INTEGER flags_, char buffer_[], OBNC_INTEGER buffer_len)
 {
 	int length_;
 	unsigned OBNC_INTEGER result_;
@@ -837,17 +837,17 @@ unsigned OBNC_INTEGER Nuklear__EditString_(Nuklear__Context_ context_, unsigned 
 	return result_;
 }
 
-void Nuklear__EditFocus_(Nuklear__Context_ context_, unsigned OBNC_INTEGER flags_)
+void Nk__EditFocus_(Nk__Context_ context_, unsigned OBNC_INTEGER flags_)
 {
 	if (ctx_(context_) != NULL) nk_edit_focus(ctx_(context_), (nk_flags) flags_);
 }
 
-void Nuklear__EditUnfocus_(Nuklear__Context_ context_)
+void Nk__EditUnfocus_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_edit_unfocus(ctx_(context_));
 }
 
-int Nuklear__ComboSeparator_(Nuklear__Context_ context_, const char items_[], OBNC_INTEGER items_len, char separator_, OBNC_INTEGER selected_, OBNC_INTEGER count_, OBNC_INTEGER itemHeight_, OBNC_REAL width_, OBNC_REAL height_)
+int Nk__ComboSeparator_(Nk__Context_ context_, const char items_[], OBNC_INTEGER items_len, char separator_, OBNC_INTEGER selected_, OBNC_INTEGER count_, OBNC_INTEGER itemHeight_, OBNC_REAL width_, OBNC_REAL height_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return (int) selected_;
@@ -858,7 +858,7 @@ int Nuklear__ComboSeparator_(Nuklear__Context_ context_, const char items_[], OB
 	return result_;
 }
 
-int Nuklear__ComboBeginLabel_(Nuklear__Context_ context_, const char selected_[], OBNC_INTEGER selected_len, OBNC_REAL width_, OBNC_REAL height_)
+int Nk__ComboBeginLabel_(Nk__Context_ context_, const char selected_[], OBNC_INTEGER selected_len, OBNC_REAL width_, OBNC_REAL height_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -869,7 +869,7 @@ int Nuklear__ComboBeginLabel_(Nuklear__Context_ context_, const char selected_[]
 	return result_;
 }
 
-int Nuklear__ComboItemLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
+int Nk__ComboItemLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -880,12 +880,12 @@ int Nuklear__ComboItemLabel_(Nuklear__Context_ context_, const char label_[], OB
 	return result_;
 }
 
-void Nuklear__ComboEnd_(Nuklear__Context_ context_)
+void Nk__ComboEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_combo_end(ctx_(context_));
 }
 
-int Nuklear__PopupBegin_(Nuklear__Context_ context_, OBNC_INTEGER popupType_, const char name_[], OBNC_INTEGER name_len, unsigned OBNC_INTEGER flags_, const struct Nuklear__Rect_ *bounds_)
+int Nk__PopupBegin_(Nk__Context_ context_, OBNC_INTEGER popupType_, const char name_[], OBNC_INTEGER name_len, unsigned OBNC_INTEGER flags_, const struct Nk__Rect_ *bounds_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -896,27 +896,27 @@ int Nuklear__PopupBegin_(Nuklear__Context_ context_, OBNC_INTEGER popupType_, co
 	return result_;
 }
 
-void Nuklear__PopupClose_(Nuklear__Context_ context_)
+void Nk__PopupClose_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_popup_close(ctx_(context_));
 }
 
-void Nuklear__PopupEnd_(Nuklear__Context_ context_)
+void Nk__PopupEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_popup_end(ctx_(context_));
 }
 
-void Nuklear__MenubarBegin_(Nuklear__Context_ context_)
+void Nk__MenubarBegin_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_menubar_begin(ctx_(context_));
 }
 
-void Nuklear__MenubarEnd_(Nuklear__Context_ context_)
+void Nk__MenubarEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_menubar_end(ctx_(context_));
 }
 
-int Nuklear__MenuBeginLabel_(Nuklear__Context_ context_, const char title_[], OBNC_INTEGER title_len, unsigned OBNC_INTEGER align_, OBNC_REAL width_, OBNC_REAL height_)
+int Nk__MenuBeginLabel_(Nk__Context_ context_, const char title_[], OBNC_INTEGER title_len, unsigned OBNC_INTEGER align_, OBNC_REAL width_, OBNC_REAL height_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -927,7 +927,7 @@ int Nuklear__MenuBeginLabel_(Nuklear__Context_ context_, const char title_[], OB
 	return result_;
 }
 
-int Nuklear__MenuItemLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
+int Nk__MenuItemLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -938,12 +938,12 @@ int Nuklear__MenuItemLabel_(Nuklear__Context_ context_, const char label_[], OBN
 	return result_;
 }
 
-void Nuklear__MenuEnd_(Nuklear__Context_ context_)
+void Nk__MenuEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_menu_end(ctx_(context_));
 }
 
-void Nuklear__Tooltip_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len)
+void Nk__Tooltip_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -953,78 +953,78 @@ void Nuklear__Tooltip_(Nuklear__Context_ context_, const char text_[], OBNC_INTE
 	free(copy_);
 }
 
-void Nuklear__WidgetBounds_(Nuklear__Context_ context_, struct Nuklear__Rect_ *bounds_, const OBNC_Td *bounds_td)
+void Nk__WidgetBounds_(Nk__Context_ context_, struct Nk__Rect_ *bounds_, const OBNC_Td *bounds_td)
 {
 	(void) bounds_td;
 	if (ctx_(context_) != NULL) copyRect_(bounds_, nk_widget_bounds(ctx_(context_)));
 }
 
-OBNC_REAL Nuklear__WidgetWidth_(Nuklear__Context_ context_)
+OBNC_REAL Nk__WidgetWidth_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) nk_widget_width(ctx_(context_));
 }
 
-OBNC_REAL Nuklear__WidgetHeight_(Nuklear__Context_ context_)
+OBNC_REAL Nk__WidgetHeight_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) nk_widget_height(ctx_(context_));
 }
 
-int Nuklear__WidgetIsHovered_(Nuklear__Context_ context_)
+int Nk__WidgetIsHovered_(Nk__Context_ context_)
 {
 	return ctx_(context_) != NULL && nk_widget_is_hovered(ctx_(context_)) ? 1 : 0;
 }
 
-int Nuklear__WidgetIsMouseClicked_(Nuklear__Context_ context_, OBNC_INTEGER button_)
+int Nk__WidgetIsMouseClicked_(Nk__Context_ context_, OBNC_INTEGER button_)
 {
 	return ctx_(context_) != NULL && nk_widget_is_mouse_clicked(ctx_(context_), (enum nk_buttons) button_) ? 1 : 0;
 }
 
-void Nuklear__WidgetDisableBegin_(Nuklear__Context_ context_)
+void Nk__WidgetDisableBegin_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_widget_disable_begin(ctx_(context_));
 }
 
-void Nuklear__WidgetDisableEnd_(Nuklear__Context_ context_)
+void Nk__WidgetDisableEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_widget_disable_end(ctx_(context_));
 }
 
-static struct nk_command_buffer *canvas_(Nuklear__Context_ context_)
+static struct nk_command_buffer *canvas_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? NULL : nk_window_get_canvas(ctx_(context_));
 }
 
-void Nuklear__CanvasFillRect_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_, OBNC_REAL rounding_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasFillRect_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_, OBNC_REAL rounding_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_fill_rect(canvas_(context_), rectVal_(bounds_), (float) rounding_, colorVal_(color_));
 }
 
-void Nuklear__CanvasStrokeRect_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_, OBNC_REAL rounding_, OBNC_REAL lineThickness_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasStrokeRect_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_, OBNC_REAL rounding_, OBNC_REAL lineThickness_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_stroke_rect(canvas_(context_), rectVal_(bounds_), (float) rounding_, (float) lineThickness_, colorVal_(color_));
 }
 
-void Nuklear__CanvasStrokeLine_(Nuklear__Context_ context_, OBNC_REAL x0_, OBNC_REAL y0_, OBNC_REAL x1_, OBNC_REAL y1_, OBNC_REAL lineThickness_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasStrokeLine_(Nk__Context_ context_, OBNC_REAL x0_, OBNC_REAL y0_, OBNC_REAL x1_, OBNC_REAL y1_, OBNC_REAL lineThickness_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_stroke_line(canvas_(context_), (float) x0_, (float) y0_, (float) x1_, (float) y1_, (float) lineThickness_, colorVal_(color_));
 }
 
-void Nuklear__CanvasFillCircle_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasFillCircle_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_fill_circle(canvas_(context_), rectVal_(bounds_), colorVal_(color_));
 }
 
-void Nuklear__CanvasStrokeCircle_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_, OBNC_REAL lineThickness_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasStrokeCircle_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_, OBNC_REAL lineThickness_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_stroke_circle(canvas_(context_), rectVal_(bounds_), (float) lineThickness_, colorVal_(color_));
 }
 
-void Nuklear__CanvasFillTriangle_(Nuklear__Context_ context_, OBNC_REAL x0_, OBNC_REAL y0_, OBNC_REAL x1_, OBNC_REAL y1_, OBNC_REAL x2_, OBNC_REAL y2_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasFillTriangle_(Nk__Context_ context_, OBNC_REAL x0_, OBNC_REAL y0_, OBNC_REAL x1_, OBNC_REAL y1_, OBNC_REAL x2_, OBNC_REAL y2_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_fill_triangle(canvas_(context_), (float) x0_, (float) y0_, (float) x1_, (float) y1_, (float) x2_, (float) y2_, colorVal_(color_));
 }
 
-void Nuklear__CanvasDrawText_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_, const char text_[], OBNC_INTEGER text_len, Nuklear__Font_ font__, const struct Nuklear__Color_ *color_, const struct Nuklear__Color_ *background_)
+void Nk__CanvasDrawText_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_, const char text_[], OBNC_INTEGER text_len, Nk__Font_ font__, const struct Nk__Color_ *color_, const struct Nk__Color_ *background_)
 {
 	char *copy_;
 	if (canvas_(context_) == NULL || font_(font__) == NULL) return;
@@ -1058,7 +1058,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 	for (i_ = 0; i_ < NK_COLOR_COUNT; i_++) {
 		table[i_] = nk_default_color_style[i_];
 	}
-	if (theme_ == Nuklear__ThemeWhite_) {
+	if (theme_ == Nk__ThemeWhite_) {
 		table[NK_COLOR_TEXT] = nk_rgba(70, 70, 70, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(175, 175, 175, 255);
 		table[NK_COLOR_HEADER] = nk_rgba(175, 175, 175, 255);
@@ -1091,7 +1091,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = table[NK_COLOR_SLIDER_CURSOR];
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = table[NK_COLOR_SLIDER_CURSOR_HOVER];
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = table[NK_COLOR_SLIDER_CURSOR_ACTIVE];
-	} else if (theme_ == Nuklear__ThemeRed_) {
+	} else if (theme_ == Nk__ThemeRed_) {
 		table[NK_COLOR_TEXT] = nk_rgba(190, 190, 190, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(30, 33, 40, 215);
 		table[NK_COLOR_HEADER] = nk_rgba(181, 45, 69, 220);
@@ -1124,7 +1124,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = table[NK_COLOR_SLIDER_CURSOR];
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = table[NK_COLOR_SLIDER_CURSOR_HOVER];
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = table[NK_COLOR_SLIDER_CURSOR_ACTIVE];
-	} else if (theme_ == Nuklear__ThemeBlue_) {
+	} else if (theme_ == Nk__ThemeBlue_) {
 		table[NK_COLOR_TEXT] = nk_rgba(20, 20, 20, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(202, 212, 214, 215);
 		table[NK_COLOR_HEADER] = nk_rgba(137, 182, 224, 220);
@@ -1157,7 +1157,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = table[NK_COLOR_SLIDER_CURSOR];
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = table[NK_COLOR_SLIDER_CURSOR_HOVER];
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = table[NK_COLOR_SLIDER_CURSOR_ACTIVE];
-	} else if (theme_ == Nuklear__ThemeDark_) {
+	} else if (theme_ == Nk__ThemeDark_) {
 		table[NK_COLOR_TEXT] = nk_rgba(210, 210, 210, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(57, 67, 71, 215);
 		table[NK_COLOR_HEADER] = nk_rgba(51, 51, 56, 220);
@@ -1189,7 +1189,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = table[NK_COLOR_SLIDER_CURSOR];
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = table[NK_COLOR_SLIDER_CURSOR_HOVER];
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = table[NK_COLOR_SLIDER_CURSOR_ACTIVE];
-	} else if (theme_ == Nuklear__ThemeLight_) {
+	} else if (theme_ == Nk__ThemeLight_) {
 		table[NK_COLOR_TEXT] = nk_rgba(70, 70, 70, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(175, 175, 175, 255);
 		table[NK_COLOR_HEADER] = nk_rgba(175, 175, 175, 255);
@@ -1221,7 +1221,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = table[NK_COLOR_SLIDER_CURSOR];
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = table[NK_COLOR_SLIDER_CURSOR_HOVER];
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = table[NK_COLOR_SLIDER_CURSOR_ACTIVE];
-	} else if (theme_ == Nuklear__ThemeDracula_) {
+	} else if (theme_ == Nk__ThemeDracula_) {
 		table[NK_COLOR_TEXT] = nk_rgba(248, 248, 242, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(40, 42, 54, 255);
 		table[NK_COLOR_HEADER] = nk_rgba(68, 71, 90, 255);
@@ -1254,7 +1254,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = nk_rgba(189, 147, 249, 255);
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = nk_rgba(189, 147, 249, 255);
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = nk_rgba(189, 147, 249, 255);
-	} else if (theme_ == Nuklear__ThemeCatppuccinLatte_) {
+	} else if (theme_ == Nk__ThemeCatppuccinLatte_) {
 		table[NK_COLOR_TEXT] = nk_rgba(76, 79, 105, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(239, 241, 245, 255);
 		table[NK_COLOR_HEADER] = nk_rgba(230, 233, 239, 255);
@@ -1287,7 +1287,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = nk_rgba(234, 118, 203, 255);
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = nk_rgba(234, 118, 203, 255);
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = nk_rgba(234, 118, 203, 255);
-	} else if (theme_ == Nuklear__ThemeCatppuccinFrappe_) {
+	} else if (theme_ == Nk__ThemeCatppuccinFrappe_) {
 		table[NK_COLOR_TEXT] = nk_rgba(198, 208, 245, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(48, 52, 70, 255);
 		table[NK_COLOR_HEADER] = nk_rgba(41, 44, 60, 255);
@@ -1320,7 +1320,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = nk_rgba(244, 184, 228, 255);
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = nk_rgba(244, 184, 228, 255);
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = nk_rgba(244, 184, 228, 255);
-	} else if (theme_ == Nuklear__ThemeCatppuccinMacchiato_) {
+	} else if (theme_ == Nk__ThemeCatppuccinMacchiato_) {
 		table[NK_COLOR_TEXT] = nk_rgba(202, 211, 245, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(36, 39, 58, 255);
 		table[NK_COLOR_HEADER] = nk_rgba(30, 32, 48, 255);
@@ -1353,7 +1353,7 @@ static void setTheme_(struct nk_context *c_, int theme_)
 		table[NK_COLOR_KNOB_CURSOR] = nk_rgba(245, 189, 230, 255);
 		table[NK_COLOR_KNOB_CURSOR_HOVER] = nk_rgba(245, 189, 230, 255);
 		table[NK_COLOR_KNOB_CURSOR_ACTIVE] = nk_rgba(245, 189, 230, 255);
-	} else if (theme_ == Nuklear__ThemeCatppuccinMocha_) {
+	} else if (theme_ == Nk__ThemeCatppuccinMocha_) {
 		table[NK_COLOR_TEXT] = nk_rgba(205, 214, 244, 255);
 		table[NK_COLOR_WINDOW] = nk_rgba(30, 30, 46, 255);
 		table[NK_COLOR_HEADER] = nk_rgba(24, 24, 37, 255);
@@ -1397,17 +1397,17 @@ static void setTheme_(struct nk_context *c_, int theme_)
 	}
 }
 
-void Nuklear__StyleDefault_(Nuklear__Context_ context_)
+void Nk__StyleDefault_(Nk__Context_ context_)
 {
-	if (ctx_(context_) != NULL) setTheme_(ctx_(context_), Nuklear__ThemeDefault_);
+	if (ctx_(context_) != NULL) setTheme_(ctx_(context_), Nk__ThemeDefault_);
 }
 
-void Nuklear__StyleSetTheme_(Nuklear__Context_ context_, OBNC_INTEGER theme_)
+void Nk__StyleSetTheme_(Nk__Context_ context_, OBNC_INTEGER theme_)
 {
 	if (ctx_(context_) != NULL) setTheme_(ctx_(context_), (int) theme_);
 }
 
-void Nuklear__StyleSetColor_(Nuklear__Context_ context_, OBNC_INTEGER colorIndex_, const struct Nuklear__Color_ *value_)
+void Nk__StyleSetColor_(Nk__Context_ context_, OBNC_INTEGER colorIndex_, const struct Nk__Color_ *value_)
 {
 	struct ContextEntry_ *entry_;
 	if (ctx_(context_) == NULL || colorIndex_ < 0 || colorIndex_ >= NK_COLOR_COUNT) return;
@@ -1417,25 +1417,25 @@ void Nuklear__StyleSetColor_(Nuklear__Context_ context_, OBNC_INTEGER colorIndex
 	nk_style_from_table(ctx_(context_), entry_->colors);
 }
 
-void Nuklear__StyleSetFont_(Nuklear__Context_ context_, Nuklear__Font_ font__)
+void Nk__StyleSetFont_(Nk__Context_ context_, Nk__Font_ font__)
 {
 	if (ctx_(context_) != NULL && font_(font__) != NULL) {
 		nk_style_set_font(ctx_(context_), &font_(font__)->handle);
 	}
 }
 
-int Nuklear__StylePushFont_(Nuklear__Context_ context_, Nuklear__Font_ font__)
+int Nk__StylePushFont_(Nk__Context_ context_, Nk__Font_ font__)
 {
 	return ctx_(context_) != NULL && font_(font__) != NULL &&
 	       nk_style_push_font(ctx_(context_), &font_(font__)->handle) ? 1 : 0;
 }
 
-int Nuklear__StylePopFont_(Nuklear__Context_ context_)
+int Nk__StylePopFont_(Nk__Context_ context_)
 {
 	return ctx_(context_) != NULL && nk_style_pop_font(ctx_(context_)) ? 1 : 0;
 }
 
-int Nuklear__StylePushColor_(Nuklear__Context_ context_, OBNC_INTEGER colorIndex_, const struct Nuklear__Color_ *value_)
+int Nk__StylePushColor_(Nk__Context_ context_, OBNC_INTEGER colorIndex_, const struct Nk__Color_ *value_)
 {
 	struct ContextEntry_ *entry_;
 	if (ctx_(context_) == NULL || colorIndex_ < 0 || colorIndex_ >= NK_COLOR_COUNT) return 0;
@@ -1448,7 +1448,7 @@ int Nuklear__StylePushColor_(Nuklear__Context_ context_, OBNC_INTEGER colorIndex
 	return 1;
 }
 
-int Nuklear__StylePopColor_(Nuklear__Context_ context_)
+int Nk__StylePopColor_(Nk__Context_ context_)
 {
 	struct ContextEntry_ *entry_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1461,17 +1461,17 @@ int Nuklear__StylePopColor_(Nuklear__Context_ context_)
 	return 1;
 }
 
-void Nuklear__StyleShowCursor_(Nuklear__Context_ context_)
+void Nk__StyleShowCursor_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_style_show_cursor(ctx_(context_));
 }
 
-void Nuklear__StyleHideCursor_(Nuklear__Context_ context_)
+void Nk__StyleHideCursor_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_style_hide_cursor(ctx_(context_));
 }
 
-OBNC_REAL Nuklear__MeasureText_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len)
+OBNC_REAL Nk__MeasureText_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len)
 {
 	char *copy_;
 	float width_;
@@ -1494,7 +1494,7 @@ static struct nk_font_config makeFontConfig_(OBNC_REAL height_, OBNC_INTEGER gly
 	return cfg_;
 }
 
-Nuklear__Font_ Nuklear__AtlasAddDefault_(Nuklear__Atlas_ atlas__, OBNC_REAL height_, OBNC_INTEGER glyphKind_)
+Nk__Font_ Nk__AtlasAddDefault_(Nk__Atlas_ atlas__, OBNC_REAL height_, OBNC_INTEGER glyphKind_)
 {
 	struct nk_font *f_;
 	struct nk_font_config cfg_;
@@ -1504,7 +1504,7 @@ Nuklear__Font_ Nuklear__AtlasAddDefault_(Nuklear__Atlas_ atlas__, OBNC_REAL heig
 	return f_ == NULL ? NULL : NuklearFontFromRaw(f_);
 }
 
-Nuklear__Font_ Nuklear__AtlasAddFromFile_(Nuklear__Atlas_ atlas__, const char path_[], OBNC_INTEGER path_len, OBNC_REAL height_, OBNC_INTEGER glyphKind_)
+Nk__Font_ Nk__AtlasAddFromFile_(Nk__Atlas_ atlas__, const char path_[], OBNC_INTEGER path_len, OBNC_REAL height_, OBNC_INTEGER glyphKind_)
 {
 	char *copy_;
 	struct nk_font *f_;
@@ -1518,7 +1518,7 @@ Nuklear__Font_ Nuklear__AtlasAddFromFile_(Nuklear__Atlas_ atlas__, const char pa
 	return f_ == NULL ? NULL : NuklearFontFromRaw(f_);
 }
 
-Nuklear__Font_ Nuklear__AtlasAddFromMemory_(Nuklear__Atlas_ atlas__, char data_[], OBNC_INTEGER data_len, OBNC_INTEGER length_, OBNC_REAL height_, OBNC_INTEGER glyphKind_)
+Nk__Font_ Nk__AtlasAddFromMemory_(Nk__Atlas_ atlas__, char data_[], OBNC_INTEGER data_len, OBNC_INTEGER length_, OBNC_REAL height_, OBNC_INTEGER glyphKind_)
 {
 	struct nk_font *f_;
 	struct nk_font_config cfg_;
@@ -1531,19 +1531,19 @@ Nuklear__Font_ Nuklear__AtlasAddFromMemory_(Nuklear__Atlas_ atlas__, char data_[
 	return f_ == NULL ? NULL : NuklearFontFromRaw(f_);
 }
 
-OBNC_REAL Nuklear__FontHeight_(Nuklear__Font_ font__)
+OBNC_REAL Nk__FontHeight_(Nk__Font_ font__)
 {
 	return font_(font__) == NULL ? 0.0 : (OBNC_REAL) font_(font__)->handle.height;
 }
 
-void NuklearRenderFrame(Nuklear__Context_ context_, OBNC_INTEGER antiAliasing_)
+void NuklearRenderFrame(Nk__Context_ context_, OBNC_INTEGER antiAliasing_)
 {
 	if (ctx_(context_) != NULL) {
 		nk_sdl_render(ctx_(context_), (enum nk_anti_aliasing) antiAliasing_);
 	}
 }
 
-void NuklearGetMemoryMetrics(Nuklear__Context_ context_, Nuklear__Metrics_ *metrics_)
+void NuklearGetMemoryMetrics(Nk__Context_ context_, Nk__Metrics_ *metrics_)
 {
 	struct nk_memory_status status_;
 
@@ -1568,12 +1568,12 @@ static char *copyString_(const char text_[], OBNC_INTEGER text_len)
 	return copyOberonString_(text_, text_len);
 }
 
-void Nuklear__InputButtonBehavior_(Nuklear__Context_ context_, OBNC_INTEGER behavior_)
+void Nk__InputButtonBehavior_(Nk__Context_ context_, OBNC_INTEGER behavior_)
 {
 	if (ctx_(context_) != NULL) nk_button_set_behavior(ctx_(context_), (enum nk_button_behavior) behavior_);
 }
 
-int Nuklear__CheckboxFlagsLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER *flags_, unsigned OBNC_INTEGER mask_)
+int Nk__CheckboxFlagsLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER *flags_, unsigned OBNC_INTEGER mask_)
 {
 	char *copy_; nk_flags value_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1586,7 +1586,7 @@ int Nuklear__CheckboxFlagsLabel_(Nuklear__Context_ context_, const char label_[]
 	return result_;
 }
 
-int Nuklear__CheckboxLabelAlign_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, int *active_, unsigned OBNC_INTEGER widgetAlign_, unsigned OBNC_INTEGER textAlign_)
+int Nk__CheckboxLabelAlign_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, int *active_, unsigned OBNC_INTEGER widgetAlign_, unsigned OBNC_INTEGER textAlign_)
 {
 	char *copy_; nk_bool value_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1599,7 +1599,7 @@ int Nuklear__CheckboxLabelAlign_(Nuklear__Context_ context_, const char label_[]
 	return result_;
 }
 
-int Nuklear__OptionLabelAlign_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, int active_, unsigned OBNC_INTEGER widgetAlign_, unsigned OBNC_INTEGER textAlign_)
+int Nk__OptionLabelAlign_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, int active_, unsigned OBNC_INTEGER widgetAlign_, unsigned OBNC_INTEGER textAlign_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1610,7 +1610,7 @@ int Nuklear__OptionLabelAlign_(Nuklear__Context_ context_, const char label_[], 
 	return result_;
 }
 
-int Nuklear__SelectableSymbolLabel_(Nuklear__Context_ context_, OBNC_INTEGER symbol_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_, int *value_)
+int Nk__SelectableSymbolLabel_(Nk__Context_ context_, OBNC_INTEGER symbol_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_, int *value_)
 {
 	char *copy_; nk_bool value__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1623,7 +1623,7 @@ int Nuklear__SelectableSymbolLabel_(Nuklear__Context_ context_, OBNC_INTEGER sym
 	return result_;
 }
 
-int Nuklear__LinkLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
+int Nk__LinkLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1634,7 +1634,7 @@ int Nuklear__LinkLabel_(Nuklear__Context_ context_, const char label_[], OBNC_IN
 	return result_;
 }
 
-int Nuklear__LinkLabelHoverUnderline_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
+int Nk__LinkLabelHoverUnderline_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1645,7 +1645,7 @@ int Nuklear__LinkLabelHoverUnderline_(Nuklear__Context_ context_, const char lab
 	return result_;
 }
 
-int Nuklear__LinkLabelNoUnderline_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
+int Nk__LinkLabelNoUnderline_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1656,7 +1656,7 @@ int Nuklear__LinkLabelNoUnderline_(Nuklear__Context_ context_, const char label_
 	return result_;
 }
 
-int Nuklear__LinkLabelColored_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_, const struct Nuklear__Color_ *color_)
+int Nk__LinkLabelColored_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_, const struct Nk__Color_ *color_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1667,13 +1667,13 @@ int Nuklear__LinkLabelColored_(Nuklear__Context_ context_, const char label_[], 
 	return result_;
 }
 
-OBNC_INTEGER Nuklear__SlideInt_(Nuklear__Context_ context_, OBNC_INTEGER min_, OBNC_INTEGER value_, OBNC_INTEGER max_, OBNC_INTEGER step_)
+OBNC_INTEGER Nk__SlideInt_(Nk__Context_ context_, OBNC_INTEGER min_, OBNC_INTEGER value_, OBNC_INTEGER max_, OBNC_INTEGER step_)
 {
 	if (ctx_(context_) == NULL) return (OBNC_INTEGER) value_;
 	return (OBNC_INTEGER) nk_slide_int(ctx_(context_), (int) min_, (int) value_, (int) max_, (int) step_);
 }
 
-int Nuklear__KnobInt_(Nuklear__Context_ context_, OBNC_INTEGER min_, OBNC_INTEGER *value_, OBNC_INTEGER max_, OBNC_INTEGER step_, OBNC_INTEGER zeroDir_, OBNC_REAL deadZone_)
+int Nk__KnobInt_(Nk__Context_ context_, OBNC_INTEGER min_, OBNC_INTEGER *value_, OBNC_INTEGER max_, OBNC_INTEGER step_, OBNC_INTEGER zeroDir_, OBNC_REAL deadZone_)
 {
 	int value__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1683,7 +1683,7 @@ int Nuklear__KnobInt_(Nuklear__Context_ context_, OBNC_INTEGER min_, OBNC_INTEGE
 	return result_;
 }
 
-int Nuklear__KnobFloat_(Nuklear__Context_ context_, OBNC_REAL min_, OBNC_REAL *value_, OBNC_REAL max_, OBNC_REAL step_, OBNC_INTEGER zeroDir_, OBNC_REAL deadZone_)
+int Nk__KnobFloat_(Nk__Context_ context_, OBNC_REAL min_, OBNC_REAL *value_, OBNC_REAL max_, OBNC_REAL step_, OBNC_INTEGER zeroDir_, OBNC_REAL deadZone_)
 {
 	float value__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1693,17 +1693,17 @@ int Nuklear__KnobFloat_(Nuklear__Context_ context_, OBNC_REAL min_, OBNC_REAL *v
 	return result_;
 }
 
-void Nuklear__Spacing_(Nuklear__Context_ context_, OBNC_INTEGER columns_)
+void Nk__Spacing_(Nk__Context_ context_, OBNC_INTEGER columns_)
 {
 	if (ctx_(context_) != NULL) nk_spacing(ctx_(context_), (int) columns_);
 }
 
-void Nuklear__RuleHorizontal_(Nuklear__Context_ context_, const struct Nuklear__Color_ *color_, int rounding_)
+void Nk__RuleHorizontal_(Nk__Context_ context_, const struct Nk__Color_ *color_, int rounding_)
 {
 	if (ctx_(context_) != NULL) nk_rule_horizontal(ctx_(context_), colorVal_(color_), boolVal_(rounding_));
 }
 
-OBNC_INTEGER Nuklear__Widget_(Nuklear__Context_ context_, struct Nuklear__Rect_ *bounds_, const OBNC_Td *bounds_td)
+OBNC_INTEGER Nk__Widget_(Nk__Context_ context_, struct Nk__Rect_ *bounds_, const OBNC_Td *bounds_td)
 {
 	enum nk_widget_layout_states state_;
 	struct nk_rect value_;
@@ -1716,7 +1716,7 @@ OBNC_INTEGER Nuklear__Widget_(Nuklear__Context_ context_, struct Nuklear__Rect_ 
 }
 
 /* Trees */
-int Nuklear__TreePush_(Nuklear__Context_ context_, OBNC_INTEGER treeType_, const char title_[], OBNC_INTEGER title_len, int state_, OBNC_INTEGER id_)
+int Nk__TreePush_(Nk__Context_ context_, OBNC_INTEGER treeType_, const char title_[], OBNC_INTEGER title_len, int state_, OBNC_INTEGER id_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1727,7 +1727,7 @@ int Nuklear__TreePush_(Nuklear__Context_ context_, OBNC_INTEGER treeType_, const
 	return result_;
 }
 
-int Nuklear__TreeStatePush_(Nuklear__Context_ context_, OBNC_INTEGER treeType_, const char title_[], OBNC_INTEGER title_len, int *state_)
+int Nk__TreeStatePush_(Nk__Context_ context_, OBNC_INTEGER treeType_, const char title_[], OBNC_INTEGER title_len, int *state_)
 {
 	char *copy_; enum nk_collapse_states value_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1740,7 +1740,7 @@ int Nuklear__TreeStatePush_(Nuklear__Context_ context_, OBNC_INTEGER treeType_, 
 	return result_;
 }
 
-int Nuklear__TreeElementPush_(Nuklear__Context_ context_, OBNC_INTEGER treeType_, const char title_[], OBNC_INTEGER title_len, int state_, int *selected_, OBNC_INTEGER id_)
+int Nk__TreeElementPush_(Nk__Context_ context_, OBNC_INTEGER treeType_, const char title_[], OBNC_INTEGER title_len, int state_, int *selected_, OBNC_INTEGER id_)
 {
 	char *copy_; nk_bool selected__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1753,70 +1753,70 @@ int Nuklear__TreeElementPush_(Nuklear__Context_ context_, OBNC_INTEGER treeType_
 	return result_;
 }
 
-void Nuklear__TreePop_(Nuklear__Context_ context_)
+void Nk__TreePop_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_tree_pop(ctx_(context_));
 }
 
-void Nuklear__TreeElementPop_(Nuklear__Context_ context_)
+void Nk__TreeElementPop_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_tree_element_pop(ctx_(context_));
 }
 
 /* Charts */
-int Nuklear__ChartBegin_(Nuklear__Context_ context_, OBNC_INTEGER chartType_, OBNC_INTEGER num_, OBNC_REAL min_, OBNC_REAL max_)
+int Nk__ChartBegin_(Nk__Context_ context_, OBNC_INTEGER chartType_, OBNC_INTEGER num_, OBNC_REAL min_, OBNC_REAL max_)
 {
 	return ctx_(context_) != NULL && nk_chart_begin(ctx_(context_), (enum nk_chart_type) chartType_, (int) num_, (float) min_, (float) max_) ? 1 : 0;
 }
 
-int Nuklear__ChartBeginColored_(Nuklear__Context_ context_, OBNC_INTEGER chartType_, const struct Nuklear__Color_ *color_, const struct Nuklear__Color_ *active_, OBNC_INTEGER num_, OBNC_REAL min_, OBNC_REAL max_)
+int Nk__ChartBeginColored_(Nk__Context_ context_, OBNC_INTEGER chartType_, const struct Nk__Color_ *color_, const struct Nk__Color_ *active_, OBNC_INTEGER num_, OBNC_REAL min_, OBNC_REAL max_)
 {
 	return ctx_(context_) != NULL && nk_chart_begin_colored(ctx_(context_), (enum nk_chart_type) chartType_, colorVal_(color_), colorVal_(active_), (int) num_, (float) min_, (float) max_) ? 1 : 0;
 }
 
-void Nuklear__ChartAddSlot_(Nuklear__Context_ context_, OBNC_INTEGER chartType_, OBNC_INTEGER count_, OBNC_REAL min_, OBNC_REAL max_)
+void Nk__ChartAddSlot_(Nk__Context_ context_, OBNC_INTEGER chartType_, OBNC_INTEGER count_, OBNC_REAL min_, OBNC_REAL max_)
 {
 	if (ctx_(context_) != NULL) nk_chart_add_slot(ctx_(context_), (enum nk_chart_type) chartType_, (int) count_, (float) min_, (float) max_);
 }
 
-void Nuklear__ChartAddSlotColored_(Nuklear__Context_ context_, OBNC_INTEGER chartType_, const struct Nuklear__Color_ *color_, const struct Nuklear__Color_ *active_, OBNC_INTEGER count_, OBNC_REAL min_, OBNC_REAL max_)
+void Nk__ChartAddSlotColored_(Nk__Context_ context_, OBNC_INTEGER chartType_, const struct Nk__Color_ *color_, const struct Nk__Color_ *active_, OBNC_INTEGER count_, OBNC_REAL min_, OBNC_REAL max_)
 {
 	if (ctx_(context_) != NULL) nk_chart_add_slot_colored(ctx_(context_), (enum nk_chart_type) chartType_, colorVal_(color_), colorVal_(active_), (int) count_, (float) min_, (float) max_);
 }
 
-unsigned OBNC_INTEGER Nuklear__ChartPush_(Nuklear__Context_ context_, OBNC_REAL value_)
+unsigned OBNC_INTEGER Nk__ChartPush_(Nk__Context_ context_, OBNC_REAL value_)
 {
 	return ctx_(context_) == NULL ? 0u : (unsigned OBNC_INTEGER) nk_chart_push(ctx_(context_), (float) value_);
 }
 
-unsigned OBNC_INTEGER Nuklear__ChartPushSlot_(Nuklear__Context_ context_, OBNC_REAL value_, OBNC_INTEGER slot_)
+unsigned OBNC_INTEGER Nk__ChartPushSlot_(Nk__Context_ context_, OBNC_REAL value_, OBNC_INTEGER slot_)
 {
 	return ctx_(context_) == NULL ? 0u : (unsigned OBNC_INTEGER) nk_chart_push_slot(ctx_(context_), (float) value_, (int) slot_);
 }
 
-void Nuklear__ChartEnd_(Nuklear__Context_ context_)
+void Nk__ChartEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_chart_end(ctx_(context_));
 }
 
 /* Combos */
-int Nuklear__ComboBeginColor_(Nuklear__Context_ context_, const struct Nuklear__Color_ *color_, OBNC_REAL width_, OBNC_REAL height_)
+int Nk__ComboBeginColor_(Nk__Context_ context_, const struct Nk__Color_ *color_, OBNC_REAL width_, OBNC_REAL height_)
 {
 	return ctx_(context_) != NULL && nk_combo_begin_color(ctx_(context_), colorVal_(color_), nk_vec2((float) width_, (float) height_)) ? 1 : 0;
 }
 
-void Nuklear__ComboClose_(Nuklear__Context_ context_)
+void Nk__ComboClose_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_combo_close(ctx_(context_));
 }
 
 /* Contextual menus */
-int Nuklear__ContextualBegin_(Nuklear__Context_ context_, unsigned OBNC_INTEGER flags_, OBNC_REAL width_, OBNC_REAL height_, const struct Nuklear__Rect_ *trigger_)
+int Nk__ContextualBegin_(Nk__Context_ context_, unsigned OBNC_INTEGER flags_, OBNC_REAL width_, OBNC_REAL height_, const struct Nk__Rect_ *trigger_)
 {
 	return ctx_(context_) != NULL && nk_contextual_begin(ctx_(context_), (nk_flags) flags_, nk_vec2((float) width_, (float) height_), rectVal_(trigger_)) ? 1 : 0;
 }
 
-int Nuklear__ContextualItemLabel_(Nuklear__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
+int Nk__ContextualItemLabel_(Nk__Context_ context_, const char label_[], OBNC_INTEGER label_len, unsigned OBNC_INTEGER align_)
 {
 	char *copy_; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1827,13 +1827,13 @@ int Nuklear__ContextualItemLabel_(Nuklear__Context_ context_, const char label_[
 	return result_;
 }
 
-void Nuklear__ContextualEnd_(Nuklear__Context_ context_)
+void Nk__ContextualEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_contextual_end(ctx_(context_));
 }
 
 /* Tooltips */
-void Nuklear__TooltipOffset_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, OBNC_INTEGER position_, const struct Nuklear__Vec2_ *offset_)
+void Nk__TooltipOffset_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, OBNC_INTEGER position_, const struct Nk__Vec2_ *offset_)
 {
 	char *copy_;
 	if (ctx_(context_) == NULL) return;
@@ -1843,42 +1843,42 @@ void Nuklear__TooltipOffset_(Nuklear__Context_ context_, const char text_[], OBN
 	free(copy_);
 }
 
-int Nuklear__InputIsMouseHoveringRect_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_)
+int Nk__InputIsMouseHoveringRect_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_)
 {
 	return ctx_(context_) != NULL && nk_input_is_mouse_hovering_rect(&ctx_(context_)->input, rectVal_(bounds_)) ? 1 : 0;
 }
 
-int Nuklear__InputIsMousePrevHoveringRect_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_)
+int Nk__InputIsMousePrevHoveringRect_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_)
 {
 	return ctx_(context_) != NULL && nk_input_is_mouse_prev_hovering_rect(&ctx_(context_)->input, rectVal_(bounds_)) ? 1 : 0;
 }
 
-int Nuklear__InputIsMouseDown_(Nuklear__Context_ context_, OBNC_INTEGER button_)
+int Nk__InputIsMouseDown_(Nk__Context_ context_, OBNC_INTEGER button_)
 {
 	return ctx_(context_) != NULL && nk_input_is_mouse_down(&ctx_(context_)->input, (enum nk_buttons) button_) ? 1 : 0;
 }
 
-int Nuklear__InputIsMousePressed_(Nuklear__Context_ context_, OBNC_INTEGER button_)
+int Nk__InputIsMousePressed_(Nk__Context_ context_, OBNC_INTEGER button_)
 {
 	return ctx_(context_) != NULL && nk_input_is_mouse_pressed(&ctx_(context_)->input, (enum nk_buttons) button_) ? 1 : 0;
 }
 
-int Nuklear__InputIsMouseReleased_(Nuklear__Context_ context_, OBNC_INTEGER button_)
+int Nk__InputIsMouseReleased_(Nk__Context_ context_, OBNC_INTEGER button_)
 {
 	return ctx_(context_) != NULL && nk_input_is_mouse_released(&ctx_(context_)->input, (enum nk_buttons) button_) ? 1 : 0;
 }
 
-int Nuklear__InputHasMouseClickDownInRect_(Nuklear__Context_ context_, OBNC_INTEGER button_, const struct Nuklear__Rect_ *bounds_, int down_)
+int Nk__InputHasMouseClickDownInRect_(Nk__Context_ context_, OBNC_INTEGER button_, const struct Nk__Rect_ *bounds_, int down_)
 {
 	return ctx_(context_) != NULL && nk_input_has_mouse_click_down_in_rect(&ctx_(context_)->input, (enum nk_buttons) button_, rectVal_(bounds_), boolVal_(down_)) ? 1 : 0;
 }
 
-int Nuklear__InputMouseClicked_(Nuklear__Context_ context_, OBNC_INTEGER button_, const struct Nuklear__Rect_ *bounds_)
+int Nk__InputMouseClicked_(Nk__Context_ context_, OBNC_INTEGER button_, const struct Nk__Rect_ *bounds_)
 {
 	return ctx_(context_) != NULL && nk_input_mouse_clicked(&ctx_(context_)->input, (enum nk_buttons) button_, rectVal_(bounds_)) ? 1 : 0;
 }
 
-int Nuklear__InputIsMouseHoveringStillDelayRect_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *bounds_, OBNC_REAL *timer_, OBNC_REAL delay_)
+int Nk__InputIsMouseHoveringStillDelayRect_(Nk__Context_ context_, const struct Nk__Rect_ *bounds_, OBNC_REAL *timer_, OBNC_REAL delay_)
 {
 	float timer__; int result_;
 	if (ctx_(context_) == NULL) return 0;
@@ -1888,7 +1888,7 @@ int Nuklear__InputIsMouseHoveringStillDelayRect_(Nuklear__Context_ context_, con
 	return result_;
 }
 
-void Nuklear__TooltipDelay_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, const struct Nuklear__Rect_ *bounds_, OBNC_REAL *timer_)
+void Nk__TooltipDelay_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, const struct Nk__Rect_ *bounds_, OBNC_REAL *timer_)
 {
 	char *copy_; float timer__;
 	if (ctx_(context_) == NULL) return;
@@ -1900,7 +1900,7 @@ void Nuklear__TooltipDelay_(Nuklear__Context_ context_, const char text_[], OBNC
 	free(copy_);
 }
 
-void Nuklear__TooltipDelayClicked_(Nuklear__Context_ context_, const char text_[], OBNC_INTEGER text_len, const struct Nuklear__Rect_ *bounds_, OBNC_REAL *timer_, int *clicked_)
+void Nk__TooltipDelayClicked_(Nk__Context_ context_, const char text_[], OBNC_INTEGER text_len, const struct Nk__Rect_ *bounds_, OBNC_REAL *timer_, int *clicked_)
 {
 	char *copy_; float timer__; nk_bool clicked__;
 	if (ctx_(context_) == NULL) return;
@@ -1915,7 +1915,7 @@ void Nuklear__TooltipDelayClicked_(Nuklear__Context_ context_, const char text_[
 }
 
 /* Layout helpers */
-void Nuklear__LayoutRow_(Nuklear__Context_ context_, OBNC_INTEGER format_, OBNC_REAL height_, OBNC_INTEGER cols_, OBNC_REAL ratio_[], OBNC_INTEGER ratio_len)
+void Nk__LayoutRow_(Nk__Context_ context_, OBNC_INTEGER format_, OBNC_REAL height_, OBNC_INTEGER cols_, OBNC_REAL ratio_[], OBNC_INTEGER ratio_len)
 {
 	float values_[32]; int i_, count_;
 	if (ctx_(context_) == NULL) return;
@@ -1926,32 +1926,32 @@ void Nuklear__LayoutRow_(Nuklear__Context_ context_, OBNC_INTEGER format_, OBNC_
 	nk_layout_row(ctx_(context_), (enum nk_layout_format) format_, (float) height_, (int) cols_, values_);
 }
 
-void Nuklear__LayoutRowTemplateBegin_(Nuklear__Context_ context_, OBNC_REAL height_)
+void Nk__LayoutRowTemplateBegin_(Nk__Context_ context_, OBNC_REAL height_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_template_begin(ctx_(context_), (float) height_);
 }
 
-void Nuklear__LayoutRowTemplatePushDynamic_(Nuklear__Context_ context_)
+void Nk__LayoutRowTemplatePushDynamic_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_template_push_dynamic(ctx_(context_));
 }
 
-void Nuklear__LayoutRowTemplatePushVariable_(Nuklear__Context_ context_, OBNC_REAL minWidth_)
+void Nk__LayoutRowTemplatePushVariable_(Nk__Context_ context_, OBNC_REAL minWidth_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_template_push_variable(ctx_(context_), (float) minWidth_);
 }
 
-void Nuklear__LayoutRowTemplatePushStatic_(Nuklear__Context_ context_, OBNC_REAL width_)
+void Nk__LayoutRowTemplatePushStatic_(Nk__Context_ context_, OBNC_REAL width_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_template_push_static(ctx_(context_), (float) width_);
 }
 
-void Nuklear__LayoutRowTemplateEnd_(Nuklear__Context_ context_)
+void Nk__LayoutRowTemplateEnd_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_layout_row_template_end(ctx_(context_));
 }
 
-void Nuklear__LayoutSpaceToScreen_(Nuklear__Context_ context_, const struct Nuklear__Vec2_ *in_, struct Nuklear__Vec2_ *out_, const OBNC_Td *out_td)
+void Nk__LayoutSpaceToScreen_(Nk__Context_ context_, const struct Nk__Vec2_ *in_, struct Nk__Vec2_ *out_, const OBNC_Td *out_td)
 {
 	(void) out_td;
 	if (ctx_(context_) != NULL && in_ != NULL && out_ != NULL) {
@@ -1959,7 +1959,7 @@ void Nuklear__LayoutSpaceToScreen_(Nuklear__Context_ context_, const struct Nukl
 	}
 }
 
-void Nuklear__LayoutSpaceRectToScreen_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *in_, struct Nuklear__Rect_ *out_, const OBNC_Td *out_td)
+void Nk__LayoutSpaceRectToScreen_(Nk__Context_ context_, const struct Nk__Rect_ *in_, struct Nk__Rect_ *out_, const OBNC_Td *out_td)
 {
 	(void) out_td;
 	if (ctx_(context_) != NULL && in_ != NULL && out_ != NULL) {
@@ -1967,7 +1967,7 @@ void Nuklear__LayoutSpaceRectToScreen_(Nuklear__Context_ context_, const struct 
 	}
 }
 
-void Nuklear__LayoutSpaceRectToLocal_(Nuklear__Context_ context_, const struct Nuklear__Rect_ *in_, struct Nuklear__Rect_ *out_, const OBNC_Td *out_td)
+void Nk__LayoutSpaceRectToLocal_(Nk__Context_ context_, const struct Nk__Rect_ *in_, struct Nk__Rect_ *out_, const OBNC_Td *out_td)
 {
 	(void) out_td;
 	if (ctx_(context_) != NULL && in_ != NULL && out_ != NULL) {
@@ -1976,22 +1976,22 @@ void Nuklear__LayoutSpaceRectToLocal_(Nuklear__Context_ context_, const struct N
 }
 
 /* Canvas primitives */
-void Nuklear__CanvasFillArc_(Nuklear__Context_ context_, OBNC_REAL cx_, OBNC_REAL cy_, OBNC_REAL radius_, OBNC_REAL aMin_, OBNC_REAL aMax_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasFillArc_(Nk__Context_ context_, OBNC_REAL cx_, OBNC_REAL cy_, OBNC_REAL radius_, OBNC_REAL aMin_, OBNC_REAL aMax_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_fill_arc(canvas_(context_), (float) cx_, (float) cy_, (float) radius_, (float) aMin_, (float) aMax_, colorVal_(color_));
 }
 
-void Nuklear__CanvasStrokeArc_(Nuklear__Context_ context_, OBNC_REAL cx_, OBNC_REAL cy_, OBNC_REAL radius_, OBNC_REAL aMin_, OBNC_REAL aMax_, OBNC_REAL lineThickness_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasStrokeArc_(Nk__Context_ context_, OBNC_REAL cx_, OBNC_REAL cy_, OBNC_REAL radius_, OBNC_REAL aMin_, OBNC_REAL aMax_, OBNC_REAL lineThickness_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_stroke_arc(canvas_(context_), (float) cx_, (float) cy_, (float) radius_, (float) aMin_, (float) aMax_, (float) lineThickness_, colorVal_(color_));
 }
 
-void Nuklear__CanvasStrokeCurve_(Nuklear__Context_ context_, OBNC_REAL x0_, OBNC_REAL y0_, OBNC_REAL x1_, OBNC_REAL y1_, OBNC_REAL x2_, OBNC_REAL y2_, OBNC_REAL x3_, OBNC_REAL y3_, OBNC_REAL lineThickness_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasStrokeCurve_(Nk__Context_ context_, OBNC_REAL x0_, OBNC_REAL y0_, OBNC_REAL x1_, OBNC_REAL y1_, OBNC_REAL x2_, OBNC_REAL y2_, OBNC_REAL x3_, OBNC_REAL y3_, OBNC_REAL lineThickness_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_stroke_curve(canvas_(context_), (float) x0_, (float) y0_, (float) x1_, (float) y1_, (float) x2_, (float) y2_, (float) x3_, (float) y3_, (float) lineThickness_, colorVal_(color_));
 }
 
-void Nuklear__CanvasFillPolygon_(Nuklear__Context_ context_, OBNC_REAL points_[], OBNC_INTEGER points_len, OBNC_INTEGER pointCount_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasFillPolygon_(Nk__Context_ context_, OBNC_REAL points_[], OBNC_INTEGER points_len, OBNC_INTEGER pointCount_, const struct Nk__Color_ *color_)
 {
 	(void) points_len;
 	float points__[128]; int i_, count_;
@@ -2002,7 +2002,7 @@ void Nuklear__CanvasFillPolygon_(Nuklear__Context_ context_, OBNC_REAL points_[]
 	nk_fill_polygon(canvas_(context_), points__, (int) pointCount_, colorVal_(color_));
 }
 
-void Nuklear__CanvasStrokePolygon_(Nuklear__Context_ context_, OBNC_REAL points_[], OBNC_INTEGER points_len, OBNC_INTEGER pointCount_, OBNC_REAL lineThickness_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasStrokePolygon_(Nk__Context_ context_, OBNC_REAL points_[], OBNC_INTEGER points_len, OBNC_INTEGER pointCount_, OBNC_REAL lineThickness_, const struct Nk__Color_ *color_)
 {
 	(void) points_len;
 	float points__[128]; int i_, count_;
@@ -2013,7 +2013,7 @@ void Nuklear__CanvasStrokePolygon_(Nuklear__Context_ context_, OBNC_REAL points_
 	nk_stroke_polygon(canvas_(context_), points__, (int) pointCount_, (float) lineThickness_, colorVal_(color_));
 }
 
-void Nuklear__CanvasStrokePolyline_(Nuklear__Context_ context_, OBNC_REAL points_[], OBNC_INTEGER points_len, OBNC_INTEGER pointCount_, OBNC_REAL lineThickness_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasStrokePolyline_(Nk__Context_ context_, OBNC_REAL points_[], OBNC_INTEGER points_len, OBNC_INTEGER pointCount_, OBNC_REAL lineThickness_, const struct Nk__Color_ *color_)
 {
 	(void) points_len;
 	float points__[128]; int i_, count_;
@@ -2024,19 +2024,19 @@ void Nuklear__CanvasStrokePolyline_(Nuklear__Context_ context_, OBNC_REAL points
 	nk_stroke_polyline(canvas_(context_), points__, (int) pointCount_, (float) lineThickness_, colorVal_(color_));
 }
 
-void Nuklear__CanvasStrokeTriangle_(Nuklear__Context_ context_, OBNC_REAL x0_, OBNC_REAL y0_, OBNC_REAL x1_, OBNC_REAL y1_, OBNC_REAL x2_, OBNC_REAL y2_, OBNC_REAL lineThickness_, const struct Nuklear__Color_ *color_)
+void Nk__CanvasStrokeTriangle_(Nk__Context_ context_, OBNC_REAL x0_, OBNC_REAL y0_, OBNC_REAL x1_, OBNC_REAL y1_, OBNC_REAL x2_, OBNC_REAL y2_, OBNC_REAL lineThickness_, const struct Nk__Color_ *color_)
 {
 	if (canvas_(context_) != NULL) nk_stroke_triangle(canvas_(context_), (float) x0_, (float) y0_, (float) x1_, (float) y1_, (float) x2_, (float) y2_, (float) lineThickness_, colorVal_(color_));
 }
 
-OBNC_REAL Nuklear__CanvasClipX_(Nuklear__Context_ context_)
+OBNC_REAL Nk__CanvasClipX_(Nk__Context_ context_)
 {
 	struct nk_command_buffer *buffer_;
 	buffer_ = canvas_(context_);
 	return buffer_ == NULL ? 0.0 : (OBNC_REAL) buffer_->clip.x;
 }
 
-OBNC_REAL Nuklear__CanvasClipY_(Nuklear__Context_ context_)
+OBNC_REAL Nk__CanvasClipY_(Nk__Context_ context_)
 {
 	struct nk_command_buffer *buffer_;
 	buffer_ = canvas_(context_);
@@ -2044,7 +2044,7 @@ OBNC_REAL Nuklear__CanvasClipY_(Nuklear__Context_ context_)
 }
 
 /* Style helpers */
-void Nuklear__StylePushFloat_(Nuklear__Context_ context_, OBNC_INTEGER which_, OBNC_REAL value_)
+void Nk__StylePushFloat_(Nk__Context_ context_, OBNC_INTEGER which_, OBNC_REAL value_)
 {
 	float *field_;
 	struct nk_style *style_;
@@ -2057,7 +2057,7 @@ void Nuklear__StylePushFloat_(Nuklear__Context_ context_, OBNC_INTEGER which_, O
 	nk_style_push_float(ctx_(context_), field_, (float) value_);
 }
 
-void Nuklear__StylePushVec2_(Nuklear__Context_ context_, OBNC_INTEGER which_, OBNC_REAL x_, OBNC_REAL y_)
+void Nk__StylePushVec2_(Nk__Context_ context_, OBNC_INTEGER which_, OBNC_REAL x_, OBNC_REAL y_)
 {
 	struct nk_vec2 *field_;
 	struct nk_style *style_;
@@ -2070,32 +2070,32 @@ void Nuklear__StylePushVec2_(Nuklear__Context_ context_, OBNC_INTEGER which_, OB
 	nk_style_push_vec2(ctx_(context_), field_, nk_vec2((float) x_, (float) y_));
 }
 
-void Nuklear__StylePopFloat_(Nuklear__Context_ context_)
+void Nk__StylePopFloat_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_style_pop_float(ctx_(context_));
 }
 
-void Nuklear__StylePopVec2_(Nuklear__Context_ context_)
+void Nk__StylePopVec2_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_style_pop_vec2(ctx_(context_));
 }
 
-void Nuklear__StyleSetChartMarkers_(Nuklear__Context_ context_, int show_)
+void Nk__StyleSetChartMarkers_(Nk__Context_ context_, int show_)
 {
 	if (ctx_(context_) != NULL) ctx_(context_)->style.chart.show_markers = boolVal_(show_);
 }
 
-void Nuklear__StyleSetHeaderAlign_(Nuklear__Context_ context_, OBNC_INTEGER align_)
+void Nk__StyleSetHeaderAlign_(Nk__Context_ context_, OBNC_INTEGER align_)
 {
 	if (ctx_(context_) != NULL) ctx_(context_)->style.window.header.align = (enum nk_style_header_align) align_;
 }
 
-void Nuklear__StyleSetWindowFixedBackground_(Nuklear__Context_ context_, const struct Nuklear__Color_ *color_)
+void Nk__StyleSetWindowFixedBackground_(Nk__Context_ context_, const struct Nk__Color_ *color_)
 {
 	if (ctx_(context_) != NULL) ctx_(context_)->style.window.fixed_background = nk_style_item_color(colorVal_(color_));
 }
 
-void Nuklear__StyleGetWindowFixedBackground_(Nuklear__Context_ context_, struct Nuklear__Color_ *color_, const OBNC_Td *color_td)
+void Nk__StyleGetWindowFixedBackground_(Nk__Context_ context_, struct Nk__Color_ *color_, const OBNC_Td *color_td)
 {
 	(void) color_td;
 	if (ctx_(context_) == NULL || color_ == NULL) return;
@@ -2106,53 +2106,53 @@ void Nuklear__StyleGetWindowFixedBackground_(Nuklear__Context_ context_, struct 
 	}
 }
 
-void Nuklear__StyleSetWindowSpacing_(Nuklear__Context_ context_, OBNC_REAL x_, OBNC_REAL y_)
+void Nk__StyleSetWindowSpacing_(Nk__Context_ context_, OBNC_REAL x_, OBNC_REAL y_)
 {
 	if (ctx_(context_) != NULL) ctx_(context_)->style.window.spacing = nk_vec2((float) x_, (float) y_);
 }
 
-void Nuklear__StyleSetWindowPadding_(Nuklear__Context_ context_, OBNC_REAL x_, OBNC_REAL y_)
+void Nk__StyleSetWindowPadding_(Nk__Context_ context_, OBNC_REAL x_, OBNC_REAL y_)
 {
 	if (ctx_(context_) != NULL) ctx_(context_)->style.window.padding = nk_vec2((float) x_, (float) y_);
 }
 
 /* Extra input/layout queries needed by the demos */
-OBNC_REAL Nuklear__InputMouseDeltaX_(Nuklear__Context_ context_)
+OBNC_REAL Nk__InputMouseDeltaX_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) ctx_(context_)->input.mouse.delta.x;
 }
 
-OBNC_REAL Nuklear__InputMouseDeltaY_(Nuklear__Context_ context_)
+OBNC_REAL Nk__InputMouseDeltaY_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) ctx_(context_)->input.mouse.delta.y;
 }
 
-OBNC_REAL Nuklear__InputMousePosX_(Nuklear__Context_ context_)
+OBNC_REAL Nk__InputMousePosX_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) ctx_(context_)->input.mouse.pos.x;
 }
 
-OBNC_REAL Nuklear__InputMousePosY_(Nuklear__Context_ context_)
+OBNC_REAL Nk__InputMousePosY_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) ctx_(context_)->input.mouse.pos.y;
 }
 
-OBNC_REAL Nuklear__InputScrollDeltaX_(Nuklear__Context_ context_)
+OBNC_REAL Nk__InputScrollDeltaX_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) ctx_(context_)->input.mouse.scroll_delta.x;
 }
 
-OBNC_REAL Nuklear__InputScrollDeltaY_(Nuklear__Context_ context_)
+OBNC_REAL Nk__InputScrollDeltaY_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) ctx_(context_)->input.mouse.scroll_delta.y;
 }
 
-OBNC_REAL Nuklear__DeltaTime_(Nuklear__Context_ context_)
+OBNC_REAL Nk__DeltaTime_(Nk__Context_ context_)
 {
 	return ctx_(context_) == NULL ? 0.0 : (OBNC_REAL) ctx_(context_)->delta_time_seconds;
 }
 
-void Nuklear__WindowGetPanelBounds_(Nuklear__Context_ context_, struct Nuklear__Rect_ *bounds_, const OBNC_Td *bounds_td)
+void Nk__WindowGetPanelBounds_(Nk__Context_ context_, struct Nk__Rect_ *bounds_, const OBNC_Td *bounds_td)
 {
 	struct nk_window *win_;
 	(void) bounds_td;
@@ -2162,7 +2162,7 @@ void Nuklear__WindowGetPanelBounds_(Nuklear__Context_ context_, struct Nuklear__
 	else copyRect_(bounds_, nk_window_get_bounds(ctx_(context_)));
 }
 
-void Nuklear__ColorToColorF_(const struct Nuklear__Color_ *color_, struct Nuklear__ColorF_ *out_, const OBNC_Td *out_td)
+void Nk__ColorToColorF_(const struct Nk__Color_ *color_, struct Nk__ColorF_ *out_, const OBNC_Td *out_td)
 {
 	(void) out_td;
 	if (color_ == NULL || out_ == NULL) return;
@@ -2172,7 +2172,7 @@ void Nuklear__ColorToColorF_(const struct Nuklear__Color_ *color_, struct Nuklea
 	out_->a_ = (float) color_->a_ / 255.0f;
 }
 
-void Nuklear__ColorFFromColor_(const struct Nuklear__ColorF_ *in_, struct Nuklear__Color_ *out_, const OBNC_Td *out_td)
+void Nk__ColorFFromColor_(const struct Nk__ColorF_ *in_, struct Nk__Color_ *out_, const OBNC_Td *out_td)
 {
 	(void) out_td;
 	if (in_ == NULL || out_ == NULL) return;
@@ -2182,7 +2182,7 @@ void Nuklear__ColorFFromColor_(const struct Nuklear__ColorF_ *in_, struct Nuklea
 	out_->a_ = (OBNC_INTEGER) (in_->a_ * 255.0f + 0.5f);
 }
 
-void Nuklear__ColorPicker_(Nuklear__Context_ context_, const struct Nuklear__ColorF_ *in_, OBNC_INTEGER format_, struct Nuklear__ColorF_ *out_, const OBNC_Td *out_td)
+void Nk__ColorPicker_(Nk__Context_ context_, const struct Nk__ColorF_ *in_, OBNC_INTEGER format_, struct Nk__ColorF_ *out_, const OBNC_Td *out_td)
 {
 	struct nk_colorf c_;
 	(void) out_td;
@@ -2192,7 +2192,7 @@ void Nuklear__ColorPicker_(Nuklear__Context_ context_, const struct Nuklear__Col
 	out_->r_ = c_.r; out_->g_ = c_.g; out_->b_ = c_.b; out_->a_ = c_.a;
 }
 
-void Nuklear__ColorFToHSVA_(const struct Nuklear__ColorF_ *in_, OBNC_REAL *h_, OBNC_REAL *s_, OBNC_REAL *v_, OBNC_REAL *a_)
+void Nk__ColorFToHSVA_(const struct Nk__ColorF_ *in_, OBNC_REAL *h_, OBNC_REAL *s_, OBNC_REAL *v_, OBNC_REAL *a_)
 {
 	float hsva[4];
 	struct nk_colorf c_;
@@ -2205,7 +2205,7 @@ void Nuklear__ColorFToHSVA_(const struct Nuklear__ColorF_ *in_, OBNC_REAL *h_, O
 	*a_ = (OBNC_REAL) hsva[3];
 }
 
-void Nuklear__HSVAFromColorF_(OBNC_REAL h_, OBNC_REAL s_, OBNC_REAL v_, OBNC_REAL a_, struct Nuklear__ColorF_ *out_, const OBNC_Td *out_td)
+void Nk__HSVAFromColorF_(OBNC_REAL h_, OBNC_REAL s_, OBNC_REAL v_, OBNC_REAL a_, struct Nk__ColorF_ *out_, const OBNC_Td *out_td)
 {
 	float hsva[4];
 	struct nk_colorf c_;
@@ -2217,12 +2217,12 @@ void Nuklear__HSVAFromColorF_(OBNC_REAL h_, OBNC_REAL s_, OBNC_REAL v_, OBNC_REA
 }
 
 /* Style configurator state: snapshot/apply style sections */
-void Nuklear__StyleConfigDefault_(Nuklear__Context_ context_)
+void Nk__StyleConfigDefault_(Nk__Context_ context_)
 {
 	if (ctx_(context_) != NULL) nk_style_default(ctx_(context_));
 }
 
-void Nuklear__StyleConfigFromTable_(Nuklear__Context_ context_, struct Nuklear__Color_ table_[], OBNC_INTEGER table_len)
+void Nk__StyleConfigFromTable_(Nk__Context_ context_, struct Nk__Color_ table_[], OBNC_INTEGER table_len)
 {
 	struct nk_color colors_[NK_COLOR_COUNT];
 	int i_, count_;
@@ -2234,7 +2234,7 @@ void Nuklear__StyleConfigFromTable_(Nuklear__Context_ context_, struct Nuklear__
 	nk_style_from_table(ctx_(context_), colors_);
 }
 
-void Nuklear__StyleConfigGetColor_(Nuklear__Context_ context_, OBNC_INTEGER index_, struct Nuklear__Color_ *out_, const OBNC_Td *out_td)
+void Nk__StyleConfigGetColor_(Nk__Context_ context_, OBNC_INTEGER index_, struct Nk__Color_ *out_, const OBNC_Td *out_td)
 {
 	struct ContextEntry_ *entry_;
 	(void) out_td;
@@ -2247,7 +2247,7 @@ void Nuklear__StyleConfigGetColor_(Nuklear__Context_ context_, OBNC_INTEGER inde
 	out_->a_ = entry_->colors[index_].a;
 }
 
-void Nuklear__StyleConfigSetColor_(Nuklear__Context_ context_, OBNC_INTEGER index_, const struct Nuklear__Color_ *value_)
+void Nk__StyleConfigSetColor_(Nk__Context_ context_, OBNC_INTEGER index_, const struct Nk__Color_ *value_)
 {
 	struct ContextEntry_ *entry_;
 	if (ctx_(context_) == NULL || index_ < 0 || index_ >= NK_COLOR_COUNT) return;
@@ -2260,7 +2260,7 @@ void Nuklear__StyleConfigSetColor_(Nuklear__Context_ context_, OBNC_INTEGER inde
 /* Generic style section accessors. section_ identifies the nk_style sub-struct. */
 #define STYLE_SECTION_COUNT 22
 
-void Nuklear__StyleConfigApply_(Nuklear__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL floatValue_, const struct Nuklear__Color_ *colorValue_, OBNC_REAL vecX_, OBNC_REAL vecY_, int intValue_)
+void Nk__StyleConfigApply_(Nk__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL floatValue_, const struct Nk__Color_ *colorValue_, OBNC_REAL vecX_, OBNC_REAL vecY_, int intValue_)
 {
 	struct nk_style *style_;
 	struct nk_style_text *text_;
@@ -2604,7 +2604,7 @@ void Nuklear__StyleConfigApply_(Nuklear__Context_ context_, OBNC_INTEGER section
 }
 
 /* Style configurator accessors for the official configurator UI */
-void Nuklear__StyleConfigGetFloat_(Nuklear__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL *out_)
+void Nk__StyleConfigGetFloat_(Nk__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL *out_)
 {
 	float value_; int found_;
 	struct nk_style *s_;
@@ -2764,7 +2764,7 @@ void Nuklear__StyleConfigGetFloat_(Nuklear__Context_ context_, OBNC_INTEGER sect
 	*out_ = found_ ? (OBNC_REAL) value_ : 0.0;
 }
 
-void Nuklear__StyleConfigGetVec2_(Nuklear__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL *x_, OBNC_REAL *y_)
+void Nk__StyleConfigGetVec2_(Nk__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL *x_, OBNC_REAL *y_)
 {
 	struct nk_vec2 v_; int found_;
 	struct nk_style *s_;
@@ -2816,7 +2816,7 @@ void Nuklear__StyleConfigGetVec2_(Nuklear__Context_ context_, OBNC_INTEGER secti
 	*y_ = found_ ? (OBNC_REAL) v_.y : 0.0;
 }
 
-void Nuklear__StyleConfigGetColorField_(Nuklear__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, struct Nuklear__Color_ *out_, const OBNC_Td *out_td)
+void Nk__StyleConfigGetColorField_(Nk__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, struct Nk__Color_ *out_, const OBNC_Td *out_td)
 {
 	struct nk_color c_; int found_;
 	struct nk_style *s_;
@@ -3021,7 +3021,7 @@ void Nuklear__StyleConfigGetColorField_(Nuklear__Context_ context_, OBNC_INTEGER
 	}
 }
 
-void Nuklear__StyleConfigGetInt_(Nuklear__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_INTEGER *out_)
+void Nk__StyleConfigGetInt_(Nk__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_INTEGER *out_)
 {
 	int value_; int found_;
 	struct nk_style *s_;
@@ -3098,7 +3098,7 @@ static struct nk_style_window_header *styleHeaderFor_(struct nk_style *s_, int s
 	return section_ == 36 ? &s_->window.header : NULL;
 }
 
-void Nuklear__StyleConfigApplyNested_(Nuklear__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL floatValue_, const struct Nuklear__Color_ *colorValue_, OBNC_REAL vecX_, OBNC_REAL vecY_, OBNC_INTEGER intValue_)
+void Nk__StyleConfigApplyNested_(Nk__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL floatValue_, const struct Nk__Color_ *colorValue_, OBNC_REAL vecX_, OBNC_REAL vecY_, OBNC_INTEGER intValue_)
 {
 	struct nk_style *s_;
 	struct nk_style_button *b_;
@@ -3199,7 +3199,7 @@ void Nuklear__StyleConfigApplyNested_(Nuklear__Context_ context_, OBNC_INTEGER s
 	}
 }
 
-void Nuklear__StyleConfigGetNested_(Nuklear__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL *floatOut_, struct Nuklear__Color_ *colorOut_, const OBNC_Td *color_td, OBNC_REAL *vecX_, OBNC_REAL *vecY_, OBNC_INTEGER *intOut_)
+void Nk__StyleConfigGetNested_(Nk__Context_ context_, OBNC_INTEGER section_, OBNC_INTEGER field_, OBNC_REAL *floatOut_, struct Nk__Color_ *colorOut_, const OBNC_Td *color_td, OBNC_REAL *vecX_, OBNC_REAL *vecY_, OBNC_INTEGER *intOut_)
 {
 	struct nk_style *s_;
 	struct nk_style_button *b_;
@@ -3308,17 +3308,17 @@ void Nuklear__StyleConfigGetNested_(Nuklear__Context_ context_, OBNC_INTEGER sec
 static nk_plugin_filter editFilter_(OBNC_INTEGER filter_)
 {
 	switch (filter_) {
-	case Nuklear__FilterAscii_: return nk_filter_ascii;
-	case Nuklear__FilterFloat_: return nk_filter_float;
-	case Nuklear__FilterDecimal_: return nk_filter_decimal;
-	case Nuklear__FilterHex_: return nk_filter_hex;
-	case Nuklear__FilterOct_: return nk_filter_oct;
-	case Nuklear__FilterBinary_: return nk_filter_binary;
+	case Nk__FilterAscii_: return nk_filter_ascii;
+	case Nk__FilterFloat_: return nk_filter_float;
+	case Nk__FilterDecimal_: return nk_filter_decimal;
+	case Nk__FilterHex_: return nk_filter_hex;
+	case Nk__FilterOct_: return nk_filter_oct;
+	case Nk__FilterBinary_: return nk_filter_binary;
 	default: return nk_filter_default;
 	}
 }
 
-unsigned OBNC_INTEGER Nuklear__EditStringFiltered_(Nuklear__Context_ context_, unsigned OBNC_INTEGER flags_, char buffer_[], OBNC_INTEGER buffer_len, OBNC_INTEGER filter_)
+unsigned OBNC_INTEGER Nk__EditStringFiltered_(Nk__Context_ context_, unsigned OBNC_INTEGER flags_, char buffer_[], OBNC_INTEGER buffer_len, OBNC_INTEGER filter_)
 {
 	int length_;
 	unsigned OBNC_INTEGER result_;
@@ -3333,7 +3333,7 @@ unsigned OBNC_INTEGER Nuklear__EditStringFiltered_(Nuklear__Context_ context_, u
 	return result_;
 }
 
-unsigned OBNC_INTEGER Nuklear__EditStringZeroTerminated_(Nuklear__Context_ context_, unsigned OBNC_INTEGER flags_, char buffer_[], OBNC_INTEGER buffer_len, OBNC_INTEGER filter_)
+unsigned OBNC_INTEGER Nk__EditStringZeroTerminated_(Nk__Context_ context_, unsigned OBNC_INTEGER flags_, char buffer_[], OBNC_INTEGER buffer_len, OBNC_INTEGER filter_)
 {
 	if (ctx_(context_) == NULL || buffer_len <= 0) return 0;
 	return (unsigned OBNC_INTEGER) nk_edit_string_zero_terminated(
@@ -3342,7 +3342,7 @@ unsigned OBNC_INTEGER Nuklear__EditStringZeroTerminated_(Nuklear__Context_ conte
 }
 
 
-int Nuklear__ButtonSymbol_(Nuklear__Context_ context_, OBNC_INTEGER symbol_)
+int Nk__ButtonSymbol_(Nk__Context_ context_, OBNC_INTEGER symbol_)
 {
 	return ctx_(context_) != NULL && nk_button_symbol(ctx_(context_), (enum nk_symbol_type) symbol_) ? 1 : 0;
 }

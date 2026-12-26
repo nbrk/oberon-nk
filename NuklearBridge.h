@@ -3,26 +3,26 @@
 
 #include <obnc/OBNC.h>
 
-typedef struct Nuklear__ContextDesc_ *Nuklear__Context_;
-typedef struct Nuklear__FontDesc_ *Nuklear__Font_;
-typedef struct Nuklear__AtlasDesc_ *Nuklear__Atlas_;
+typedef struct Nk__ContextDesc_ *Nk__Context_;
+typedef struct Nk__FontDesc_ *Nk__Font_;
+typedef struct Nk__AtlasDesc_ *Nk__Atlas_;
 
-typedef struct Nuklear__Metrics_ {
+typedef struct Nk__Metrics_ {
 	OBNC_INTEGER allocated_, needed_, calls_;
-} Nuklear__Metrics_;
+} Nk__Metrics_;
 
-void *NuklearContextRaw(Nuklear__Context_ context_);
-void *NuklearFontRaw(Nuklear__Font_ font_);
-void *NuklearAtlasRaw(Nuklear__Atlas_ atlas_);
+void *NuklearContextRaw(Nk__Context_ context_);
+void *NuklearFontRaw(Nk__Font_ font_);
+void *NuklearAtlasRaw(Nk__Atlas_ atlas_);
 void *NuklearWindowRaw(void);
 
-Nuklear__Context_ NuklearContextFromRaw(void *context_);
-Nuklear__Font_ NuklearFontFromRaw(void *font_);
-Nuklear__Atlas_ NuklearAtlasFromRaw(void *atlas_);
-void NuklearInvalidateContext(Nuklear__Context_ context_);
+Nk__Context_ NuklearContextFromRaw(void *context_);
+Nk__Font_ NuklearFontFromRaw(void *font_);
+Nk__Atlas_ NuklearAtlasFromRaw(void *atlas_);
+void NuklearInvalidateContext(Nk__Context_ context_);
 
-void NuklearRenderFrame(Nuklear__Context_ context_, OBNC_INTEGER antiAliasing_);
-void NuklearGetMemoryMetrics(Nuklear__Context_ context_, Nuklear__Metrics_ *metrics_);
+void NuklearRenderFrame(Nk__Context_ context_, OBNC_INTEGER antiAliasing_);
+void NuklearGetMemoryMetrics(Nk__Context_ context_, Nk__Metrics_ *metrics_);
 
 void NuklearRegisterContext(void *context_);
 void NuklearUnregisterContext(void *context_);

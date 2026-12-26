@@ -1,14 +1,14 @@
 MODULE NuklearTest;
 
-  IMPORT SDL3, Nuklear, NuklearSDL3, Out;
+  IMPORT SDL3, Nk, NuklearSDL3, Out;
 
   VAR window, renderer, surface: SDL3.Object;
-      ctx: Nuklear.Context;
-      atlas: Nuklear.Atlas;
-      font: Nuklear.Font;
+      ctx: Nk.Context;
+      atlas: Nk.Atlas;
+      font: Nk.Font;
       event: SDL3.Event;
-      bounds: Nuklear.Rect;
-      color, bg: Nuklear.Color;
+      bounds: Nk.Rect;
+      color, bg: Nk.Color;
       ok: BOOLEAN;
       active, selected, changed, found: BOOLEAN;
       i, j: INTEGER;
@@ -16,12 +16,12 @@ MODULE NuklearTest;
       text: ARRAY 64 OF CHAR;
       pixels: SDL3.Handle;
 
-  PROCEDURE FillBounds*(VAR rect: Nuklear.Rect; px, py, pw, ph: REAL);
+  PROCEDURE FillBounds*(VAR rect: Nk.Rect; px, py, pw, ph: REAL);
   BEGIN
     rect.x := px; rect.y := py; rect.w := pw; rect.h := ph
   END FillBounds;
 
-  PROCEDURE SetColor*(VAR c: Nuklear.Color; red, green, blue, alpha: INTEGER);
+  PROCEDURE SetColor*(VAR c: Nk.Color; red, green, blue, alpha: INTEGER);
   BEGIN
     c.r := red; c.g := green; c.b := blue; c.a := alpha
   END SetColor;
@@ -36,20 +36,20 @@ MODULE NuklearTest;
 
     ctx := NuklearSDL3.New(window, renderer);
     ASSERT(ctx # NIL);
-    Nuklear.SetDisplaySize(ctx, 320.0, 240.0);
-    Nuklear.StyleSetTheme(ctx, Nuklear.ThemeDark);
+    Nk.SetDisplaySize(ctx, 320.0, 240.0);
+    Nk.StyleSetTheme(ctx, Nk.ThemeDark);
 
     atlas := NuklearSDL3.FontStashBegin(ctx);
     ASSERT(atlas # NIL);
-    font := Nuklear.AtlasAddFromFile(atlas,
+    font := Nk.AtlasAddFromFile(atlas,
       "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15.0,
-      Nuklear.GlyphCyrillic);
+      Nk.GlyphCyrillic);
     ASSERT(font # NIL);
     NuklearSDL3.FontStashEnd(ctx);
-    Nuklear.StyleSetFont(ctx, font);
-    ASSERT(Nuklear.FontHeight(font) > 0.0);
+    Nk.StyleSetFont(ctx, font);
+    ASSERT(Nk.FontHeight(font) > 0.0);
 
-    Nuklear.InputBegin(ctx);
+    Nk.InputBegin(ctx);
     NEW(event);
     event.type := SDL3.EventMouseMotion;
     SDL3.WindowID(window, event.windowID);
@@ -73,64 +73,64 @@ MODULE NuklearTest;
     ASSERT(NuklearSDL3.HandleEvent(ctx, event));
 
     FillBounds(bounds, 20.0, 20.0, 260.0, 190.0);
-    ASSERT(Nuklear.Begin(ctx, "Тест Nuklear", bounds,
-      Nuklear.WindowBorder + Nuklear.WindowMovable +
-      Nuklear.WindowTitle + Nuklear.WindowNoScrollbar));
+    ASSERT(Nk.Begin(ctx, "Тест Nuklear", bounds,
+      Nk.WindowBorder + Nk.WindowMovable +
+      Nk.WindowTitle + Nk.WindowNoScrollbar));
 
-    Nuklear.LayoutRowDynamic(ctx, 26.0, 1);
-    Nuklear.Label(ctx, "Привет, Оберон!", Nuklear.TextLeft);
-    ASSERT(Nuklear.MeasureText(ctx, "Привет") > 0.0);
+    Nk.LayoutRowDynamic(ctx, 26.0, 1);
+    Nk.Label(ctx, "Привет, Оберон!", Nk.TextLeft);
+    ASSERT(Nk.MeasureText(ctx, "Привет") > 0.0);
 
-    Nuklear.LayoutRowDynamic(ctx, 28.0, 2);
-    changed := Nuklear.ButtonLabel(ctx, "Нажми");
+    Nk.LayoutRowDynamic(ctx, 28.0, 2);
+    changed := Nk.ButtonLabel(ctx, "Нажми");
     active := TRUE;
-    changed := Nuklear.CheckboxLabel(ctx, "Флажок", active);
+    changed := Nk.CheckboxLabel(ctx, "Флажок", active);
     ASSERT(active);
 
-    Nuklear.LayoutRowDynamic(ctx, 24.0, 1);
-    ASSERT(Nuklear.OptionLabel(ctx, "Опция", TRUE));
+    Nk.LayoutRowDynamic(ctx, 24.0, 1);
+    ASSERT(Nk.OptionLabel(ctx, "Опция", TRUE));
 
-    Nuklear.LayoutRowDynamic(ctx, 26.0, 1);
+    Nk.LayoutRowDynamic(ctx, 26.0, 1);
     value := 5;
-    changed := Nuklear.SliderInt(ctx, 0, value, 10, 1);
+    changed := Nk.SliderInt(ctx, 0, value, 10, 1);
     ASSERT(value = 5);
     current := 3;
-    changed := Nuklear.Progress(ctx, current, 10, FALSE);
+    changed := Nk.Progress(ctx, current, 10, FALSE);
 
-    Nuklear.LayoutRowDynamic(ctx, 28.0, 1);
+    Nk.LayoutRowDynamic(ctx, 28.0, 1);
     value := 42;
-    changed := Nuklear.PropertyInt(ctx, "Число", 0, value, 100, 1, 0.5);
+    changed := Nk.PropertyInt(ctx, "Число", 0, value, 100, 1, 0.5);
     ASSERT(value = 42);
 
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 1);
+    Nk.LayoutRowDynamic(ctx, 30.0, 1);
     text := "Редактируемый текст";
-    changed := Nuklear.EditString(ctx, Nuklear.EditField, text) # {};
+    changed := Nk.EditString(ctx, Nk.EditField, text) # {};
 
-    Nuklear.LayoutRowDynamic(ctx, 24.0, 1);
-    value := Nuklear.ComboSeparator(ctx, "Один#Два#Три", "#",
+    Nk.LayoutRowDynamic(ctx, 24.0, 1);
+    value := Nk.ComboSeparator(ctx, "Один#Два#Три", "#",
       0, 3, 20, 180.0, 100.0);
     ASSERT(value = 0);
 
-    Nuklear.LayoutRowDynamic(ctx, 28.0, 2);
+    Nk.LayoutRowDynamic(ctx, 28.0, 2);
     selected := FALSE;
-    changed := Nuklear.SelectableLabel(ctx, "Выбираемо", Nuklear.TextLeft,
+    changed := Nk.SelectableLabel(ctx, "Выбираемо", Nk.TextLeft,
       selected);
 
     SetColor(bg, 20, 28, 48, 255);
     SetColor(color, 255, 180, 60, 255);
-    Nuklear.StyleSetColor(ctx, Nuklear.ColorButton, color);
-    changed := Nuklear.StylePushColor(ctx, Nuklear.ColorText, bg);
-    changed := Nuklear.StylePopColor(ctx);
+    Nk.StyleSetColor(ctx, Nk.ColorButton, color);
+    changed := Nk.StylePushColor(ctx, Nk.ColorText, bg);
+    changed := Nk.StylePopColor(ctx);
     FillBounds(bounds, 10.0, 100.0, 80.0, 40.0);
-    Nuklear.CanvasFillRect(ctx, bounds, 4.0, color);
-    Nuklear.CanvasStrokeRect(ctx, bounds, 4.0, 2.0, bg);
+    Nk.CanvasFillRect(ctx, bounds, 4.0, color);
+    Nk.CanvasStrokeRect(ctx, bounds, 4.0, 2.0, bg);
 
-    Nuklear.End(ctx);
-    Nuklear.InputEnd(ctx);
+    Nk.End(ctx);
+    Nk.InputEnd(ctx);
 
     SDL3.SetRenderDrawColor(renderer, 0, 0, 0, 255, ok); ASSERT(ok);
     SDL3.RenderClear(renderer, ok); ASSERT(ok);
-    NuklearSDL3.Render(ctx, Nuklear.AntiAliasingOn);
+    NuklearSDL3.Render(ctx, Nk.AntiAliasingOn);
     NuklearSDL3.UpdateTextInput(ctx);
     SDL3.RenderPresent(renderer, ok); ASSERT(ok);
     NuklearSDL3.MemoryMetrics(ctx, allocated, needed, calls);

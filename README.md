@@ -5,13 +5,13 @@ SDL3 and the SDL3 renderer backend from the `oberon-sdl3` bindings.
 
 ## Modules
 
-- `Nuklear` — immediate-mode API: input, windows, layout, widgets, canvas
+- `Nk` — immediate-mode API: input, windows, layout, widgets, canvas
   primitives, styles, fonts and UTF-8 text measurement.
 - `NuklearSDL3` — SDL3 integration: context lifecycle, event translation,
   rendering, text-input activation, font atlas baking and memory metrics.
 
-`Nuklear.Context`, `Nuklear.Font` and `Nuklear.Atlas` are opaque handles.
-`Nuklear.Rect`, `Nuklear.Vec2` and `Nuklear.Color` are public value types.
+`Nk.Context`, `Nk.Font` and `Nk.Atlas` are opaque handles.
+`Nk.Rect`, `Nk.Vec2` and `Nk.Color` are public value types.
 Widget calls accept `ARRAY OF CHAR` UTF-8 strings and write edited text back to
 the supplied buffer.
 
@@ -46,15 +46,15 @@ Initialize SDL3, create a window and renderer, then create the Nuklear context:
 
 ```oberon
 ctx := NuklearSDL3.New(window, renderer);
-Nuklear.SetDisplaySize(ctx, 800.0, 600.0);
+Nk.SetDisplaySize(ctx, 800.0, 600.0);
 
 atlas := NuklearSDL3.FontStashBegin(ctx);
-font := Nuklear.AtlasAddFromFile(atlas, "font.ttf", 16.0,
-                                 Nuklear.GlyphCyrillic);
+font := Nk.AtlasAddFromFile(atlas, "font.ttf", 16.0,
+                            Nk.GlyphCyrillic);
 NuklearSDL3.FontStashEnd(ctx);
-Nuklear.StyleSetFont(ctx, font);
+Nk.StyleSetFont(ctx, font);
 
-Nuklear.InputBegin(ctx);
+Nk.InputBegin(ctx);
 WHILE running DO
   SDL.PollEvent(event);
   WHILE event # NIL DO
@@ -62,14 +62,14 @@ WHILE running DO
     event := NIL; SDL.PollEvent(event)
   END;
 
-  IF Nuklear.Begin(ctx, "Window", bounds,
-                   Nuklear.WindowBorder + Nuklear.WindowTitle) THEN
-    Nuklear.LayoutRowDynamic(ctx, 28.0, 1);
-    IF Nuklear.ButtonLabel(ctx, "OK") THEN (* ... *) END
+  IF Nk.Begin(ctx, "Window", bounds,
+              Nk.WindowBorder + Nk.WindowTitle) THEN
+    Nk.LayoutRowDynamic(ctx, 28.0, 1);
+    IF Nk.ButtonLabel(ctx, "OK") THEN (* ... *) END
   END;
-  Nuklear.End(ctx);
+  Nk.End(ctx);
 
-  NuklearSDL3.Render(ctx, Nuklear.AntiAliasingOn);
+  NuklearSDL3.Render(ctx, Nk.AntiAliasingOn);
   NuklearSDL3.UpdateTextInput(ctx);
   SDL.RenderPresent(renderer)
 END;
@@ -77,7 +77,7 @@ END;
 NuklearSDL3.Shutdown(ctx);
 ```
 
-Call `Nuklear.InputBegin` before processing events and `Nuklear.InputEnd` after
+Call `Nk.InputBegin` before processing events and `Nk.InputEnd` after
 building the frame, before `NuklearSDL3.Render`. Call `NuklearSDL3.Shutdown`
 before destroying the SDL renderer and window; `Font` and `Atlas` handles are
 valid only until shutdown.

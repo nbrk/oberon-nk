@@ -1,26 +1,26 @@
 MODULE DemoSmoke;
 
-  IMPORT SDL, Nuklear, NuklearSDL3, Out;
+  IMPORT SDL, Nk, NuklearSDL3, Out;
 
   VAR window, renderer: SDL.Object;
-      ctx: Nuklear.Context;
-      atlas: Nuklear.Atlas;
-      font: Nuklear.Font;
+      ctx: Nk.Context;
+      atlas: Nk.Atlas;
+      font: Nk.Font;
       event: SDL.Event;
       active: BOOLEAN;
-      bounds: Nuklear.Rect;
-      groupBounds, localBounds: Nuklear.Rect;
-      color, c2: Nuklear.Color;
-      cf: Nuklear.ColorF;
+      bounds: Nk.Rect;
+      groupBounds, localBounds: Nk.Rect;
+      color, c2: Nk.Color;
+      cf: Nk.ColorF;
       s: ARRAY 64 OF CHAR;
       i, allocated, needed, calls: INTEGER;
 
-  PROCEDURE Fill*(VAR rect: Nuklear.Rect; x, y, w, h: REAL);
+  PROCEDURE Fill*(VAR rect: Nk.Rect; x, y, w, h: REAL);
   BEGIN
     rect.x := x; rect.y := y; rect.w := w; rect.h := h
   END Fill;
 
-  PROCEDURE Col*(VAR c: Nuklear.Color; r, g, b, a: INTEGER);
+  PROCEDURE Col*(VAR c: Nk.Color; r, g, b, a: INTEGER);
   BEGIN
     c.r := r; c.g := g; c.b := b; c.a := a
   END Col;
@@ -31,92 +31,92 @@ MODULE DemoSmoke;
       SDL.WindowResizable, window, renderer);
     ctx := NuklearSDL3.New(window, renderer);
     ASSERT(ctx # NIL);
-    Nuklear.SetDisplaySize(ctx, 800.0, 600.0);
+    Nk.SetDisplaySize(ctx, 800.0, 600.0);
     atlas := NuklearSDL3.FontStashBegin(ctx);
     ASSERT(atlas # NIL);
-    font := Nuklear.AtlasAddFromFile(atlas,
+    font := Nk.AtlasAddFromFile(atlas,
       "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16.0,
-      Nuklear.GlyphCyrillic);
+      Nk.GlyphCyrillic);
     ASSERT(font # NIL);
     NuklearSDL3.FontStashEnd(ctx);
-    Nuklear.StyleSetFont(ctx, font);
+    Nk.StyleSetFont(ctx, font);
 
     Col(color, 255, 180, 60, 255);
-    Nuklear.InputBegin(ctx);
+    Nk.InputBegin(ctx);
     NEW(event);
     event.type := SDL.EventMouseMotion;
     event.windowID := SDL.WindowID(window);
     event.x := 120.0; event.y := 120.0;
     IF NuklearSDL3.HandleEvent(ctx, event) THEN END;
-    Nuklear.InputEnd(ctx);
+    Nk.InputEnd(ctx);
 
     Fill(bounds, 10.0, 10.0, 400.0, 600.0);
-    ASSERT(Nuklear.Begin(ctx, "Overview", bounds,
-      Nuklear.WindowTitle + Nuklear.WindowBorder + Nuklear.WindowMovable +
-      Nuklear.WindowScalable + Nuklear.WindowMinimizable));
-    Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-    ASSERT(Nuklear.TreePush(ctx, Nuklear.TreeTab, "Widgets", TRUE, 1));
-    Nuklear.LayoutRowDynamic(ctx, 30.0, 2);
+    ASSERT(Nk.Begin(ctx, "Overview", bounds,
+      Nk.WindowTitle + Nk.WindowBorder + Nk.WindowMovable +
+      Nk.WindowScalable + Nk.WindowMinimizable));
+    Nk.LayoutRowDynamic(ctx, 25.0, 1);
+    ASSERT(Nk.TreePush(ctx, Nk.TreeTab, "Widgets", TRUE, 1));
+    Nk.LayoutRowDynamic(ctx, 30.0, 2);
     active := TRUE;
-    IF Nuklear.CheckboxLabel(ctx, "check", active) THEN END;
-    IF Nuklear.OptionLabel(ctx, "option", TRUE) THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 25.0, 2);
+    IF Nk.CheckboxLabel(ctx, "check", active) THEN END;
+    IF Nk.OptionLabel(ctx, "option", TRUE) THEN END;
+    Nk.LayoutRowDynamic(ctx, 25.0, 2);
     i := 5;
-    IF Nuklear.SliderInt(ctx, 0, i, 10, 1) THEN END;
-    IF Nuklear.KnobInt(ctx, 0, i, 10, 1, Nuklear.HeadingDown, 60.0) THEN END;
-    Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-    IF Nuklear.LinkLabel(ctx, "link", Nuklear.TextLeft) THEN END;
-    Nuklear.RuleHorizontal(ctx, color, TRUE);
-    Nuklear.TreePop(ctx);
-    Nuklear.LayoutRowDynamic(ctx, 120.0, 1);
-    IF Nuklear.ChartBegin(ctx, Nuklear.ChartLines, 8, -1.0, 1.0) THEN
+    IF Nk.SliderInt(ctx, 0, i, 10, 1) THEN END;
+    IF Nk.KnobInt(ctx, 0, i, 10, 1, Nk.HeadingDown, 60.0) THEN END;
+    Nk.LayoutRowDynamic(ctx, 25.0, 1);
+    IF Nk.LinkLabel(ctx, "link", Nk.TextLeft) THEN END;
+    Nk.RuleHorizontal(ctx, color, TRUE);
+    Nk.TreePop(ctx);
+    Nk.LayoutRowDynamic(ctx, 120.0, 1);
+    IF Nk.ChartBegin(ctx, Nk.ChartLines, 8, -1.0, 1.0) THEN
       FOR i := 0 TO 7 DO
-        IF Nuklear.ChartPush(ctx, 0.5) # {} THEN END
+        IF Nk.ChartPush(ctx, 0.5) # {} THEN END
       END;
-      Nuklear.ChartEnd(ctx)
+      Nk.ChartEnd(ctx)
     END;
-    Nuklear.LayoutRowDynamic(ctx, 100.0, 1);
-    IF Nuklear.ComboBeginColor(ctx, color, 200.0, 200.0) THEN
-      Nuklear.LayoutRowDynamic(ctx, 80.0, 1);
+    Nk.LayoutRowDynamic(ctx, 100.0, 1);
+    IF Nk.ComboBeginColor(ctx, color, 200.0, 200.0) THEN
+      Nk.LayoutRowDynamic(ctx, 80.0, 1);
       Col(c2, 10, 20, 30, 255);
-      Nuklear.ColorToColorF(c2, cf);
-      Nuklear.ColorPicker(ctx, cf, Nuklear.ColorFormatRGB, cf);
-      Nuklear.ColorFFromColor(cf, c2);
-      Nuklear.ComboEnd(ctx)
+      Nk.ColorToColorF(c2, cf);
+      Nk.ColorPicker(ctx, cf, Nk.ColorFormatRGB, cf);
+      Nk.ColorFFromColor(cf, c2);
+      Nk.ComboEnd(ctx)
     END;
-    Nuklear.LayoutRowDynamic(ctx, 40.0, 2);
-    IF Nuklear.EditStringFiltered(ctx, Nuklear.EditSimple, s,
-      Nuklear.FilterDefault) # {} THEN END;
-    IF Nuklear.ContextualItemLabel(ctx, "item", Nuklear.TextLeft) THEN END;
+    Nk.LayoutRowDynamic(ctx, 40.0, 2);
+    IF Nk.EditStringFiltered(ctx, Nk.EditSimple, s,
+      Nk.FilterDefault) # {} THEN END;
+    IF Nk.ContextualItemLabel(ctx, "item", Nk.TextLeft) THEN END;
     Fill(bounds, 20.0, 20.0, 80.0, 40.0);
-    Nuklear.CanvasFillRect(ctx, bounds, 4.0, c2);
-    Nuklear.CanvasStrokeArc(ctx, 50.0, 50.0, 20.0, 0.0, 3.14, 2.0, c2);
-    Nuklear.End(ctx);
+    Nk.CanvasFillRect(ctx, bounds, 4.0, c2);
+    Nk.CanvasStrokeArc(ctx, 50.0, 50.0, 20.0, 0.0, 3.14, 2.0, c2);
+    Nk.End(ctx);
 
     (* A group must report its outer bounds after GroupEndBounds. *)
     Fill(bounds, 10.0, 10.0, 300.0, 300.0);
-    ASSERT(Nuklear.Begin(ctx, "GroupBounds", bounds,
-      Nuklear.WindowBorder + Nuklear.WindowNoScrollbar));
-    Nuklear.LayoutSpaceBegin(ctx, Nuklear.LayoutStatic, 200.0, 1);
+    ASSERT(Nk.Begin(ctx, "GroupBounds", bounds,
+      Nk.WindowBorder + Nk.WindowNoScrollbar));
+    Nk.LayoutSpaceBegin(ctx, Nk.LayoutStatic, 200.0, 1);
     Fill(bounds, 20.0, 30.0, 180.0, 120.0);
-    Nuklear.LayoutSpacePush(ctx, bounds);
-    ASSERT(Nuklear.GroupBegin(ctx, "Node", Nuklear.WindowMovable +
-      Nuklear.WindowNoScrollbar + Nuklear.WindowBorder +
-      Nuklear.WindowTitle));
-    Nuklear.LayoutRowDynamic(ctx, 25.0, 1);
-    IF Nuklear.ButtonLabel(ctx, "node") THEN END;
-    Nuklear.GroupEndBounds(ctx, groupBounds);
-    Nuklear.LayoutSpaceRectToLocal(ctx, groupBounds, localBounds);
+    Nk.LayoutSpacePush(ctx, bounds);
+    ASSERT(Nk.GroupBegin(ctx, "Node", Nk.WindowMovable +
+      Nk.WindowNoScrollbar + Nk.WindowBorder +
+      Nk.WindowTitle));
+    Nk.LayoutRowDynamic(ctx, 25.0, 1);
+    IF Nk.ButtonLabel(ctx, "node") THEN END;
+    Nk.GroupEndBounds(ctx, groupBounds);
+    Nk.LayoutSpaceRectToLocal(ctx, groupBounds, localBounds);
     ASSERT(localBounds.w > 0.0);
     ASSERT(localBounds.h > 0.0);
     ASSERT(localBounds.w <= 180.5);
     ASSERT(localBounds.h <= 120.5);
-    Nuklear.LayoutSpaceEnd(ctx);
-    Nuklear.End(ctx);
+    Nk.LayoutSpaceEnd(ctx);
+    Nk.End(ctx);
 
     SDL.SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL.RenderClear(renderer);
-    NuklearSDL3.Render(ctx, Nuklear.AntiAliasingOn);
+    NuklearSDL3.Render(ctx, Nk.AntiAliasingOn);
     NuklearSDL3.UpdateTextInput(ctx);
     SDL.RenderPresent(renderer);
     NuklearSDL3.MemoryMetrics(ctx, allocated, needed, calls);

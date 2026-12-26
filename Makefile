@@ -17,7 +17,7 @@ CPPFLAGS += -I$(OBNC_INCLUDEDIR) -I. -I$(SDL3_DIR) $(SDL_CFLAGS)
 IMPORT_ENV = OBNC_IMPORT_PATH="$(abspath $(SDL3_DIR))"
 
 ARCHIVE := libnuklear.a
-MODULES := Nuklear NuklearSDL3
+MODULES := Nk NuklearSDL3
 OBNC_OBJECTS :=
 C_OBJECTS := .obnc/Nuklear-impl.o .obnc/NuklearSDL3-impl.o
 SDL3_ARCHIVE := $(SDL3_DIR)/libsdl3.a
@@ -43,13 +43,13 @@ $(SDL3_ARCHIVE):
 $(ARCHIVE): $(C_OBJECTS) $(OBNC_OBJECTS)
 	$(AR) rcs $@ $^
 
-.obnc/Nuklear.h .obnc/Nuklear.c &: Nuklear.obn | .obnc-dir
-	$(OBNC_COMPILE) Nuklear.obn
+.obnc/Nk.h .obnc/Nk.c &: Nk.obn | .obnc-dir
+	$(OBNC_COMPILE) Nk.obn
 
-.obnc/NuklearSDL3.h .obnc/NuklearSDL3.c &: NuklearSDL3.obn .obnc/Nuklear.h | .obnc-dir
+.obnc/NuklearSDL3.h .obnc/NuklearSDL3.c &: NuklearSDL3.obn .obnc/Nk.h | .obnc-dir
 	$(IMPORT_ENV) $(OBNC_COMPILE) NuklearSDL3.obn
 
-.obnc/Nuklear-impl.o: Nuklear.c NuklearBridge.h NuklearConfig.h vendor/nuklear/nuklear.h vendor/nuklear/nuklear_sdl3_renderer.h .obnc/Nuklear.h | .obnc-dir
+.obnc/Nuklear-impl.o: Nuklear.c NuklearBridge.h NuklearConfig.h vendor/nuklear/nuklear.h vendor/nuklear/nuklear_sdl3_renderer.h .obnc/Nk.h | .obnc-dir
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
 .obnc/NuklearSDL3-impl.o: NuklearSDL3.c NuklearBridge.h $(SDL3_DIR)/SDL3Interop.h vendor/nuklear/nuklear.h vendor/nuklear/nuklear_sdl3_renderer.h .obnc/NuklearSDL3.h | .obnc-dir
@@ -58,7 +58,7 @@ $(ARCHIVE): $(C_OBJECTS) $(OBNC_OBJECTS)
 .obnc/%.c: tests/%.obn | .obnc-dir
 	$(IMPORT_ENV) $(OBNC_COMPILE) -e $<
 
-.obnc/NuklearDemo.c: examples/NuklearDemo.obn .obnc/Nuklear.h .obnc/NuklearSDL3.h | .obnc-dir
+.obnc/NuklearDemo.c: examples/NuklearDemo.obn .obnc/Nk.h .obnc/NuklearSDL3.h | .obnc-dir
 	$(IMPORT_ENV) $(OBNC_COMPILE) -e $<
 
 .obnc/%.o: .obnc/%.c | .obnc-dir

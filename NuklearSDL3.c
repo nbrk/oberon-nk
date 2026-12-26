@@ -15,11 +15,11 @@
 
 void NuklearSDL3__Init(void)
 {
-	Nuklear__Init();
+	Nk__Init();
 	SDL3__Init();
 }
 
-static struct nk_context *ctxOf_(Nuklear__Context_ context_)
+static struct nk_context *ctxOf_(Nk__Context_ context_)
 {
 	return (struct nk_context *) NuklearContextRaw(context_);
 }
@@ -92,7 +92,7 @@ static SDL_Event makeNativeEvent_(SDL3__Event_ event_)
 	return result_;
 }
 
-Nuklear__Context_ NuklearSDL3__New_(SDL3__Object_ window_, SDL3__Object_ renderer_)
+Nk__Context_ NuklearSDL3__New_(SDL3__Object_ window_, SDL3__Object_ renderer_)
 {
 	SDL_Window *windowNative_;
 	SDL_Renderer *rendererNative_;
@@ -109,7 +109,7 @@ Nuklear__Context_ NuklearSDL3__New_(SDL3__Object_ window_, SDL3__Object_ rendere
 	}
 	NuklearRegisterContext(context_);
 	{
-		Nuklear__Context_ result_;
+		Nk__Context_ result_;
 		result_ = NuklearContextFromRaw(context_);
 		if (result_ == NULL) {
 			NuklearUnregisterContext(context_);
@@ -119,7 +119,7 @@ Nuklear__Context_ NuklearSDL3__New_(SDL3__Object_ window_, SDL3__Object_ rendere
 	}
 }
 
-void NuklearSDL3__Shutdown_(Nuklear__Context_ *context_)
+void NuklearSDL3__Shutdown_(Nk__Context_ *context_)
 {
 	struct nk_context *native_;
 
@@ -135,7 +135,7 @@ void NuklearSDL3__Shutdown_(Nuklear__Context_ *context_)
 	*context_ = NULL;
 }
 
-int NuklearSDL3__HandleEvent_(Nuklear__Context_ context_, SDL3__Event_ event_)
+int NuklearSDL3__HandleEvent_(Nk__Context_ context_, SDL3__Event_ event_)
 {
 	SDL_Event nativeEvent_;
 	struct nk_context *nativeContext_;
@@ -170,21 +170,21 @@ int NuklearSDL3__HandleEvent_(Nuklear__Context_ context_, SDL3__Event_ event_)
 	return nk_sdl_handle_event(nativeContext_, &nativeEvent_) ? 1 : 0;
 }
 
-void NuklearSDL3__Render_(Nuklear__Context_ context_, OBNC_INTEGER antiAliasing_)
+void NuklearSDL3__Render_(Nk__Context_ context_, OBNC_INTEGER antiAliasing_)
 {
 	if (ctxOf_(context_) != NULL) {
 		nk_sdl_render(ctxOf_(context_), (enum nk_anti_aliasing) antiAliasing_);
 	}
 }
 
-void NuklearSDL3__UpdateTextInput_(Nuklear__Context_ context_)
+void NuklearSDL3__UpdateTextInput_(Nk__Context_ context_)
 {
 	if (ctxOf_(context_) != NULL) {
 		nk_sdl_update_TextInput(ctxOf_(context_));
 	}
 }
 
-Nuklear__Atlas_ NuklearSDL3__FontStashBegin_(Nuklear__Context_ context_)
+Nk__Atlas_ NuklearSDL3__FontStashBegin_(Nk__Context_ context_)
 {
 	struct nk_font_atlas *atlas_;
 
@@ -195,16 +195,16 @@ Nuklear__Atlas_ NuklearSDL3__FontStashBegin_(Nuklear__Context_ context_)
 	return atlas_ == NULL ? NULL : NuklearAtlasFromRaw(atlas_);
 }
 
-void NuklearSDL3__FontStashEnd_(Nuklear__Context_ context_)
+void NuklearSDL3__FontStashEnd_(Nk__Context_ context_)
 {
 	if (ctxOf_(context_) != NULL) {
 		nk_sdl_font_stash_end(ctxOf_(context_));
 	}
 }
 
-void NuklearSDL3__MemoryMetrics_(Nuklear__Context_ context_, OBNC_INTEGER *allocated_, OBNC_INTEGER *needed_, OBNC_INTEGER *calls_)
+void NuklearSDL3__MemoryMetrics_(Nk__Context_ context_, OBNC_INTEGER *allocated_, OBNC_INTEGER *needed_, OBNC_INTEGER *calls_)
 {
-	Nuklear__Metrics_ metrics_;
+	Nk__Metrics_ metrics_;
 
 	NuklearGetMemoryMetrics(context_, &metrics_);
 	*allocated_ = metrics_.allocated_;
